@@ -6,6 +6,14 @@ A browser-based antibody designer for comparing multispecific formats, choosing 
 
 The application runs entirely in the browser. The public build includes structural templates, reference sequences and the assembly engine. It ships without any laboratory inventory, private cassettes or user sequences.
 
+## Fixed DNA stock
+
+**[Open the Tier 1 + 2 catalog](stock/README.md)** · [Browse the 20 sequences, translations and overhangs](stock/compact/README.md) · [Per-junction fidelity](stock/compact/junctions.tsv)
+
+Plan for 20 defined donors and two reserved E06 positions. The compact κ baseline covers 16 of 17 formats. Tier 1 uses 15 donors, Tier 2 uses 13 and they share eight. E16, E21 and E24 require VHH. Several other designs carry linked variable inserts. For all supported compact Fc settings the union is 34 donors before E06.
+
+In **Stock catalog**, open a donor to see its full DNA, translated payload, assembled segment and modeled pair and chain fidelity. Use **Block bank** for the active design. New supported designs default to Compact. Domain retains the previous split for existing projects and light-chain options. Changing the split can change the fixed and variable donors even when final coding DNA is identical.
+
 ## First design
 
 1. Choose **By function** and tick **Shared VL** and **Knob + hole**. Select **E01**. A shared light chain must already be compatible with both heavy chains.
@@ -43,6 +51,7 @@ Use Node.js 22 or newer.
 ```sh
 npm ci
 npm test
+npm run catalog
 npm run build
 ```
 

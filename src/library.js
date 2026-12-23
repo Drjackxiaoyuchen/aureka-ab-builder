@@ -1,3 +1,4 @@
+import { compactRuns, windowFor, supported } from './compact.js'
 import catalog from './catalog.json'
 import {
   parseAbml,
@@ -117,7 +118,7 @@ export function diagram(f, sketch = false, aureka = false) {
 }
 export function configFor(f, bank) {
   return {
-    route: bank?.[f.id] ? 'entry' : 'blocks',
+    route: supported(f.id) ? 'compact' : bank?.[f.id] ? 'entry' : 'blocks',
     light: 'kappa',
     silence: f.id === 'E18',
     life: '',
@@ -206,7 +207,14 @@ export function modular(f, opt, seq) {
       ...domains.map((d) => segment(f, d, opt)),
     ]
     for (const p of parts) p.dna = p.variable ? seq[p.label].dna : encode(p.aa)
-    const blocks = splitBlocks(parts)
+    const merged = opt.route === 'compact'
+    if (merged)
+      assert(
+        supported(f.id) && opt.light === 'kappa',
+        'Compact stock requires a supported format and κ constants.',
+      )
+    const simple = splitBlocks(parts)
+    const blocks = merged ? compactRuns(simple) : simple
     const product = blocks.map((b) => b.dna).join('') + 'TGATAA'
     const aa = parts.map((p) => (p.variable ? seq[p.label].aa : p.aa)).join('')
     assert(translate(product) === aa + '**', 'Chain translation mismatch.')
@@ -225,15 +233,24 @@ export function modular(f, opt, seq) {
       const usePrev = next.variable
       const limit = Math.min(18, (usePrev ? b : next).dna.length / 2 - 4)
       let cut
-      for (let k = 0; k <= limit; k++) {
-        const at = usePrev ? pos - 4 - k : pos + k,
-          e = full.slice(at, at + 4)
-        if (/[GC]/.test(e) && /[AT]/.test(e) && endsOK([...ends, e])) {
-          cut = at
-          ends.push(e)
-          break
+      if (merged) {
+        const [offset, want] = windowFor(blocks, j)
+        cut = usePrev ? pos - 4 - offset : pos + offset
+        assert(
+          full.slice(cut, cut + 4) === want && endsOK([...ends, want]),
+          'Compact junction conflict.',
+        )
+        ends.push(want)
+      } else
+        for (let k = 0; k <= limit; k++) {
+          const at = usePrev ? pos - 4 - k : pos + k,
+            e = full.slice(at, at + 4)
+          if (/[GC]/.test(e) && /[AT]/.test(e) && endsOK([...ends, e])) {
+            cut = at
+            ends.push(e)
+            break
+          }
         }
-      }
       assert(
         cut,
         'No distinct fixed junction available. Review the linker or use the entry bank.',
@@ -241,15 +258,39 @@ export function modular(f, opt, seq) {
       cuts.push(cut)
     }
     cuts.push(full.length - 4)
-    const donors = blocks.map((b, i) =>
-      part(
+    let startOfRun = 4
+    const donors = blocks.map((b, i) => {
+      const d = part(
         b.label,
         full.slice(cuts[i], cuts[i] + 4),
         full.slice(cuts[i] + 4, cuts[i + 1]),
         full.slice(cuts[i + 1], cuts[i + 1] + 4),
         b.variable,
-      ),
-    )
+      )
+      assert(cuts[i + 1] >= cuts[i] + 4, 'Overlapping junctions.')
+      if (!b.variable) {
+        // Complete translated codons inside the shared-window payload.
+        // Terminal tags, stops and partial codons are excluded.
+        const a = Math.max(4, cuts[i]),
+          z = Math.min(4 + product.length - 6, cuts[i + 1] + 4)
+        const first = a + ((3 - ((a - 4) % 3)) % 3),
+          last = z - ((z - 4) % 3)
+        const coding = full.slice(first, last)
+        const runEnd = startOfRun + b.dna.length
+        d.translation = {
+          coding,
+          aa: translate(coding),
+          skip5: first - cuts[i],
+          skip3: cuts[i + 1] + 4 - last,
+          segment: b.dna,
+          segmentAA: translate(b.dna),
+          outside5: Math.max(0, cuts[i] - startOfRun),
+          outside3: Math.max(0, runEnd - cuts[i + 1] - 4),
+        }
+      }
+      startOfRun += b.dna.length
+      return d
+    })
     const rebuilt =
       donors.map((d) => d.dna.slice(13, -17)).join('') + donors.at(-1).right
     assert(rebuilt === full, 'GGA reconstruction failed.')

@@ -1,3 +1,7 @@
+import { stockPanel, panelFiles } from './stock.js'
+import { supported, tierOf } from './compact.js'
+import { percent } from './fidelity.js'
+import { zipSync, strToU8 } from 'fflate'
 import {
   library,
   diagram,
@@ -17,7 +21,7 @@ const payload = JSON.parse($('#bank').textContent),
     : null
 const tier = (f) =>
   ({ T1: 'Tier 1', T2: 'Tier 2', PAT: 'IP review', Archive: 'Archived' })[
-    payload?.tiers[f.id]
+    payload?.tiers[f.id] || tierOf(f.id)
   ] || ''
 $('#privacy').textContent = bank
   ? 'Local only · Entry bank loaded'
@@ -148,7 +152,7 @@ $('#families').innerHTML =
         'IP review',
         'Archived',
       ])
-    : '')
+    : select('priority', ['All tiers', 'Tier 1', 'Tier 2']))
 function list() {
   const q = $('#search').value.trim().toLowerCase()
   const filtered = library.filter(
@@ -198,7 +202,7 @@ function list() {
 function reset() {
   filters.clear()
   $('#family').selectedIndex = 0
-  if (bank) $('#priority').selectedIndex = 0
+  $('#priority').selectedIndex = 0
   $('#search').value = ''
   criteria()
   list()
@@ -307,7 +311,8 @@ function explain() {
 function settings() {
   const entry = opt.route === 'entry',
     cl = f.abml.includes('CL'),
-    locked = f.id === 'E12' || entry
+    compact = opt.route === 'compact',
+    locked = compact || f.id === 'E12' || entry
   const opts = edits(f, opt)
   $('#settings').innerHTML =
     '<div class="setting"><div class="row"><h2>Framework</h2>' +
@@ -367,7 +372,9 @@ function settings() {
           ? '<small>' +
             (f.id === 'E12'
               ? 'κ and λ · paired by format'
-              : 'κ · fixed in entry cassette') +
+              : compact
+                ? 'κ · compact plan. Choose Domain for λ.'
+                : 'κ · fixed in entry cassette') +
             '</small>'
           : seg(
               'light',
@@ -381,12 +388,13 @@ function settings() {
     '</div><div class="setting"><div class="row"><h2>DNA assembly</h2>' +
     tag('BsmBI') +
     '</div>' +
-    (bank?.[f.id]
+    (bank?.[f.id] || supported(f.id)
       ? seg(
           'route',
           [
-            ['entry', 'Entry cassette'],
-            ['blocks', 'Separate chains'],
+            ...(supported(f.id) ? [['compact', 'Compact']] : []),
+            ['blocks', 'Domain'],
+            ...(bank?.[f.id] ? [['entry', 'Entry']] : []),
           ],
           opt.route,
         )
@@ -394,7 +402,9 @@ function settings() {
     '<small>' +
     (entry
       ? 'Fill the reference slots. Multi-chain cassettes use 2A peptides.'
-      : 'One Golden Gate assembly per unique chain. Fixed parts are reusable by exact ID.') +
+      : compact
+        ? 'One reaction per chain. The baseline uses the 20-donor stock plan. Fc options can require extra parts.'
+        : 'Original domain split. Compare fidelity and verify the exact donor IDs before reuse.') +
     '</small>' +
     '<div id="status"></div>' +
     btn('review', 'Review DNA blocks →', 'blue full') +
@@ -465,6 +475,16 @@ function update() {
       ' variable slot' +
       (p.inserts.length === 1 ? '' : 's') +
       '</div>'
+  if (p.reactions) {
+    const worst = Math.min(...p.reactions.map((r) => r.fidelity))
+    $('#status').innerHTML +=
+      '<small class="' +
+      (worst < 0.95 ? 'warn' : '') +
+      '">Lowest modeled chain fidelity · ' +
+      percent(worst) +
+      (worst < 0.95 ? ' · Review junctions before use.' : '') +
+      '</small>'
+  }
   $('#summary').innerHTML =
     '<div class="panel map"><div class="row"><h2>Golden Gate plan</h2>' +
     btn('bank', 'Check stock ↗', 'link') +
@@ -502,7 +522,11 @@ function review() {
       '<p>' +
       esc(
         [
-          opt.route === 'entry' ? 'Entry cassette' : 'Separate chains',
+          opt.route === 'entry'
+            ? 'Entry cassette'
+            : opt.route === 'compact'
+              ? 'Compact blocks'
+              : 'Domain blocks',
           f.pair,
           ...edits(f, opt),
         ].join(' · '),
@@ -555,6 +579,7 @@ function review() {
             .join(' · ') +
           '</p>'
         : '') +
+      reactionTable() +
       '<p>Backbone omitted. Verify linkers, pairing, sequence provenance, ligation fidelity and synthesis constraints. No functional or experimental validation.</p>' +
       '<div class="actions">' +
       btn('json', 'Design JSON') +
@@ -580,10 +605,286 @@ function table(head, rows) {
     '</tbody></table></div>'
   )
 }
+const panels = new Map()
+let profile = 'compact',
+  stockFilter = 'All',
+  stockQuery = ''
+function panelFor(key) {
+  if (!panels.has(key))
+    panels.set(
+      key,
+      stockPanel(
+        key.startsWith('compact') ? 'compact' : 'blocks',
+        key.endsWith('Plus'),
+      ),
+    )
+  return panels.get(key)
+}
+function showCatalog() {
+  const panel = panelFor(profile)
+  const { blocks, t1, t2, overlap } = panel
+  const min = Math.min(...panel.chains.map((c) => c.fidelity))
+  const max = Math.max(...panel.chains.map((c) => c.fidelity))
+  show(
+    'Stock catalog · Tier 1 + Tier 2',
+    '<div class="row"><div><h2>' +
+      blocks.length +
+      ' fixed donors · 16 of 17 formats</h2><p>' +
+      t1 +
+      ' in Tier 1 + ' +
+      t2 +
+      ' in Tier 2 − ' +
+      overlap +
+      ' shared · ' +
+      blocks.reduce((s, b) => s + b.dna.length, 0).toLocaleString('en-US') +
+      ' bp total</p></div>' +
+      btn('stockZip', 'Download catalog ZIP ↓', 'blue') +
+      '</div>' +
+      '<div class="catalog-controls"><select aria-label="Stock plan" id="stockProfile">' +
+      Object.entries({
+        compact: 'Compact · baseline κ',
+        compactPlus: 'Compact · all Fc options, κ',
+        domain: 'Domain · baseline κ',
+        domainPlus: 'Domain · all Fc and light options',
+      })
+        .map(
+          ([k, v]) =>
+            '<option value="' +
+            k +
+            '" ' +
+            (k === profile ? 'selected' : '') +
+            '>' +
+            v +
+            '</option>',
+        )
+        .join('') +
+      '</select>' +
+      '<select id="stockTier" aria-label="Stock tier">' +
+      ['All', 'T1', 'T2', 'Shared', 'Unconfirmed']
+        .map(
+          (k) =>
+            '<option ' +
+            (stockFilter === k ? 'selected' : '') +
+            '>' +
+            k +
+            '</option>',
+        )
+        .join('') +
+      '</select>' +
+      '<input id="stockSearch" aria-label="Search stock" placeholder="Filter by E01, CH3, ID or end" type="text" value="' +
+      esc(stockQuery) +
+      '"></div>' +
+      '<div class="note"><b>Modeled BsmBI-v2 chain fidelity · ' +
+      percent(min) +
+      (min === max ? '' : ' to ' + percent(max)) +
+      '</b><br>Separate reactions per chain. The estimates use the same data that guided compact junction selection. No measured assembly yields.</div>' +
+      '<small>E06 · R1 positive CH1 and R2 negative CL are reserved pending review. Neither has a sequence or a score. E16, E21 and E24 also require VHH. The ZIP contains the entire selected plan.</small>' +
+      '<details class="guide"><summary>Format coverage and assembly order</summary>' +
+      table(
+        ['Format', 'Variable inputs', 'Fixed donors'],
+        panel.formats.map((x) => [
+          x.tier + ' · ' + x.id + ' ' + x.name,
+          x.inputs.join(', '),
+          x.issue
+            ? 'Reserved · R1 / R2'
+            : [...x.ids].map((id) => panel.ids[id]).join(' '),
+        ]),
+      ) +
+      '<p>Brackets indicate new inserts. Refer to the active design export for exact flanks.</p>' +
+      table(
+        ['Format', 'Chain', 'Settings', 'Order', 'Model'],
+        panel.chains.map((c) => [
+          c.format,
+          c.name,
+          c.series,
+          c.order
+            .map((x) => (x.id ? panel.ids[x.id] : '[' + x.label + ']'))
+            .join(' → '),
+          percent(c.fidelity),
+        ]),
+      ) +
+      '</details>' +
+      '<div id="catalogRows"></div><p>' +
+      modelLink +
+      '</p>',
+  )
+  stockRows()
+}
+const modelLink =
+  '<a href="https://doi.org/10.1371/journal.pone.0238592.s002" rel="noopener noreferrer" target="_blank">Pryor et al. · Table S2</a> · Each pair uses its matched counts divided by all competing counts in the same reaction, pooling both orientations. The chain score multiplies the pair fractions. A score of 100% means no mismatches observed in that set.'
+function seqCard(d) {
+  const t = d.translation
+  if (!t)
+    return (
+      '<pre>' +
+      d.dna +
+      '</pre><p>Entry reference with dropouts. See the assembled protein in the review ZIP after supplying all variables.</p>'
+    )
+  const segments = [
+    ...new Map(
+      (d.uses?.[0]?.translation ? d.uses : [d]).map((u) => [
+        u.label,
+        u.translation,
+      ]),
+    ).entries(),
+  ]
+  return (
+    '<h3>Full donor · 5′ to 3′ · ' +
+    d.dna.length +
+    ' bp</h3><pre class="donor"><span>' +
+    d.dna.slice(0, 13) +
+    '</span><b>' +
+    d.left +
+    '</b>' +
+    d.dna.slice(17, -17) +
+    '<b>' +
+    d.right +
+    '</b><span>' +
+    d.dna.slice(-13) +
+    '</span></pre>' +
+    '<small>Grey flanks are removed. Blue bases are shared windows. Omit ' +
+    t.skip5 +
+    ' nt at the left and ' +
+    t.skip3 +
+    ' nt at the right of the remaining payload for complete coding triplets.</small>' +
+    '<h3>Translated payload · ' +
+    t.aa.length +
+    ' aa</h3><pre>' +
+    t.aa +
+    '</pre>' +
+    segments
+      .map(
+        ([label, s]) =>
+          '<details><summary>Assembled ' +
+          esc(label) +
+          ' · ' +
+          s.segmentAA.length +
+          ' aa</summary><p>The complete segment has ' +
+          s.outside5 +
+          ' nt supplied outside the 5′ window and ' +
+          s.outside3 +
+          ' nt outside the 3′ window. A donor can also extend into neighboring regions.</p><pre>' +
+          s.segmentAA +
+          '</pre><small>Full segment coding DNA</small><pre>' +
+          s.segment +
+          '</pre></details>',
+      )
+      .join('')
+  )
+}
+function stockRows() {
+  const panel = panelFor(profile),
+    q = stockQuery.trim().toUpperCase()
+  const rows = panel.blocks.filter(
+    (b) =>
+      (stockFilter === 'All' ||
+        (stockFilter === 'Shared'
+          ? b.tiers.length === 2
+          : stockFilter === 'Unconfirmed'
+            ? !stock.includes(b.id)
+            : b.tiers.includes(stockFilter))) &&
+      [b.code, b.id, ...b.labels, ...b.formats, b.left, b.right]
+        .join(' ')
+        .toUpperCase()
+        .includes(q),
+  )
+  $('#catalogRows').innerHTML =
+    '<div class="row"><h3>' +
+    rows.length +
+    ' matching donors</h3><small id="confirmed">' +
+    panel.blocks.filter((b) => stock.includes(b.id)).length +
+    ' confirmed in this plan</small></div>' +
+    rows
+      .map(
+        (b) =>
+          '<details class="stockCard"><summary><b>' +
+          b.code +
+          '</b><span>' +
+          esc(b.labels.join(' / ')) +
+          '<small>' +
+          b.dna.length +
+          ' bp · ' +
+          b.tiers.join(' + ') +
+          ' · ' +
+          b.formats.length +
+          ' formats</small></span><code>' +
+          b.left +
+          ' → ' +
+          b.right +
+          '</code></summary>' +
+          '<div class="inside"><div class="row"><strong>' +
+          b.id +
+          '</strong>' +
+          choice('mark:' + b.id, 'In stock', '', stock.includes(b.id)) +
+          '</div><small>Confirm only a complete DNA match. Used by ' +
+          b.formats.join(', ') +
+          '.</small>' +
+          '<div class="note">Lowest pair estimates · ' +
+          b.left +
+          ' ' +
+          percent(b.p5) +
+          ' / ' +
+          b.right +
+          ' ' +
+          percent(b.p3) +
+          ' · Lowest chain ' +
+          percent(b.fidelity) +
+          '</div>' +
+          seqCard(b) +
+          '<details><summary>Fidelity by reaction</summary>' +
+          table(
+            ['Format', 'Chain', 'Settings', 'Left', 'Right', 'Chain score'],
+            b.uses.map((u) => [
+              u.format,
+              u.chain,
+              u.series,
+              percent(u.p5),
+              percent(u.p3),
+              percent(u.fidelity),
+            ]),
+          ) +
+          '</details></div></details>',
+      )
+      .join('')
+}
+function reactionTable() {
+  if (!p.reactions) return ''
+  return (
+    '<h3>Modeled ligation fidelity</h3>' +
+    p.reactions
+      .map(
+        (r) =>
+          '<details><summary>' +
+          r.name +
+          ' · ' +
+          percent(r.fidelity) +
+          ' · ' +
+          r.junctions.length +
+          ' junctions</summary>' +
+          table(
+            ['Window', 'Partner', 'Matched', 'Total', 'Pair'],
+            r.junctions.map((j) => [
+              j.end,
+              j.partner,
+              j.correct,
+              j.total,
+              percent(j.p),
+            ]),
+          ) +
+          '</details>',
+      )
+      .join('') +
+    '<p>' +
+    modelLink +
+    '</p>'
+  )
+}
+
 function inventoryView() {
   show(
     'Block bank',
-    '<p>Tick a part only if the exact DNA sequence is in your inventory. A different junction or Fc edit creates a different ID. Inventory is local to this session. Save it with Project.</p>' +
+    btn('catalog', 'Tier 1 + 2 stock catalog ↗', 'blue') +
+      '<p>Tick a part only if the exact DNA sequence is in your inventory. A different junction or Fc edit creates a different ID. Inventory is local to this session. Save it with Project.</p>' +
       (p.fixed
         ?.map(
           (d) =>
@@ -599,12 +900,13 @@ function inventoryView() {
             d.id +
             ' · ' +
             esc(d.uses.join(' · ')) +
-            '</small></span></label><details><summary>Inspect DNA</summary><pre>' +
-            d.dna +
-            '</pre></details>',
+            '</small></span></label><details><summary>Inspect DNA and translation</summary>' +
+            seqCard(d) +
+            '</details>',
         )
         .join('') ||
         '<p>Resolve the current design warnings to see fixed blocks.</p>') +
+      reactionTable() +
       '<h3 id="stockCount">Inventory across designs · ' +
       stock.length +
       '</h3><pre id="stockIds">' +
@@ -656,7 +958,8 @@ function restore(data) {
     !x ||
     data.version !== 1 ||
     !['AA', 'DNA'].includes(data.kind) ||
-    !['entry', 'blocks'].includes(o.route) ||
+    !['entry', 'blocks', 'compact'].includes(o.route) ||
+    (o.route === 'compact' && (!supported(x.id) || o.light !== 'kappa')) ||
     !['kappa', 'lambda'].includes(o.light) ||
     !['', 'LS', 'YTE'].includes(o.life) ||
     typeof o.silence !== 'boolean' ||
@@ -781,7 +1084,7 @@ function apply() {
 function guide() {
   show(
     'Using Aureka Scene',
-    '<h3>1 · Choose a format or filter by function</h3><p>Filters combine. Choose a matching architecture to load its paired domains. Each format keeps a separate draft while this page stays open. Use Project to save before reloading.</p><h3>2 · Pick framework options</h3><p>Choose effector reduction or a half-life strategy when available. Both Fc copies receive the selected EU substitutions. These are intended functions. Separate-chain designs use a model leader and glycine/serine linkers of the indicated lengths. κ uses IGKC and λ uses IGLC2. The κ/λ entry cassette uses IGLC1 for λ.</p><h3>3 · Enter mature variable domains</h3><p>Use protein or coding DNA. The protein encoder uses a deterministic codon heuristic. It is not host optimized. Length, stop and Type IIS checks cannot identify a domain or prove pairing. A shared VL must already be compatible with both heavy chains.</p><h3>4 · Check inventory, then export</h3><p>Match exact IDs to local stock. The review ZIP contains annotated GenBank cassettes, protein FASTA, DNA donors, a placement table, and sequence-linked design JSON. The variable-only shortcut appears after confirming all fixed parts. Nothing is sent to a vendor.</p><p>Separate chain designs assume a compatible destination. Short linkers may join multiple variable domains in one donor. GGA windows are screened for identity, reverse complements and palindromes within each reaction. Ligation performance remains unmeasured.</p>' +
+    '<h3>1 · Choose a format or filter by function</h3><p>Filters combine. Choose a matching architecture to load its paired domains. Each format keeps a separate draft while this page stays open. Use Project to save before reloading.</p><h3>2 · Pick framework options</h3><p>Choose effector reduction or a half-life strategy when available. Both Fc copies receive the selected EU substitutions. These are intended functions. Compact uses the Tier 1 + 2 stock plan with κ. Domain uses the original split and supports other light-chain choices. Check Stock catalog for the complete inventory. Separate-chain designs use a model leader and glycine/serine linkers of the indicated lengths. κ uses IGKC and λ uses IGLC2. The κ/λ entry cassette uses IGLC1 for λ.</p><h3>3 · Enter mature variable domains</h3><p>Use protein or coding DNA. The protein encoder uses a deterministic codon heuristic. It is not host optimized. Length, stop and Type IIS checks cannot identify a domain or prove pairing. A shared VL must already be compatible with both heavy chains.</p><h3>4 · Check inventory, then export</h3><p>Match exact IDs to local stock. The review ZIP contains annotated GenBank cassettes, protein FASTA, DNA donors, a placement table, and sequence-linked design JSON. The variable-only shortcut appears after confirming all fixed parts. Nothing is sent to a vendor.</p><p>Separate chain designs assume a compatible destination. Short linkers may join multiple variable domains in one donor. GGA windows are screened for identity, reverse complements and palindromes within each reaction. Ligation performance remains unmeasured.</p>' +
       btn('about', 'Sources & limits', 'link'),
   )
 }
@@ -832,6 +1135,20 @@ const actions = {
           )
           .join('') +
         '</div>',
+    ),
+  catalog: showCatalog,
+  stockZip: () =>
+    save(
+      'Aureka-' + profile + '-stock.zip',
+      zipSync(
+        Object.fromEntries(
+          Object.entries(panelFiles(panelFor(profile))).map(([k, v]) => [
+            k,
+            strToU8(v),
+          ]),
+        ),
+      ),
+      'application/zip',
     ),
   bank: inventoryView,
   review,
@@ -934,6 +1251,10 @@ document.addEventListener('click', (e) => {
 })
 document.addEventListener('input', (e) => {
   const t = e.target
+  if (t.id === 'stockSearch') {
+    stockQuery = t.value
+    stockRows()
+  }
   if (t.id === 'search') list()
   if (t.dataset.seq) {
     raw[t.dataset.seq] = { kind, text: t.value }
@@ -943,6 +1264,27 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', async (e) => {
   const t = e.target,
     { key, stock: id } = t.dataset
+  if (t.id === 'stockTier') {
+    stockFilter = t.value
+    stockRows()
+  }
+  if (t.id === 'stockProfile') {
+    profile = t.value
+    stockFilter = 'All'
+    stockQuery = ''
+    showCatalog()
+  }
+  if (key?.startsWith('mark:')) {
+    const code = key.slice(5)
+    stock = t.checked
+      ? [...new Set([...stock, code])]
+      : stock.filter((x) => x !== code)
+    $('#confirmed').textContent =
+      panelFor(profile).blocks.filter((b) => stock.includes(b.id)).length +
+      ' confirmed in this plan'
+    update()
+    return
+  }
   if (t.id === 'family' || t.id === 'priority') list()
   if (key?.startsWith('filter:')) {
     const name = key.slice(7)

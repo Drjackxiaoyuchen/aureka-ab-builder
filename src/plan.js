@@ -1,3 +1,4 @@
+import { reaction } from './fidelity.js'
 import { diagram, inventory, modular, edits, variableKey } from './library.js'
 import { entryIssue, assembleEntry } from './entry.js'
 import { readSeq, assert } from './dna.js'
@@ -53,6 +54,7 @@ export function plan(f, opt, raw, bank, stock = []) {
       seq,
       fixed,
       inserts,
+      reactions: chains.map(reaction),
       chains: preview ? undefined : chains,
       orders: preview ? undefined : inventory(chains).filter((d) => d.variable),
     }
@@ -124,6 +126,10 @@ export function design(f, opt, p) {
     errors: p.errors,
     pending: p.pending,
     slots: p.inserts,
+    ligationModel: {
+      matrix: '10.1371/journal.pone.0238592.s002',
+      reactions: p.reactions,
+    },
     fixed: p.fixed?.map(({ dna, ...d }) => d),
   }
 }
@@ -145,6 +151,26 @@ export function pack(f, opt, p, aureka = false) {
   save(
     'fixed-parts.fasta',
     p.fixed.map((d) => fasta(d.id + ' ' + d.label, d.dna)).join(''),
+  )
+  if (opt.route !== 'entry')
+    save(
+      'fixed-payload.faa',
+      p.fixed
+        .map((d) => fasta(d.id + ' ' + d.label, d.translation.aa))
+        .join(''),
+    )
+  save(
+    'junction-fidelity.tsv',
+    [
+      'assembly\toverhang\tpartner\tcorrect\ttotal\tpair_fraction\tassembly_product',
+      ...p.reactions.flatMap((r) =>
+        r.junctions.map((j) =>
+          [r.name, j.end, j.partner, j.correct, j.total, j.p, r.fidelity].join(
+            '\t',
+          ),
+        ),
+      ),
+    ].join('\n'),
   )
   const rows = [
     [
@@ -203,6 +229,8 @@ export function pack(f, opt, p, aureka = false) {
         : 'Separate chains are independent assemblies. Outer junctions AGCC and GCTT flank each ORF. GenBank omits those two external windows. Use a compatible destination. No vector is included.',
       'Donors include BsmBI flanks and shared four-base windows. Do not concatenate intact donors.',
       'Fixed donor labels describe their principal domains. Boundaries can lie inside fixed sequence.',
+      'Ligation estimates use Pryor et al. Table S2, BsmBI-v2. A score of 1 means no observed mismatches in that context. It does not imply guaranteed yield.',
+      'Fixed-payload translations include only complete codons of the assembled ORF within the two inclusive windows. See design.json for complete fixed segments.',
       'Unique physical parts: ' + all.length,
       'Variable donors: ' + p.orders.length,
     ].join('\n'),

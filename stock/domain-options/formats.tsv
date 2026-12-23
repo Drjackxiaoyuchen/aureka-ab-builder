@@ -1,0 +1,18 @@
+format	tier	name	unique_inputs	status	fixed_codes	reserved_positions
+E01	T1	IgG-hetFc cLC	VH.a,VL.ab,VH.b	modeled	D01,D02,D03,D04,D05,D06,D07,Y01,Y02,Y03,Y04,Y05,Y06	
+E02	T1	IgG-Fc* cLC	VH.a,VL.ab,VH.b	modeled	D01,D02,D03,D04,D08,D06,D09,Y01,Y05	
+E03	T1	DuoBody (cFAE)	VH.a,VL.a,VH.b,VL.b	modeled	D01,D02,D03,D04,D10,D06,D11,Y01,Y07,Y08,Y04,Y05,Y06	
+E04	T1	IgG-hetFc CH1/CL CrossMab	VH.a,VL.a,VH.b,VL.b	modeled	D01,D02,D03,D04,D05,D06,D12,D07,D13,Y01,Y09,Y02,Y03,Y04,Y05,Y06	
+E05	T1	IgG-hetFc VH/VL CrossMab	VH.a,VL.a,VL.b,VH.b	modeled	D01,D02,D03,D04,D05,D06,D07,Y01,Y02,Y03,Y04,Y05,Y06	
+E14	T1	IgG-scFv2 (HC)	VH.a,VH.b,VL.b,VL.a	modeled	D01,D02,D03,D04,D14,D15,D16,D06,Y01,Y10,Y04,Y05,Y06	
+E15	T1	IgG-scFv2 (LC)	VH.a,VL.a,VH.b,VL.b	modeled	D01,D02,D03,D04,D08,D17,D15,D16,Y11,Y12,Y04,Y05,Y06	
+E16	T1	IgG-sdAb2 (HC)	VH.a,VHH.b,VL.a	modeled	D01,D02,D03,D04,D14,D15,D06,Y01,Y10,Y04,Y05,Y06	
+E19	T1	DVD-Ig	VH.b,VH.a,VL.b,VL.a	modeled	D01,D02,D03,D04,D08,D06,Y01,Y12,Y04,Y05,Y06	
+E20	T1	Fab-/scFv-hetFc	VH.a,VL.a,VL.b,VH.b	modeled	D01,D02,D03,D04,D05,D06,D18,D07,Y01,Y02,Y03,Y04,Y05,Y06	
+E21	T1	Fab-/sdAb-hetFc	VH.a,VL.a,VHH.b	modeled	D01,D02,D03,D04,D05,D06,D07,Y01,Y02,Y03,Y04,Y05,Y06	
+E06	T2	IgG-hetFc CH1/CL CrossMab + charge pairs	VH.a,VL.a,VH.b,VL.b	Charge-pair substitutions are unspecified.		R1 CH1 positive / R2 CL negative
+E11	T2	scFab-/scFab-hetFc (ZweiMab)	VL.a,VH.a,VL.b,VH.b	modeled	D01,D17,D19,D02,D03,D04,D05,D07,Y11,Y13,Y02,Y03,Y04,Y05,Y06	
+E22	T2	scFv2-scFc	VH.a,VL.a,VH.b,VL.b	modeled	D01,D20,D21,D03,D04,D22,D23,D24,D25,D26,Y14,Y15,Y04,Y16,Y05,Y17,Y06,Y18	
+E24	T2	Fab-/sdAb2-hetFc	VH.a,VL.a,VHH.b	modeled	D01,D02,D03,D04,D05,D06,D27,D07,Y01,Y02,Y03,Y04,Y05,Y06	
+E25	T2	Fab-/Fab-scFv-hetFc	VH.a,VH.b,VL.b,VL.a	modeled	D01,D28,D27,D16,D03,D04,D05,D06,D02,D07,Y01,Y02,Y03,Y04,Y05,Y06	
+E26	T2	Tandem scFv (scFv2 / BiTE)	VH.a,VL.a,VH.b,VL.b	modeled	D01,D20,D21	
