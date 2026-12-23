@@ -18,7 +18,7 @@ The application runs entirely in the browser. The public build includes structur
 
 ## Coverage and design boundaries
 
-The default figure uses the [Aureka AbDraw](https://github.com/Drjackxiaoyuchen/aureka-abdraw) engine, with Times New Roman labels on a transparent background. Color follows the domain of origin through crossovers. Select MultiAb for the alternate schematic. The SVG button exports the selected renderer, and the review ZIP contains both views.
+All thumbnails, previews and SVG exports use Weiliang Song’s MultiAb renderer. The default view follows MultiAb’s native colors and shows the hinge, disulfides and engineered CH3 interface. **Aureka colors** switches the variable-domain palette to blue/cyan, red/gold and grey, inspired by [Aureka AbDraw](https://github.com/Drjackxiaoyuchen/aureka-abdraw). It preserves the MultiAb geometry and leaves DNA and inventory unchanged.
 
 The atlas contains 30 multispecific formats and seven additional core formats. All 37 have base AbML structures and diagrams. The public separate-chain route generates draft DNA for 29. E06–E10, E13, E18 and E28 remain topology-only because their defining changes or reference domains are incomplete. Custom AbML pasted into the sketch preview is never silently assigned a DNA template.
 
@@ -60,7 +60,6 @@ The local `scene.private.html` embeds the entire supplied package. Never distrib
 ## Sources and credits
 
 - Aureka multispecific format atlas and entry-vector design work, informed by [Brinkmann and Kontermann, *The making of multispecific immunoglobulins*](https://doi.org/10.1080/19420862.2026.2613548).
-- [Aureka AbDraw 1.3.0](https://github.com/Drjackxiaoyuchen/aureka-abdraw/tree/22e25ea8f1bd0e169f498563b236c9ee2ee92270) by Jack Chen, Aureka Bio. Its original [MIT license](vendor/abdraw/LICENSE) and [AbML notice](vendor/abdraw/NOTICE.md) are included. The interface uses the AbDraw palette, Spectral and IBM Plex fonts. Font licenses are embedded in the HTML.
 - Weiliang Song and [MultiAb Toolkit contributors](https://github.com/william-swl/MultiAb-toolkit/tree/98ab4cf39944263bbcaabcd48ec09ced7ed35f5a) for the AbML parser, SVG renderer, EU mapping and reference modules. The browser subset in `vendor/` is distributed under the [original MIT license](vendor/MultiAb-LICENSE). Core AbML presets were taken from the same revision. The separate sequence annotation service and ANARCI are not bundled.
 - [UniProt](https://www.uniprot.org/) reference sequences via MultiAb, including [P01857](https://www.uniprot.org/uniprotkb/P01857/entry), [P01861](https://www.uniprot.org/uniprotkb/P01861/entry), [P01834](https://www.uniprot.org/uniprotkb/P01834/entry) and [P0DOY2](https://www.uniprot.org/uniprotkb/P0DOY2/entry), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Engineered variants and codon choices are derived designs.
 - [NEB BsmBI-v2 cleavage geometry](https://www.neb.com/en-gb/products/r0739-bsmbi-v2) and [Fc substitution review](https://www.mdpi.com/1999-4915/18/11/1184).

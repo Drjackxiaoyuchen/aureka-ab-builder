@@ -1,6 +1,6 @@
 {
   "name": "aureka-scene",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "scripts": {
     "test": "node test/run.mjs",
     "build": "node build.mjs"
@@ -9,9 +9,6 @@
   "license": "UNLICENSED",
   "description": "Aureka Scene antibody format and reusable DNA block designer",
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "5.3.2",
-    "@fontsource/ibm-plex-sans": "5.3.1",
-    "@fontsource/spectral": "5.3.1",
     "esbuild": "0.28.2",
     "fflate": "0.8.4"
   },

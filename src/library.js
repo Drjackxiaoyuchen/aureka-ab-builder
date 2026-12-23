@@ -1,4 +1,3 @@
-import abdraw from '../vendor/abdraw/engine.cjs'
 import catalog from './catalog.json'
 import {
   parseAbml,
@@ -78,31 +77,30 @@ export const library = catalog.map((f) => {
     vhh: inputs.some((x) => x.startsWith('VHH')),
   }
 })
-export function diagram(f, sketch = false, renderer = 'AbDraw') {
-  if (renderer === 'AbDraw' && f.abml) {
-    const result = abdraw.renderOne(
-      f.abml,
-      abdraw.defaultOptions({
-        labels: !sketch,
-        linkLabel: !sketch,
-        scale: 2.6,
-        figTitle: f.name,
-        tint: 'type',
-        pal: abdraw.PALETTES.aureka,
-      }),
-    )
-    assert(
-      !result.parsed.errors.length && !result.svg.includes('NaN'),
-      'AbDraw failed for ' + f.name,
-    )
-    // Leave room for the knob and hole at the inner edge of CH3.
-    return result.svg.replace(/<text [^>]*>CH3<\/text>/g, (label) =>
-      label.includes('x="0"')
-        ? label
-        : label.replace('font-size="9"', 'font-size="7.1"'),
-    )
-  }
-  return renderAbmlSvg(f.molecule, {
+// Keep MultiAb layout, glyphs, interfaces and bonds identical across palettes.
+const palette = {
+  '#3072cb': '#303bff',
+  '#2b6ec9': '#0000ff',
+  '#205bb3': '#0000b9',
+  '#1d5392': '#00008b',
+  '#c2e5ff': '#9fffff',
+  '#92c7ec': '#00ffff',
+  '#548cb6': '#008eac',
+  '#ffa55c': '#ff4141',
+  '#ff8a45': '#ff0000',
+  '#f77835': '#c90000',
+  '#b75b2d': '#a00000',
+  '#ffe4d2': '#fff0a2',
+  '#ffc7a4': '#ffd700',
+  '#c18b70': '#b69300',
+  '#482619': '#ffffff',
+  '#a3e1d0': '#c0c0c0',
+  '#347766': '#808080',
+  '#9fd8ce': '#c0c0c0',
+  '#0d9488': '#808080',
+}
+export function diagram(f, sketch = false, aureka = false) {
+  const svg = renderAbmlSvg(f.molecule, {
     sketch,
     transparent: true,
     labels: !sketch,
@@ -110,8 +108,12 @@ export function diagram(f, sketch = false, renderer = 'AbDraw') {
     glycans: false,
     title: f.name,
   })
-    .replaceAll('#286ac3', '#246bd6')
-    .replaceAll('#ff914b', '#fc6688')
+  return aureka
+    ? svg.replace(
+        /#[0-9a-f]{6}\b/gi,
+        (hex) => palette[hex.toLowerCase()] || hex,
+      )
+    : svg
 }
 export function configFor(f, bank) {
   return {

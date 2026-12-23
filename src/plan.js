@@ -127,7 +127,7 @@ export function design(f, opt, p) {
     fixed: p.fixed?.map(({ dna, ...d }) => d),
   }
 }
-export function pack(f, opt, p) {
+export function pack(f, opt, p, aureka = false) {
   assert(
     p.chains && !p.errors.length && !p.pending.length,
     'Resolve the sequence and framework checks first.',
@@ -137,8 +137,7 @@ export function pack(f, opt, p) {
   const all = inventory(p.chains)
   save('design.json', JSON.stringify(design(f, opt, p), null, 2))
   save('base-topology.abml', f.abml)
-  save('base-topology.svg', diagram(f))
-  save('multiab.svg', diagram(f, false, 'MultiAb'))
+  save('base-topology.svg', diagram(f, false, aureka))
   save(
     'variable-donors.fasta',
     p.orders.map((d) => fasta(d.id + ' ' + d.label, d.dna)).join(''),
