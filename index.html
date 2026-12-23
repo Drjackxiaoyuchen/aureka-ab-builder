@@ -1,0 +1,1038 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aureka Scene · Antibody designer</title><style>:root {
+  --ink: #192331;
+  --muted: #697584;
+  --line: #e2e6ec;
+  --blue: #1965c4;
+  --soft: #edf5ff;
+  --pink: #fc6b8c;
+  --paper: #f6f8fb;
+  --green: #127960;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  background: white;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  display: grid;
+  grid-template-rows: 68px minmax(0, 1fr) 35px;
+  height: 100dvh;
+}
+header,
+footer,
+.row,
+nav,
+.brand,
+.seg,
+.search,
+.item,
+.actions,
+.switch,
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+footer {
+  padding: 0 26px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  font-weight: 700;
+  gap: 6px;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: #627080;
+}
+.brand svg {
+  margin-right: 2px;
+}
+nav {
+  margin-left: 3vw;
+  height: 100%;
+  gap: 22px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  white-space: nowrap;
+  border: 0;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background 0.14s;
+}
+button:hover {
+  background: #f0f3f7;
+}
+button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #71aefd;
+  outline-offset: 2px;
+}
+nav button {
+  height: 100%;
+  padding: 2px 2px 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+nav .on {
+  border-color: var(--pink);
+  color: var(--ink);
+}
+.outline,
+.tool {
+  border: 1px solid #dce1e8;
+  background: white;
+}
+.primary {
+  color: white;
+  background: #1c2b3d;
+  padding: 10px 16px;
+}
+.primary:hover {
+  background: #304760;
+}
+.blue {
+  background: var(--blue);
+  color: white;
+}
+.blue:hover {
+  background: #0e51ad;
+}
+.spacer {
+  flex: 1;
+}
+.bare {
+  padding: 5px;
+  color: var(--muted);
+}
+.row {
+  justify-content: space-between;
+}
+.row > *,
+main > * {
+  min-width: 0;
+}
+footer {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+footer button {
+  font-size: 11.5px;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #22aa85;
+  border-radius: 50%;
+}
+main {
+  display: grid;
+  grid-template-columns: clamp(260px, 21.5vw, 348px) minmax(0, 1fr) clamp(
+      310px,
+      25vw,
+      398px
+    );
+  min-height: 0;
+}
+.left,
+.right,
+.center,
+#formats {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dbe1e9 transparent;
+}
+.left {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.right {
+  border-left: 1px solid var(--line);
+}
+.filters,
+.setting {
+  padding: 22px;
+}
+.filters {
+  padding-bottom: 14px;
+}
+.setting {
+  border-bottom: 1px solid var(--line);
+}
+h2 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+h3 {
+  font-weight: 610;
+  font-size: 14px;
+}
+h1 {
+  letter-spacing: -0.9px;
+  font-size: clamp(22px, 1.85vw, 32px);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.muted,
+small,
+p {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+small {
+  display: block;
+  line-height: 1.5;
+}
+.seg {
+  background: #f0f2f5;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 9px;
+  margin-top: 16px;
+}
+.seg button {
+  flex: 1;
+  color: #616d7c;
+  padding: 6px 9px;
+  font-size: 12.5px;
+}
+.seg .on {
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 1px 3px #1826371f;
+  border-radius: 6px;
+}
+.search,
+select,
+textarea,
+input[type='text'] {
+  background: white;
+  border: 1px solid #dce1e7;
+  border-radius: 8px;
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+.search {
+  margin-top: 14px;
+  color: var(--muted);
+  gap: 8px;
+}
+.search input {
+  border: 0;
+  width: 100%;
+  outline: none;
+  background: none;
+  color: var(--ink);
+}
+.search:focus-within {
+  border-color: var(--blue);
+}
+#families {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+select {
+  font-size: 12px;
+  padding: 8px 6px;
+}
+.tag,
+#count {
+  display: inline-block;
+  background: #eef1f5;
+  color: #596679;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font: 11px/1.35 var(--mono);
+  white-space: nowrap;
+}
+.tag.good {
+  color: var(--green);
+  background: #e4f6f0;
+}
+.tag.hot {
+  background: #ffe9ef;
+  color: #a83854;
+}
+#formats {
+  padding: 0 12px 22px;
+  min-height: 120px;
+}
+.eyebrow {
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.group {
+  padding: 14px 10px 7px;
+}
+.item {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  border: 1px solid transparent;
+  padding: 10px;
+  line-height: 1.35;
+  min-height: 78px;
+  gap: 13px;
+  border-radius: 11px;
+  position: relative;
+}
+.item .thumb {
+  width: 52px;
+  height: 53px;
+  flex: none;
+}
+.thumb img,
+.bigimg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.item strong {
+  font-size: 13px;
+  font-weight: 610;
+  display: block;
+  margin-bottom: 5px;
+}
+.item small {
+  font: 11px var(--mono);
+  color: #6a7585;
+}
+.item.active {
+  border-color: #89baf9;
+  background: #f0f7ff;
+  color: #1055ac;
+}
+.item.active:after {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #256ed1;
+  color: white;
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  font-size: 10px;
+}
+.item.active {
+  padding-right: 25px;
+}
+.center {
+  background: var(--paper);
+  padding: 24px clamp(16px, 2vw, 36px);
+}
+.title {
+  margin: 0 2px 19px;
+}
+.title .row {
+  justify-content: flex-start;
+  margin-bottom: 10px;
+  gap: 9px;
+}
+.facts {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  margin-top: 11px;
+  color: #566476;
+}
+.facts b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #24395003;
+  margin-bottom: 16px;
+}
+.canvas {
+  background:
+    radial-gradient(#dce4ed 0.8px, transparent 0.95px) 0 0/18px 18px,
+    #fff;
+  position: relative;
+  height: clamp(325px, 43vh, 570px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.canvas img {
+  width: 88%;
+  height: calc(100% - 50px);
+  position: absolute;
+  filter: drop-shadow(0 5px 5px #314e700e);
+}
+.tool {
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #516276;
+}
+.tools,
+.zoom {
+  position: absolute;
+  display: flex;
+  gap: 5px;
+  z-index: 1;
+}
+.tools {
+  right: 14px;
+  top: 14px;
+}
+.zoom {
+  right: 14px;
+  bottom: 14px;
+}
+.zoom button {
+  font-size: 15px;
+  line-height: 19px;
+}
+.zoom .percent {
+  font-size: 11px;
+  font-family: var(--mono);
+}
+.legend {
+  padding: 13px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: #526173;
+  border-top: 1px solid var(--line);
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #2772c9;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.legend .b {
+  background: #ff914b;
+}
+.legend .c {
+  background: #dce9f4;
+  border: 1px solid #9eb4c6;
+}
+.legend .d {
+  background: #c1e7df;
+}
+.map {
+  padding: 18px 20px;
+}
+.map .row {
+  margin-bottom: 14px;
+}
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 9px 0;
+}
+.chain > span {
+  font: 11px var(--mono);
+  color: #637182;
+}
+.rail {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 1;
+}
+.rail b {
+  background: #e9eff5;
+  color: #42576b;
+  font: 11.5px var(--mono);
+  border-radius: 5px;
+  padding: 7px 9px;
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.rail .va {
+  background: #d9eaff;
+  color: #125bad;
+}
+.rail .vb {
+  background: #ffe6d3;
+  color: #9c490c;
+}
+.rail .vc {
+  background: #d5f1ec;
+  color: #147364;
+}
+.rail .hinge {
+  background: #dff3ee;
+  flex: 0.45;
+  color: #187669;
+}
+.map small {
+  margin-top: 14px;
+}
+.setting h2 {
+  margin-bottom: 13px;
+}
+.setting h3 {
+  margin: 16px 0 6px;
+}
+.setting .seg {
+  margin: 9px 0;
+}
+.choice {
+  align-items: flex-start;
+  padding: 10px 0;
+  cursor: pointer;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.choice small {
+  font-weight: 400;
+  margin-top: 3px;
+  font-size: 12px;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  margin: 2px 0 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--blue);
+}
+.choice:has(:disabled) {
+  opacity: 0.65;
+  cursor: default;
+}
+.setting .choice + .choice {
+  border-top: 1px solid #edf0f3;
+}
+.note,
+.warn {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #f1f6fd;
+  font-size: 12px;
+  color: #355c86;
+  margin: 9px 0;
+}
+.warn {
+  background: #fff4e2;
+  color: #895611;
+}
+.full {
+  width: 100%;
+  margin-top: 12px;
+}
+.function {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+  column-gap: 6px;
+}
+.function .choice {
+  font-size: 12px;
+  padding: 5px 0;
+}
+.setting .row h2 {
+  margin: 0;
+}
+.setting .row {
+  margin-bottom: 9px;
+}
+.field {
+  margin-top: 12px;
+}
+.field .row {
+  margin-bottom: 4px;
+}
+.field b {
+  font: 600 12px var(--mono);
+}
+textarea,
+pre,
+code {
+  font: 12px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+textarea {
+  resize: vertical;
+  min-height: 57px;
+}
+.field textarea {
+  height: 58px;
+}
+.link {
+  font-size: 12px;
+  color: var(--blue);
+  padding: 4px;
+}
+.actions {
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.success {
+  color: var(--green);
+}
+dialog {
+  width: min(880px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: 0 15px 90px #172a4333;
+}
+dialog::backdrop {
+  background: #172b4657;
+  backdrop-filter: blur(3px);
+}
+.modalTitle {
+  padding: 17px 24px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+}
+.modalTitle button {
+  font-size: 22px;
+  padding: 0 7px;
+}
+.body {
+  padding: 20px 24px 26px;
+}
+.body h3 {
+  margin: 19px 0 7px;
+}
+.body p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 7px 0;
+}
+.body pre,
+.body code {
+  background: #f3f6f9;
+  padding: 12px;
+  border-radius: 8px;
+}
+.body textarea {
+  min-height: 130px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.card {
+  border: 1px solid var(--line);
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 8px;
+}
+.card img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+}
+.card small {
+  font: 11px var(--mono);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 10px 0;
+}
+td,
+th {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+th {
+  background: var(--paper);
+  font-size: 11px;
+  color: var(--muted);
+}
+.table {
+  overflow: auto;
+}
+.body .choice {
+  align-items: center;
+}
+.body a {
+  color: var(--blue);
+}
+#toast {
+  position: fixed;
+  bottom: 47px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #162638;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  z-index: 10;
+}
+#toast:empty {
+  display: none;
+}
+@media (max-width: 1110px) {
+  .setting,
+  .filters {
+    padding: 16px;
+  }
+  .center {
+    padding: 17px 13px;
+  }
+  .map {
+    padding: 16px;
+  }
+  .rail b {
+    padding: 6px;
+  }
+  main {
+    grid-template-columns: 243px minmax(0, 1fr) 285px;
+  }
+  header {
+    padding: 0 16px;
+  }
+  nav {
+    gap: 10px;
+    margin-left: 12px;
+  }
+  .item {
+    padding: 8px;
+    gap: 8px;
+  }
+  .item .thumb {
+    width: 43px;
+  }
+}
+@media (max-width: 920px) {
+  body {
+    display: block;
+    height: auto;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  .left,
+  .right {
+    border: 0;
+  }
+  .left {
+    border-bottom: 1px solid var(--line);
+  }
+  header {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 6px;
+  }
+  nav {
+    order: 5;
+    width: 100%;
+    margin: 0;
+    height: 37px;
+    justify-content: space-around;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  #formats {
+    display: flex;
+    min-height: 0;
+    max-height: 170px;
+    padding-bottom: 10px;
+  }
+  .item {
+    flex: none;
+    width: 210px;
+  }
+  .group {
+    display: none;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .filters > * {
+    margin: 0 !important;
+  }
+  .filters #criteria {
+    grid-column: 1/-1;
+  }
+  .function {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .center {
+    overflow: visible;
+  }
+  .canvas {
+    height: 350px;
+  }
+  .setting {
+    padding: 20px;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  footer {
+    padding: 12px;
+    flex-wrap: wrap;
+  }
+  footer > span {
+    display: none;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  #families {
+    flex-wrap: wrap;
+  }
+  #families select {
+    flex: 1;
+  }
+  .body {
+    padding: 16px;
+  }
+  #help {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  header .primary {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .brand {
+    gap: 3px;
+    font-size: 17px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .filters {
+    display: block;
+  }
+  .filters .seg,
+  .filters #families,
+  .filters .search {
+    margin-top: 9px !important;
+  }
+  .left {
+    overflow: visible;
+  }
+  .legend {
+    gap: 10px;
+  }
+  .canvas {
+    height: 310px;
+  }
+  .canvas img {
+    height: 75%;
+  }
+  .function {
+    grid-template-columns: 1fr 1fr;
+  }
+  .map .row {
+    gap: 5px;
+  }
+  .map {
+    padding: 12px;
+  }
+  .rail b {
+    font-size: 10px;
+  }
+  .chain {
+    gap: 6px;
+  }
+  .body .actions button {
+    white-space: normal;
+  }
+  header .outline {
+    padding: 8px;
+  }
+  .item {
+    width: 182px;
+  }
+  footer {
+    font-size: 10px;
+  }
+}
+.legend .e {
+  background: #9fd8ce;
+}
+.function + small {
+  font-size: 11px;
+  margin-top: 5px;
+}
+.body .full {
+  white-space: normal;
+}
+@media (max-width: 520px) {
+  .canvas img {
+    height: 68%;
+  }
+  .item {
+    width: 203px;
+  }
+  .item small {
+    font-size: 10px;
+  }
+}
+</style></head>
+<body>
+<header><div class="brand"><svg width="35" height="34" viewBox="0 0 40 38" fill="none"><path d="M4 32 18 5Q20 1 22 5L36 32M10 21h13" stroke="#fc6b8c" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="32" r="3.6" fill="#2169ce"/></svg>Aureka <span>Scene</span></div>
+<nav><button data-action="home" class="on">Designer</button><button data-action="atlas">Format atlas</button><button data-action="bank">Block bank</button></nav>
+<div class="spacer"></div><button class="bare" data-action="help" id="help">Guide</button><button data-action="project" class="outline">Project</button><button data-action="review" class="primary" id="topReview">Review &amp; export ↗</button></header>
+<main><aside class="left">
+<div class="filters"><div class="row"><h2>Choose a design</h2><span id="count"></span></div>
+<div class="seg" id="method"><button data-method="format" class="on">By format</button><button data-method="function">By function</button></div>
+<div id="criteria"></div>
+<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" placeholder="Search formats or IDs" aria-label="Search formats"></label>
+<div id="families"></div></div><div id="formats"></div>
+</aside>
+<section class="center" id="scene"></section>
+<aside class="right" id="settings"></aside>
+</main>
+<footer><div class="row"><span class="dot"></span><span id="privacy"></span></div><span>Research design · No wet-lab validation</span><button class="bare" data-action="about">MultiAb × Aureka &nbsp; / &nbsp; v1.0</button></footer>
+<dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script type="application/json" id="bank">null</script><script>(()=>{var co=[{id:"E01",name:"IgG-hetFc cLC",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.ab(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.ab(13:8)-CL(14:9){1}"},{id:"E02",name:"IgG-Fc* cLC",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3(5:12)|VL.ab(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3*(12:5)[MOD:PI,NOTE:H435R Y436F]|VL.ab(13:8)-CL(14:9){1}"},{id:"E03",name:"DuoBody (cFAE)",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3*(5:12)[NOTE:F405L]|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3*(12:5)[NOTE:K409R]|VL.b(13:8)-CL(14:9){1}"},{id:"E04",name:"IgG-hetFc CH1/CL CrossMab",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CL(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-CH1(14:9){1}"},{id:"E05",name:"IgG-hetFc VH/VL CrossMab",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VL.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VH.b(13:8)-CL(14:9){1}"},{id:"E06",name:"IgG-hetFc CH1/CL CrossMab + charge pairs",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1*+(2:7){1}[MOD:PI]-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL*_(7:2){1}[MOD:PI]|VH.b(8:13)-CL(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-CH1(14:9){1}"},{id:"E07",name:"IgG-hetFc VH/VL CrossMab + charge pairs",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1*+(2:7){1}[MOD:PI]-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL*_(7:2){1}[MOD:PI]|VL.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VH.b(13:8)-CL(14:9){1}"},{id:"E08",name:"DuetMab (engineered disulfide)",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CH1*(9:14){1}[MOD:DISULFIDE]-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-CL*(14:9){1}[MOD:DISULFIDE]"},{id:"E09",name:"IgG-hetFc charge-pair Fab",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1*+(2:7){1}-H(3:10){2}-CH2(4:11)-CH3*+(5:12)|VL.a(6:1)-CL*_(7:2){1}|VH.b(8:13)-CH1*_(9:14){1}-H(10:3){2}-CH2(11:4)-CH3*_(12:5)|VL.b(13:8)-CL*+(14:9){1}"},{id:"E10",name:"IgG-hetFc C\u03B1/C\u03B2 Fab (WuxiBody)",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-X(9:14){1}[NOTE:TCR beta]-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-X(14:9){1}[NOTE:TCR alpha]"},{id:"E11",name:"scFab-/scFab-hetFc (ZweiMab)",family:"IgG and IgG-like",val:"1+1",abml:"VL.a(1:4)-CL(2:5){1}-L(3)[LENGTH:38]-VH.a(4:1)-CH1(5:2){1}-H(6:14){2}-CH2(7:15)-CH3>(8:16)|VL.b(9:12)-CL(10:13){1}-L(11)[LENGTH:38]-VH.b(12:9)-CH1(13:10){1}-H(14:6){2}-CH2(15:7)-CH3@(16:8)"},{id:"E12",name:"\u03BA/\u03BB-body (common heavy chain)",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3(5:12)|VL.a(6:1)-CL(7:2){1}[NOTE:kappa]|VH.a(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3(12:5)|VL.b(13:8)-CL(14:9){1}[NOTE:lambda]"},{id:"E13",name:"rat/mouse quadroma (Triomab)",family:"IgG and IgG-like",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3(5:12)[CLASS:IgG2a]|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3(12:5)[CLASS:IgG2b]|VL.b(13:8)-CL(14:9){1}"},{id:"E14",name:"IgG-scFv2 (HC)",family:"Extended IgG",val:"2+2",abml:"VH.a(1:10)-CH1(2:11){1}-H(3:14){2}-CH2(4:15)-CH3(5:16)-L(6)[LENGTH:20]-VH.b(7:9)-L(8)[LENGTH:15]-VL.b(9:7)|VL.a(10:1)-CL(11:2){1}|VH.a(12:21)-CH1(13:22){1}-H(14:3){2}-CH2(15:4)-CH3(16:5)-L(17)[LENGTH:20]-VH.b(18:20)-L(19)[LENGTH:15]-VL.b(20:18)|VL.a(21:12)-CL(22:13){1}"},{id:"E15",name:"IgG-scFv2 (LC)",family:"Extended IgG",val:"2+2",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:15){2}-CH2(4:16)-CH3(5:17)|VL.a(6:1)-CL(7:2){1}-L(8)[LENGTH:20]-VH.b(9:11)-L(10)[LENGTH:15]-VL.b(11:9)|VH.a(12:18)-CH1(13:19){1}-H(15:3){2}-CH2(16:4)-CH3(17:5)|VL.a(18:12)-CL(19:13){1}-L(20)[LENGTH:20]-VH.b(21:23)-L(22)[LENGTH:15]-VL.b(23:21)"},{id:"E16",name:"IgG-sdAb2 (HC)",family:"Extended IgG",val:"2+2",abml:"VH.a(1:8)-CH1(2:9){1}-H(3:12){2}-CH2(4:13)-CH3(5:14)-L(6)[LENGTH:20]-VHH.b(7)|VL.a(8:1)-CL(9:2){1}|VH.a(10:17)-CH1(11:18){1}-H(12:3){2}-CH2(13:4)-CH3(14:5)-L(15)[LENGTH:20]-VHH.b(16)|VL.a(17:10)-CL(18:11){1}"},{id:"E17",name:"Fab2-IgG cLC",family:"Extended IgG",val:"2+2",abml:"VH.a(1:9)-CH1(2:10){1}-L(3)[LENGTH:15]-VH.b(4:11)-CH1(5:12){1}-H(6:18){2}-CH2(7:19)-CH3(8:20)|VL.ab(9:1)-CL(10:2){1}|VL.ab(11:4)-CL(12:5){1}|VH.a(13:21)-CH1(14:22){1}-L(15)[LENGTH:15]-VH.b(16:23)-CH1(17:24){1}-H(18:6){2}-CH2(19:7)-CH3(20:8)|VL.ab(21:13)-CL(22:14){1}|VL.ab(23:16)-CL(24:17){1}"},{id:"E18",name:"Fab-IgG-hetFc 2 + 1 (Fab-CrossMab)",family:"Extended IgG",val:"2+1",abml:"VH.a(1:16)-CH1*+(2:17){1}[MOD:PI]-L(3)[LENGTH:10]-VL.b(4:9)-CH1(5:10){1}-H(6:13){2}-CH2*(7:14)[MOD:NOADCCCDC,NOTE:P329G LALA]-CH3>(8:15)|VH.b(9:4)-CL(10:5){1}|VH.a(11:18)-CH1*+(12:19){1}[MOD:PI]-H(13:6){2}-CH2*(14:7)[MOD:NOADCCCDC,NOTE:P329G LALA]-CH3@(15:8)|VL.a(16:1)-CL*_(17:2){1}[MOD:PI]|VL.a(18:11)-CL*_(19:12){1}[MOD:PI]"},{id:"E19",name:"DVD-Ig",family:"Extended IgG",val:"2+2",abml:"VH.b(1:8)-L(2)[LENGTH:6]-VH.a(3:10)-CH1(4:11){1}-H(5:16){2}-CH2(6:17)-CH3(7:18)|VL.b(8:1)-L(9)[LENGTH:6]-VL.a(10:3)-CL(11:4){1}|VH.b(12:19)-L(13)[LENGTH:6]-VH.a(14:21)-CH1(15:22){1}-H(16:5){2}-CH2(17:6)-CH3(18:7)|VL.b(19:12)-L(20)[LENGTH:6]-VL.a(21:14)-CL(22:15){1}"},{id:"E20",name:"Fab-/scFv-hetFc",family:"Fc fusion proteins",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:12){2}-CH2(4:13)-CH3>(5:14)|VL.a(6:1)-CL(7:2){1}|VL.b(8:10)-L(9)[LENGTH:16]-VH.b(10:8)-L(11)[LENGTH:7]-H(12:3){2}-CH2(13:4)-CH3@(14:5)"},{id:"E21",name:"Fab-/sdAb-hetFc",family:"Fc fusion proteins",val:"1+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VHH.b(8)-L(9)[LENGTH:5]-H(10:3){2}-CH2(11:4)-CH3@(12:5)"},{id:"E22",name:"scFv2-scFc",family:"Fc fusion proteins",val:"1+1",abml:"VH.a(1:3)-L(2)[LENGTH:15]-VL.a(3:1)-L(4)[LENGTH:5]-VH.b(5:7)-L(6)[LENGTH:15]-VL.b(7:5)-H(8:12){2}-CH2(9:13)-CH3(10:14)-L(11)[LENGTH:20]-H(12:8){2}-CH2(13:9)-CH3(14:10)"},{id:"E23",name:"DART-hetFc",family:"Fc fusion proteins",val:"1+1",abml:"VH.a(1:9)-L(2)[LENGTH:5]-VL.b(3:7)-H(4:10){2}-CH2(5:11)-CH3>(6:12)|VH.b(7:3)-L(8)[LENGTH:5]-VL.a(9:1)-H(10:4){2}-CH2(11:5)-CH3@(12:6)"},{id:"E24",name:"Fab-/sdAb2-hetFc",family:"Fc fusion proteins",val:"2+1",abml:"VH.a(1:6)-CH1(2:7){1}-H(3:11){2}-CH2(4:12)-CH3>(5:13)|VL.a(6:1)-CL(7:2){1}|VHH.b(8)-L(9)[LENGTH:10]-VHH.b(10)-H(11:3){2}-CH2(12:4)-CH3@(13:5)"},{id:"E25",name:"Fab-/Fab-scFv-hetFc",family:"Fc fusion proteins",val:"2+1",abml:"VH.a(1:10)-CH1(2:11){1}-L(3)[LENGTH:10]-VH.b(4:6)-L(5)[LENGTH:15]-VL.b(6:4)-H(7:14){2}-CH2(8:15)-CH3>(9:16)|VL.a(10:1)-CL(11:2){1}|VH.a(12:17)-CH1(13:18){1}-H(14:7){2}-CH2(15:8)-CH3@(16:9)|VL.a(17:12)-CL(18:13){1}"},{id:"E26",name:"Tandem scFv (scFv2 / BiTE)",family:"Fc-less",val:"1+1",abml:"VH.a(1:3)-L(2)[LENGTH:15]-VL.a(3:1)-L(4)[LENGTH:5]-VH.b(5:7)-L(6)[LENGTH:15]-VL.b(7:5)"},{id:"E27",name:"Trivalent sdAb (sdAb3)",family:"Fc-less",val:"1+1+1",abml:"VHH.a(1)-L(2)[LENGTH:15]-VHH.b(3)-L(4)[LENGTH:15]-VHH.c(5)"},{id:"E28",name:"DART (Fc-less)",family:"Fc-less",val:"1+1",abml:"VH.a(1:7)-L(2)[LENGTH:5]-VL.b(3:5)-H*(4:8){1}[MOD:DISULFIDE]|VH.b(5:3)-L(6)[LENGTH:5]-VL.a(7:1)-H*(8:4){1}[MOD:DISULFIDE]"},{id:"E29",name:"TandAb",family:"Fc-less",val:"2+2",abml:"VH.a(1:14)-L(2)[LENGTH:5]-VL.b(3:12)-L(4)[LENGTH:5]-VH.b(5:10)-L(6)[LENGTH:5]-VL.a(7:8)|VH.a(8:7)-L(9)[LENGTH:5]-VL.b(10:5)-L(11)[LENGTH:5]-VH.b(12:3)-L(13)[LENGTH:5]-VL.a(14:1)"},{id:"E30",name:"sdAb2-scFv (TriTAC)",family:"Fc-less",val:"1+1+1",abml:"VHH.a(1)-L(2)[LENGTH:10]-VHH.b(3)-L(4)[LENGTH:10]-VH.c(5:7)-L(6)[LENGTH:15]-VL.c(7:5)"},{id:"M01",name:"IgG1",family:"Core formats",val:"2",abml:"VH.a(1:6)-CH1(2:7)-H(3:7,10){1,2}[LENGTH:16]-CH2(4)-CH3(5:12)|VL.a(6:1)-CL(7:2,3){0,1}|VH.a(8:13)-CH1(9:14)-H(10:14,3){1,2}[LENGTH:16]-CH2(11)-CH3(12:5)|VL.a(13:8)-CL(14:9,10){0,1}"},{id:"M02",name:"IgG4 \xB7 S228P",family:"Core formats",val:"2",abml:"VH.a(1:6)-CH1(2:7){1}-H*(3:10){2}[LENGTH:13][MOD:STABILIZATION,NOTE:S228P]-CH2(4)-CH3(5:12)|VL.a(6:1)-CL(7:2){1}|VH.a(8:13)-CH1(9:14){1}-H*(10:3){2}[LENGTH:13][MOD:STABILIZATION,NOTE:S228P]-CH2(11)-CH3(12:5)|VL.a(13:8)-CL(14:9){1}"},{id:"M03",name:"Fab",family:"Core formats",val:"1",abml:"VH.a(1:4)-CH1(2:5)-H(3:5){1}[LENGTH:5]|VL.a(4:1)-CL(5:2,3){0,1}"},{id:"M04",name:"VHH-Fc",family:"Core formats",val:"2",abml:"VHH.a(1)-H*(2:6){2}[LENGTH:16][MOD:OTHER,NOTE:C220S]-CH2(3)-CH3(4:8)|VHH.a(5)-H*(6:2){2}[LENGTH:16][MOD:OTHER,NOTE:C220S]-CH2(7)-CH3(8:4)"},{id:"M05",name:"scFv",family:"Core formats",val:"1",abml:"VH.a(1:3)-L(2)[LENGTH:15]-VL.a(3:1)"},{id:"M06",name:"scFv \xB7 VL first",family:"Core formats",val:"1",abml:"VL.a(1:3)-L(2)[LENGTH:20]-VH.a(3:1)"},{id:"M07",name:"Tandem VHH",family:"Core formats",val:"1+1",abml:"VHH.a(1)-L(2)[LENGTH:15]-VHH.b(3)"}];var di=["VHH","VL","CL","VH","CH1","CH2","CH3","CH4","CHS","H","J","L","X","C"],Pt=[">","@","+","_","!","*"],li=["ANTI","MOD","TYPE","LENGTH","NOTE"];var ia=new Set([...di,"CH5"]),ra=new Set([...li,"CLASS"]),oa=new Set(Pt),qt=class extends Error{},Yi=class{constructor(n,t){this.input=n;this.strict=t;let i=[],r=!1;for(let o=0;o<n.length;o++){let s=n.charAt(o);(r||!/\s/.test(s))&&(i.push(s),this.offsets.push(o)),s==="["&&!r&&n.indexOf("]",o+1)>=0&&(r=!0),s==="]"&&(r=!1)}this.text=i.join("")}input;strict;text;offsets=[];pos=0;diagnostics=[];get eof(){return this.pos>=this.text.length}get char(){return this.text.charAt(this.pos)}span(n,t=this.pos){let i=this.offsets[n]??this.input.length;return{start:i,end:t>n?(this.offsets[t-1]??i)+1:i}}match(n){n.lastIndex=this.pos;let t=n.exec(this.text)?.[0];return t!==void 0&&(this.pos+=t.length),t}atSequence(){return/^(?:ASEQ|DSEQ)\(/i.test(this.text.slice(this.pos,this.pos+5))}take(n){return this.char!==n?!1:(this.pos++,!0)}need(n){this.take(n)||this.fail("expected-token",`Expected ${n}`)}report(n,t,i,r="error"){this.diagnostics.push({code:n,message:t,span:i,severity:r})}fail(n,t,i=this.pos){throw this.report(n,t,this.span(i,Math.max(this.pos,i+ +!this.eof))),new qt(t)}integer(n){let t=this.pos,i=this.match(/\d+/y),r=Number(i);return(!Number.isSafeInteger(r)||r<n)&&this.fail("invalid-integer",`Expected an integer \u2265 ${n}`,t),r}integers(n){let t=[this.integer(n)];for(;this.take(",");)t.push(this.integer(n));return t}extension(n,t){this.report("extension",`${n} is not part of AbML V1.3`,this.span(t),this.strict?"error":"info")}comments(){let n=[];this.need("["),this.text.indexOf("]",this.pos)<0&&this.fail("unclosed-comment","Comment group is missing a closing ]",this.pos-1);do{this.match(/\s*/y);let t=this.pos,i=this.match(/[a-z]+/iy)?.toUpperCase();(!i||!ra.has(i))&&this.fail("unknown-comment-key","Unknown or missing comment keyword",t),i==="CLASS"&&this.extension(i,t),this.match(/\s*/y),this.need(":");let r=this.match(i==="NOTE"?/[^\]]*/y:/[^,\]]*/y)??"";n.push({key:i,value:r,span:this.span(t)})}while(this.take(","));return this.need("]"),n}domain(){let n=this.pos,t=this.match(/[a-z][a-z0-9]*?(?=(?:ASEQ|DSEQ)\(\d+\)=|[^a-z0-9]|$)/iy)?.toUpperCase();(!t||!ia.has(t))&&this.fail("unknown-domain",t?`Unsupported domain type: ${t}`:"Missing domain type",n),t==="CH5"&&this.extension(t,n);let i=[],r,o;for(;!this.eof;){let l=this.char;if(oa.has(l))i.push(l),this.pos++;else if(this.take("^"))this.report("retired-conjugation","Conjugation site modifier (^) is no longer supported",this.span(this.pos-1));else if(this.take("'")||this.take("\u2019"))r!==void 0&&this.fail("duplicate-split","Only one split index is allowed"),r=this.integer(1);else if(this.take("."))o!==void 0&&this.fail("duplicate-specificity","Only one specificity token is allowed"),o=this.match(/[a-z]+?(?=(?:ASEQ|DSEQ)\(\d+\)=|[^a-z]|$)/iy)?.toLowerCase(),o||this.fail("invalid-specificity","Expected one or more specificity letters");else break}let s,a=[],d=[];this.take("(")?(s=this.integer(1),this.take(":")&&(a=this.integers(1)),this.need(")"),this.take("{")&&(d=this.integers(0),this.need("}"))):this.char==="{"&&this.fail("unnumbered-disulfide","Disulfide counts require a domain reference");let c=[];for(;this.char==="[";)c.push(this.comments());return{type:t,modifiers:i,partners:a,disulfides:d,commentGroups:c,span:this.span(n),...s===void 0?{}:{id:s},...r===void 0?{}:{split:r},...o===void 0?{}:{specificity:o}}}sequence(){let n=this.pos,t=this.match(/(?:ASEQ|DSEQ)/iy)?.toUpperCase();this.need("(");let i=this.integer(1);this.need(")"),this.need("=");let r=this.match(/[a-z]+?(?=(?:ASEQ|DSEQ)\(\d+\)=|[^a-z]|$)/iy)?.toUpperCase();return r||this.fail("invalid-sequence","Expected one or more sequence letters"),this.need(";"),{kind:t,id:i,value:r,span:this.span(n)}}recoverDomain(){for(;!this.eof&&this.char!=="-"&&this.char!=="|"&&!this.atSequence();){if(this.char==="["){let n=this.text.indexOf("]",this.pos+1);if(n>=0){this.pos=n+1;continue}}this.pos++}}chain(){let n=this.pos,t=[];do try{t.push(this.domain()),!this.eof&&this.char!=="-"&&this.char!=="|"&&!this.atSequence()&&this.fail("expected-separator","Expected a domain or chain separator")}catch(i){if(!(i instanceof qt))throw i;this.recoverDomain()}while(this.take("-"));return{domains:t,span:this.span(n)}}parse(){let n=[],t=[];do{let i=this.pos;if(this.match(/\[\s*ADC\s*\]/iy))for(this.report("retired-adc","[ADC] is no longer supported",this.span(i));!this.eof&&this.char!=="|"&&!this.atSequence();)this.pos++;else{let r=this.chain();r.domains.length>0&&n.push(r)}}while(this.take("|"));for(;!this.eof;){if(!this.atSequence())this.report("unexpected-tail","Expected an ASEQ or DSEQ record",this.span(this.pos,this.pos+1));else try{t.push(this.sequence());continue}catch(i){if(!(i instanceof qt))throw i}for(;!this.eof&&!this.atSequence()&&!this.take(";");)this.pos++}return{molecule:{chains:n,sequences:t},diagnostics:this.diagnostics}}};function yt(e,n={}){return new Yi(e,n.strict??!1).parse()}var jn=["IgG1","IgG1(REM)","IgG4"];function At(e){return e==="WO2025128706A1_4"?"WO2025128706A1_3":e}function et(e,n,t,i){return{sequence:i,accession:e,version:n,regions:[],sourceUrl:`https://www.uniprot.org/uniprotkb/${e.split("-")[0]}/entry`,source:`Human UniProtKB ${e} (${n}), residues ${t}\u2013${t+i.length-1}`}}var ui=(e,n)=>et("P01857-1","entry 245, SV 2, secreted",e,n),fi=(e,n)=>et("P01861-1","entry 196, SV 2, secreted",e,n),Xn={CH1:ui(1,"ASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKV"),H:ui(99,"EPKSCDKTHTCPPCPA"),CH2:ui(115,"PELLGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSHEDPEVKFNWYVDGVEVHNAKTKPREEQYNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKALPAPIEKTISKAKG"),CH3:ui(225,"QPREPQVYTLPPSRDELTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSKLTVDKSRWQQGNVFSCSVMHEALHNHYTQKSLSLSPGK")};function mi(e,n=e.sequence){return{...e,sequence:n,accession:"Y14737",version:"IGHG1*03",sourceUrl:"https://www.ebi.ac.uk/ena/browser/view/Y14737",source:`Human IgG1(REM) (IGHG1*03, ENA Y14737), ${e.source.slice(e.source.lastIndexOf("residues"))}`}}var Ke={IgG1:Xn,"IgG1(REM)":{CH1:mi(Xn.CH1,Xn.CH1.sequence.replace(/KKV$/,"KRV")),H:mi(Xn.H),CH2:mi(Xn.CH2),CH3:mi(Xn.CH3,Xn.CH3.sequence.replace("SRDELT","SREEMT"))},IgG4:{CH1:fi(1,"ASTKGPSVFPLAPCSRSTSESTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTKTYTCNVDHKPSNTKVDKRV"),H:fi(99,"ESKYGPPCPSCPA"),CH2:fi(112,"PEFLGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAK"),CH3:fi(221,"GQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLGK")}},sa=[216,217,218,219,220,224,225,226,227,228,229,230,231];function Ct(e,n,t){return!Number.isInteger(t)||t<0||t>=Ke[e][n].sequence.length?void 0:n==="H"&&e==="IgG4"?sa[t]:{CH1:118,H:216,CH2:232,CH3:e==="IgG4"?341:342}[n]+t}var hi=[{gene:"IGLC1",...et("P0CG04","IGLC1 example; entry 108, SV 1",1,"GQPKANPTVTLFPPSSEELQANKATLVCLISDFYPGAVTVAWKADGSPVKAGVETTKPSKQSNNKYAASSYLSLTPEQWKSHRSYSCQVTHEGSTVEKTVAPTECS")},{gene:"IGLC2",...et("P0DOY2","IGLC2; SV 1",1,"GQPKAAPSVTLFPPSSEELQANKATLVCLISDFYPGAVTVAWKADSSPVKAGVETTTPSKQSNNKYAASSYLSLTPEQWKSHRSYSCQVTHEGSTVEKTVAPTECS")},{gene:"IGLC3",...et("P0DOY3","IGLC3; SV 1",1,"GQPKAAPSVTLFPPSSEELQANKATLVCLISDFYPGAVTVAWKADSSPVKAGVETTTPSKQSNNKYAASSYLSLTPEQWKSHKSYSCQVTHEGSTVEKTVAPTECS")},{gene:"IGLC7",...et("A0M8Q6","IGLC7; SV 3",1,"GQPKAAPSVTLFPPSSEELQANKATLVCLVSDFNPGAVTVAWKADGSPVKVGVETTKPSKQSNNKYAASSYLSLTPEQWKSHRSYSCRVTHEGSTVEKTVAPAECS")}],nt={kappa:{gene:"IGKC",...et("P01834","entry 222, SV 2",1,"RTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC")},lambda:hi[1]};function lo(e,n,t,i){let r=["FR1","CDR1","FR2","CDR2","FR3","CDR3","FR4"],o="",s=e.map((a,d)=>{let c=o.length;return o+=typeof a=="number"?"X".repeat(a):a,{name:r[d],start:c,end:o.length}});return{sequence:o,regions:s,accession:n,sourceUrl:t,source:`${i}, example framework with IMGT CDRs masked`}}function pi(e,n,t,i){return lo(i,`${e}_${n}`,`https://www.rcsb.org/structure/${e}`,`${t}, PDB ${e} entity ${n}`)}var _n=pi("1LIL",1,"Human CLE V\u03BB",["YEVTQPPSLSVSPGQTARITCSGE",6,"VCWYQQRPGQSPVVVIY",3,"RRPSGIPERFSGSSSGNTATLTISGTQTLDEADYYC",10,"FGGGTKLTVL"]),en={VHH:pi("3K1K",2,"Dromedary enhancer VHH",["QVQLVESGGALVQPGGSLRLSCAAS",8,"MRWYRQAPGKEREWVAG",8,"SYEDSVKGRFTISRDDARNTVYLQMNSLKPEDTAVYYC",8,"WGQGTQVTVSS"]),VH:pi("3WD5",3,"Human adalimumab VH",["EVQLVESGGGLVQPGRSLRLSCAAS",8,"MHWVRQAPGKGLEWVSA",8,"DYADSVEGRFTISRDNAKNSLYLDMNSLRAEDTAVYYC",14,"WGQGTLVTVSS"]),kappa:pi("3WD5",2,"Human adalimumab V\u03BA",["DIQMTQSPSSLSASVGDRVTITCRAS",6,"LAWYQQKPGKAPKLLIY",3,"TLQSGVPSRFSGSGSGTDFTLTISSLQPEDVATYYC",9,"FGQGTKVEIK"]),lambda:lo(["SYVLTQPPSVSVAPGQTARITCGGN",6,"VHWYQQKPGQAPVLVVY",3,"DRPSGIPERFSGSNSGNTATLTISRVEAGDEADYYC",11,"FGGGTKLTVL"],"WO2025128706A1_3","https://patents.google.com/patent/WO2025128706A1/en","Human faricimab Ang-2 V\u03BB (IGLV3-21, SEQ ID NO 3)")},kd=new Map(Object.entries({Ala:"A",Arg:"R",Asn:"N",Asp:"D",Cys:"C",Gln:"Q",Glu:"E",Gly:"G",His:"H",Ile:"I",Leu:"L",Lys:"K",Met:"M",Phe:"F",Pro:"P",Ser:"S",Thr:"T",Trp:"W",Tyr:"Y",Val:"V"}));var mn={VH:{presetId:"DSFV-H44C",position:44},VL:{presetId:"DSFV-L100C",position:100}},Kt=e=>e.type==="VH"||e.type==="VL"?e.type:void 0,Zi=/^[ACDEFGHIKLMNPQRSTVWY]$/;function Ot(e){let n=e.metadata?.frEdit;if(n&&(!Kt(e)||e.split!==void 0))throw Error("FR edit metadata is incompatible with this domain.");return n}function Ji(e,n,t,i){if(i?.evidence.domain_id!==e.id||i?.evidence.domain_type!==n)return;let r=i.variable_numbering.filter(c=>c.scheme==="Kabat"),o=r[0];if(r.length!==1||!o)return;let s=new Set,a=new Set;if(o.unnumbered!==t.length-o.residues.length||o.residues.some(c=>{let l=`${c.position}${c.insertion}`;return s.has(l)||a.has(c.domain_position)||t[c.domain_position-1]!==c.observed?!0:(s.add(l),a.add(c.domain_position),!1)}))throw Error(`Stale or conflicting backend Kabat numbering for ${n}.`);let d=o.residues.find(c=>c.position===mn[n].position&&c.insertion==="");return d===void 0?void 0:d.domain_position-1}var uo=e=>e==="CH2"||e==="CH3"||e==="H";function fo(e,n,t,i){let{chain:r,index:o}=n,s=e.chains[r]?.domains,a=s?.[o];if(!a||a.split!==void 0||a.type!==t&&a.type!==i)return;let d=o+(a.type===t?1:-1),c=s?.[d];return c?.type===(a.type===t?i:t)&&c.split===void 0?{chain:r,index:d}:void 0}function Q(e,n,t,...i){return{id:e,kind:n,category:t,sites:i.map(r=>{let[,o,s,a]=/^([A-Z]+)(\d+)([A-Z]|del)$/.exec(r);return{from:o,eu:Number(s),to:a==="del"?"":a}})}}var Qn=["IgG1","IgG1(REM)"],Xi=["IgG4"],Bn=(e,n,...t)=>({...Q(e,"CH2","effector",...t),term:"NOFCGR",supportedSubclasses:n}),Rn=(e,n,t,...i)=>({...Q(e,n,"effector",...i),term:t,supportedSubclasses:Qn}),gi=(e,...n)=>({...Q(e,"CH3","kih",...n),term:"OTHER",supportedSubclasses:Qn}),aa=[Bn("FES",Qn,"L234F","L235E","P331S"),Bn("FEA",Qn,"L234F","L235E","D265A"),Bn("DAPA",Qn,"D265A","P329A"),Bn("LALAPA",Qn,"L234A","L235A","P329A"),Bn("L235E-P329G",Xi,"L235E","P329G"),Bn("FALA-P329G",Xi,"F234A","L235A","P329G"),Bn("LALAGA",Qn,"L234A","L235A","G237A"),Bn("AEASS",Qn,"L234A","L235E","G237A","A330S","P331S"),{...Q("D265A","CH2","effector","D265A"),term:"NOFCGR"},Rn("DE","CH2","ENHANCEFCGR","S239D","I332E"),Rn("DLE","CH2","ENHANCEFCGR","S239D","A330L","I332E"),Rn("GAALIE","CH2","ENHANCEFCGR","G236A","A330L","I332E"),Rn("GASDALIE","CH2","ENHANCEFCGR","G236A","S239D","A330L","I332E"),Rn("SELF","CH2","ENHANCEFCGR2B","S267E","L328F"),Rn("HEXABODY-E430G","CH3","ENHANCECDC","E430G"),Rn("HEXABODY-E345R","CH3","ENHANCECDC","E345R"),Rn("LPLIL-CH2","CH2","ENHANCEFCGR","F243L","R292P","Y300L","V305I"),Rn("LPLIL-CH3","CH3","ENHANCEFCGR","P396L"),{...Q("IgG4-R409K","CH3","other","R409K"),term:"STABILIZATION",supportedSubclasses:Xi},{...Q("GKdel","CH3","other","G446del","K447del"),term:"OTHER",deletion:"c-terminal"},{...Q("QL-CH2","CH2","fcrn","T250Q"),term:"ENHANCEFCRN"},{...Q("QL-CH3","CH3","fcrn","M428L"),term:"ENHANCEFCRN"},{...Q("N434A","CH3","fcrn","N434A"),term:"ENHANCEFCRN"},gi("ZW1-A","T350V","L351Y","F405A","Y407V"),gi("ZW1-B","T350V","T366L","K392L","T394W"),gi("EW-RVT-A","K360E","K409W"),gi("EW-RVT-B","Q347R","D399V","F405T")];function Ht(e,n){return e.kind===n.kind&&e.sites.length>n.sites.length&&n.sites.every(({from:t,eu:i,to:r})=>e.sites.some(o=>o.eu===i&&o.from===t&&o.to===r))}var tt=[["ZW1-A","ZW1-B"],["EW-RVT-A","EW-RVT-B"]],Ve=[...aa,Q("YTE","CH2","fcrn","M252Y","S254T","T256E"),Q("LS","CH3","fcrn","M428L","N434S"),Q("LALAPG","CH2","effector","L234A","L235A","P329G"),Q("LALA","CH2","effector","L234A","L235A"),Q("N297A","CH2","effector","N297A"),Q("N297G","CH2","effector","N297G"),Q("N297Q","CH2","effector","N297Q"),Q("P329G","CH2","effector","P329G"),Q("FALA","CH2","effector","F234A","L235A"),{...Q("L235E","CH2","effector","L235E"),supportedSubclasses:["IgG4"]},{...Q("K447del","CH3","other","K447del"),deletion:"c-terminal"},Q("RF","CH3","other","H435R","Y436F"),Q("C220S","H","disulfide","C220S"),{...Q("H-upper-del","H","other","E216del","P217del","K218del","S219del","C220del"),deletion:"n-terminal"},Q("cFAE-F405L","CH3","kih","F405L"),Q("cFAE-K409R","CH3","kih","K409R"),Q("cFAE-R409K","CH3","kih","R409K"),{...Q("cFAE-F405L-R409K","CH3","kih","F405L","R409K"),supportedSubclasses:["IgG4"]},Q("IHH-AAA-CH2","CH2","fcrn","I253A","H310A"),Q("IHH-AAA-CH3","CH3","fcrn","H435A"),Q("DDKK-pos-D","CH3","kih","D356K","D399K"),Q("DDKK-pos-E","CH3","kih","E356K","D399K"),Q("DDKK-neg-K","CH3","kih","K392D","K409D"),Q("DDKK-neg-R","CH3","kih","K392D","R409D"),Q("ARTS3-pos-D","CH3","kih","D356K"),Q("ARTS3-pos-E","CH3","kih","E356K"),Q("ARTS3-neg","CH3","kih","K439E"),Q("KIH-knob","CH3","kih","T366W"),Q("KIH-hole","CH3","kih","T366S","L368A","Y407V"),Q("KIH-S354C","CH3","disulfide","S354C"),Q("KIH-Y349C","CH3","disulfide","Y349C"),Q("S228P","H","other","S228P")];function Un(e){let n=/^(DDKK|ARTS3)-(pos|neg)(?:-[A-Z])?$/.exec(e);return n?{family:n[1],sign:n[2]}:void 0}function mo(e,n,t){let i=e.deletion==="n-terminal"?e.sites.at(-1).eu+1:e.sites[0].eu-1,r=t.indexOf(i);return r<0?void 0:n[r]}function po(e){switch(/-(?:pos|neg)-([DEKR])$/.exec(e)?.[1]){case"D":return"IgG1 G1m1";case"E":return"IgG1 nG1m1 / IgG4";case"K":return"IgG1";case"R":return"IgG4";default:return""}}function Tn(e){let n=Ve.find(({id:t})=>t===e);if(n?.deletion&&n.sites.length>1)return`\u0394${n.sites[0].eu}\u2013${n.sites.at(-1).eu} ${n.sites.map(({from:t})=>t).join("")} (EU)`;if(n)return`${n.sites.map(({from:t,eu:i,to:r})=>`${t}${i}${r||"del"}`).join(" / ")} (EU)`;for(let t of["VH","VL"]){let{presetId:i,position:r}=mn[t];if(i===e)return`${t} ${t[1]}${r}C (Kabat)`}return""}var ho={pairing:{KiH:["KIH-knob","KIH-hole"],"DD-KK":["DDKK-pos-D","DDKK-pos-E","DDKK-neg-K","DDKK-neg-R"],"ART-S3":["ARTS3-pos-D","ARTS3-pos-E","ARTS3-neg"],ZW1:tt[0],"EW-RVT":tt[1],cFAE:["cFAE-F405L","cFAE-K409R","cFAE-F405L-R409K"]},fcrn:{"IHH-AAA":["IHH-AAA-CH2","IHH-AAA-CH3"],YTE:["YTE"],LS:["LS"],N434A:["N434A"],QL:["QL-CH2","QL-CH3"],RF:["RF"]},hexabody:["HEXABODY-E345R","HEXABODY-E430G"]};function bi(e){let n=Object.entries(ho.pairing).filter(([,t])=>t.some(e)).map(([t])=>t);return n.filter(t=>t!=="ART-S3"||!n.includes("DD-KK")||e("ARTS3-neg"))}var Oe=[{id:"DSFV-H44C",name:"VH H44C (Kabat)",domain:"VH",flag:"*",term:"DISULFIDE",scope:"selected"},{id:"DSFV-L100C",name:"VL L100C (Kabat)",domain:"VL",flag:"*",term:"DISULFIDE",scope:"selected"},{id:"YTE",name:"YTE",domain:"CH2",flag:"*",term:"ENHANCEFCRN",scope:"fc"},{id:"LS",name:"LS",domain:"CH3",flag:"*",term:"ENHANCEFCRN",scope:"fc"},{id:"LALA",name:"LALA",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"LALAPG",name:"LALAPG",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"P329G",name:"P329G",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"FALA",name:"FALA",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"L235E",name:"L235E",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"cFAE-F405L",name:"cFAE F405L",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"},{id:"cFAE-K409R",name:"cFAE K409R",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"},{id:"cFAE-R409K",name:"cFAE R409K",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"},{id:"cFAE-F405L-R409K",name:"cFAE F405L/R409K",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"},{id:"K447del",name:"K447del",domain:"CH3",flag:"*",term:"OTHER",scope:"fc"},{id:"S228P",name:"S228P",domain:"H",flag:"*",term:"STABILIZATION",scope:"fc"},{id:"C220S",name:"C220S",domain:"H",flag:"*",term:"OTHER",scope:"selected"},{id:"H-upper-del",name:"Upper hinge \u0394216\u2013220",domain:"H",flag:"*",term:"OTHER",scope:"selected"},{id:"RF",name:"RF",domain:"CH3",flag:"*",term:"NOPROTEINA",scope:"selected"},{id:"KIH-knob",name:"KIH knob",domain:"CH3",flag:">",scope:"selected"},{id:"KIH-hole",name:"KIH hole",domain:"CH3",flag:"@",scope:"selected"},{id:"KIH-S354C",name:"S354C",domain:"CH3",flag:"*",term:"DISULFIDE",scope:"selected"},{id:"KIH-Y349C",name:"Y349C",domain:"CH3",flag:"*",term:"DISULFIDE",scope:"selected"},{id:"IHH-AAA-CH2",name:"IHH-AAA (CH2)",domain:"CH2",flag:"*",term:"REDUCEFCRN",scope:"fc"},{id:"IHH-AAA-CH3",name:"IHH-AAA (CH3)",domain:"CH3",flag:"*",term:"REDUCEFCRN",scope:"fc"},{id:"DDKK-pos-D",name:"DD\u2013KK (+) D356K",domain:"CH3",flag:"+",scope:"selected"},{id:"DDKK-pos-E",name:"DD\u2013KK (+) E356K",domain:"CH3",flag:"+",scope:"selected"},{id:"DDKK-neg-K",name:"DD\u2013KK (\u2212) K409D",domain:"CH3",flag:"_",scope:"selected"},{id:"DDKK-neg-R",name:"DD\u2013KK (\u2212) R409D",domain:"CH3",flag:"_",scope:"selected"},{id:"ARTS3-pos-D",name:"ART-S3 (+) D356K",domain:"CH3",flag:"+",scope:"selected"},{id:"ARTS3-pos-E",name:"ART-S3 (+) E356K",domain:"CH3",flag:"+",scope:"selected"},{id:"ARTS3-neg",name:"ART-S3 (\u2212)",domain:"CH3",flag:"_",scope:"selected"},{id:"charge-positive",name:"Positive charge",domain:"CH3",flag:"+",scope:"selected"},{id:"charge-negative",name:"Negative charge",domain:"CH3",flag:"_",scope:"selected"},{id:"N297A",name:"N297A",domain:"CH2",flag:"!",scope:"fc"},{id:"N297Q",name:"N297Q",domain:"CH2",flag:"!",scope:"fc"},{id:"N297G",name:"N297G",domain:"CH2",flag:"!",scope:"fc"},{id:"FES",name:"FES",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"FEA",name:"FEA",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"DAPA",name:"DAPA",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"LALAPA",name:"LALAPA",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"L235E-P329G",name:"L235E-P329G",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"FALA-P329G",name:"FALA-P329G",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"LALAGA",name:"LALAGA",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"AEASS",name:"AEASS",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"D265A",name:"D265A",domain:"CH2",flag:"*",term:"NOFCGR",scope:"fc"},{id:"DE",name:"DE",domain:"CH2",flag:"*",term:"ENHANCEFCGR",scope:"fc"},{id:"DLE",name:"DLE",domain:"CH2",flag:"*",term:"ENHANCEFCGR",scope:"fc"},{id:"GAALIE",name:"GAALIE",domain:"CH2",flag:"*",term:"ENHANCEFCGR",scope:"fc"},{id:"GASDALIE",name:"GASDALIE",domain:"CH2",flag:"*",term:"ENHANCEFCGR",scope:"fc"},{id:"SELF",name:"SELF",domain:"CH2",flag:"*",term:"ENHANCEFCGR2B",scope:"fc"},{id:"LPLIL-CH2",name:"LPLIL-CH2",domain:"CH2",flag:"*",term:"ENHANCEFCGR",scope:"fc"},{id:"QL-CH2",name:"QL-CH2",domain:"CH2",flag:"*",term:"ENHANCEFCRN",scope:"fc"},{id:"HEXABODY-E430G",name:"HEXABODY-E430G",domain:"CH3",flag:"*",term:"ENHANCECDC",scope:"fc"},{id:"HEXABODY-E345R",name:"HEXABODY-E345R",domain:"CH3",flag:"*",term:"ENHANCECDC",scope:"fc"},{id:"LPLIL-CH3",name:"LPLIL-CH3",domain:"CH3",flag:"*",term:"ENHANCEFCGR",scope:"fc"},{id:"IgG4-R409K",name:"IgG4-R409K",domain:"CH3",flag:"*",term:"STABILIZATION",scope:"fc"},{id:"GKdel",name:"GKdel",domain:"CH3",flag:"*",term:"OTHER",scope:"fc"},{id:"QL-CH3",name:"QL-CH3",domain:"CH3",flag:"*",term:"ENHANCEFCRN",scope:"fc"},{id:"N434A",name:"N434A",domain:"CH3",flag:"*",term:"ENHANCEFCRN",scope:"fc"},{id:"ZW1-A",name:"ZW1-A",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"},{id:"ZW1-B",name:"ZW1-B",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"},{id:"EW-RVT-A",name:"EW-RVT-A",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"},{id:"EW-RVT-B",name:"EW-RVT-B",domain:"CH3",flag:"*",term:"OTHER",scope:"selected"}],ca=["DDKK-pos-D","DDKK-pos-E","DDKK-neg-K","DDKK-neg-R","ARTS3-pos-D","ARTS3-pos-E","ARTS3-neg"],go=["cFAE-F405L","cFAE-K409R","cFAE-R409K","cFAE-F405L-R409K"],da=[...["N297A","N297G","N297Q","SELF"].flatMap(e=>["DE","DLE","GAALIE","GASDALIE","SELF","LPLIL-CH2"].filter(n=>n!==e).map(n=>[e,n])),["LS","N434A"],["IgG4-R409K","DDKK-neg-R","DDKK-neg-K"],["ZW1-A","ZW1-B"],["EW-RVT-A","EW-RVT-B"],["K447del","GKdel"],["FES","FEA","LALA","LALAPG","FALA","L235E","LALAPA","LALAGA","AEASS","FALA-P329G","L235E-P329G"],["LALAPG","LALAPA","DAPA","P329G","L235E-P329G","FALA-P329G"],["DAPA","FEA","D265A"],["DE","DLE","GAALIE","GASDALIE"],["AEASS","DLE","GAALIE","GASDALIE"],["KIH-knob","KIH-hole"],["KIH-S354C","KIH-Y349C"],["C220S","H-upper-del"],["charge-positive","charge-negative",...ca],["IHH-AAA-CH3","RF"],go,["N297A","N297G","N297Q"],["DDKK-neg-K","DDKK-neg-R",...go],["YTE","IHH-AAA-CH2"],["LS","IHH-AAA-CH3"]],jt=(e,n)=>e!==n&&(da.some(t=>t.includes(e)&&t.includes(n))||bi(t=>t===e||t===n).length>1);function bo(e,n,t){return n.type===t.domain&&n.modifiers.includes(t.flag)&&e.some(i=>i.key==="NOTE"&&i.value.trim()===t.id)&&(!t.term||e.some(i=>i.key==="MOD"&&i.value.trim().toUpperCase()===t.term))}var yi=Object.freeze({NOFCGR:"Effector silencing (NOFCGR)",ENHANCEFCGR:"Enhanced Fc\u03B3 receptor engagement (ENHANCEFCGR)",ENHANCEFCGR2B:"Enhanced Fc\u03B3RIIb engagement (ENHANCEFCGR2B)",ENHANCECDC:"Enhanced complement activity (ENHANCECDC)",REDUCEFCRN:"Reduced FcRn binding (REDUCEFCRN)",ENHANCEFCRN:"FcRn half-life extension (ENHANCEFCRN)",NOPROTEINA:"No Protein A binding (NOPROTEINA)",NOGLYCOS:"Aglycosylated (NOGLYCOS)",STABILIZATION:"Hinge stabilization (STABILIZATION)",DISULFIDE:"Engineered disulfide (DISULFIDE)"});function Ai(e,{hideManagedPresets:n=!1}={}){return e.commentGroups.flatMap((t,i)=>{let r=Oe.find(s=>bo(t,e,s)),o=r?.term?t.findIndex(s=>s.key==="MOD"&&s.value.trim().toUpperCase()===r.term):-1;return t.flatMap((s,a)=>{let d=!!r&&(s.key==="NOTE"&&s.value.trim()===r.id||a===o);return n&&d?[]:[{...s,groupIndex:i,commentIndex:a,managed:d}]})})}function zn(e,n){return e.commentGroups.some(t=>bo(t,e,n))}function rt(e){return jn.find(n=>n===e.metadata?.subclass)??null}function la(e){let n=e.metadata?.subclass;return n==="IgA"||n==="IgM"||n==="IgE"?n:void 0}function Et(e){return la(e)!==void 0}function St(e){return e.metadata?.lightType??null}var _t=18.831999999999997;function Ci(e,n){let t=n===1?e.x+e.width:e.x,i=e.y+e.height/2+18;return{anchor:[t,i],bounds:{x:n===1?t:t-_t,y:i-38.4*.88,width:_t,height:42.8*.88}}}function An(e,n,t=0){return e.x<n.x+n.width+t&&n.x<e.x+e.width+t&&e.y<n.y+n.height+t&&n.y<e.y+e.height+t}function nr(e,n,t){return[e.x,e.y,e.width,e.height].every(Number.isFinite)&&e.x>=0&&e.y>=0&&e.x+e.width<=n&&e.y+e.height<=t}function yo(e,n,t,i=0){let r=0,o=1;for(let[s,a,d]of[[0,t.x,t.width],[1,t.y,t.height]]){let c=n[s]-e[s],l=a-i-e[s],u=a+d+i-e[s];if(c===0){if(l>0||u<0)return!1;continue}if(r=Math.max(r,Math.min(l/c,u/c)),o=Math.min(o,Math.max(l/c,u/c)),r>o)return!1}return!0}var ce={surface:"#ffffff",text:"#0f172a",muted:"#52657a",frame:"#cbd5e1",fill:"#f1f5f9",outline:"#455e75",selected:"#2563eb",heavy:"#2b6cb0",light:"#b3d2f2",extra:"#cbd7e3",crosslink:"#475a6b",bond:"#be7a10",glycan:"#2f855a",constant:"#dfebf5",linker:"#7d52c6"},Hi=new Set(["VH","VL","VHH"]),ua=new Set(["VL","X","J"]),tr=new Set(["CH1","CH2","CH3","CH4","CH5","CHS","CL"]),Co=["#286ac3","#ff914b","#0d9488","#d97706","#db2777","#16a34a","#7c3aed","#dc2626"];function Ei(e){let n=new Map,t=new Set(Co.keys());for(let i of e)if(/^[a-h]$/.test(i)){let r=i.charCodeAt(0)-97;t.delete(r),n.set(i,r)}for(let i of[...new Set(e)].sort()){if(n.has(i))continue;let r=t.values().next().value;if(r===void 0)break;n.set(i,r),t.delete(r)}return n}function Ho(e,n){let t=Co[n??-1];return t?e!=="VL"?t:`#${[1,3,5].map(r=>{let o=parseInt(t.slice(r,r+2),16);return Math.round(o+(255-o)*(n===0?.58:.6)).toString(16).padStart(2,"0")}).join("")}`:e==="VL"?ce.light:ce.heavy}function Eo(e,n){if(e==="H")return"#103f40";if(Hi.has(e)&&n===1)return"#482619";if(e==="VL"&&n===0||e==="VHH"&&n===2)return"#122e49";if(tr.has(e))return"#112131";if(Hi.has(e)&&e!=="VL"&&n!==void 0){let t=Ho(e,n),i=[1,3,5].map(o=>((parseInt(t.slice(o,o+2),16)/255+.055)/1.055)**2.4);return i[0]*.2126+i[1]*.7152+i[2]*.0722>.179?"#000":"#fff"}return ua.has(e)?"#192f3c":e==="L"?ce.text:"#fff"}function So(e,n,t=0,i=!1,r){let o=t*Math.PI/180,s=Math.cos(o),a=Math.sin(o),d=((n[0]-e[0])*s+(n[1]-e[1])*a)/2,c=([h,g],S,x)=>[h+s*S-a*x,g+a*S+s*x],l=r?[e,c(e,0,36),c(e,r*56,36),c(e,r*56,0),c(n,r*56,0),c(n,r*56,-36),c(n,0,-36),c(n,0,8)]:i?[e,c(e,0,26),c(e,d,26),c(e,d,0),c(n,-d,0),c(n,-d,-30),c(n,0,-30),c(n,0,8)]:t?[e,c(e,0,50),c(e,d,46),c(e,d,2),c(n,-d,-2),c(n,-d,-51),c(n,0,-43),c(n,0,8)]:[e,c(e,0,39),c(e,d,37),c(e,d,0),c(n,-d,4),c(n,-d,-34),c(n,0,-33),c(n,0,8)],u=l.map((h,g)=>["M","C","","","L","C","",""][g]+h.join(" ")).join(" "),f=l.map(h=>h[0]),H=l.map(h=>h[1]),b=Math.min(...f),E=Math.min(...H);return{path:u,sections:[u],bounds:{x:b,y:E,width:Math.max(...f)-b,height:Math.max(...H)-E}}}function rr(e,n,t=[void 0],i=!1){if(i&&t.length===1){let[h,g]=e,[S,x]=n,L="M"+e.join(" ")+" C"+[h,g+20,S,g,S,x].join(" ");return{path:L,sections:[L],bounds:{x:Math.min(h,S),y:Math.min(g,x),width:Math.abs(S-h),height:Math.max(g+20,x)-Math.min(g,x)}}}let r=n[0]-e[0],o=n[1]-e[1],s=t.length,a=Math.hypot(r,o),d=Math.min(8,a/s/5)/(a||1),c=(h,g=0)=>h===1?n.join(" "):`${e[0]+h*r-g*o} ${e[1]+h*o+g*r}`,l="M"+c(0),u=t.map((h,g)=>{let S=h===2?2:4,x="M"+c(g/s);for(let L=0;L<S;L++){let I="Q"+c((g+(L+.5)/S)/s,L%2?d:-d)+" "+c((g+(L+1)/S)/s);l+=I,x+=I}return x}),f=Math.min(e[0],n[0]),H=Math.min(e[1],n[1]),b=Math.abs(o*d),E=Math.abs(r*d);return{path:l,sections:u,bounds:{x:f-b,y:H-E,width:Math.abs(r)+2*b,height:Math.abs(o)+2*E}}}function vo(e,n,t={}){let{x:i,y:r,width:o,height:s}=n,a=i+o/2,d=r+s/2,c=e==="X"||e==="J"?ce.extra:e==="C"?ce.crosslink:tr.has(e)?ce.constant:Ho(e,t.slot),l=s>=66,u=e==="VL"?[["sky","#548cb6"],["peach","#c18b70"]]:[["blue","#1d5392"],["orange","#b75b2d"]],[f,H]=Hi.has(e)?u[t.slot??-1]??[]:tr.has(e)?["ice"]:[],b=e==="VHH"&&t.slot===2?"#a3e1d0":t.sheen&&f?`url(#abml-${f})`:c,E=t.selected?ce.selected:e==="VHH"&&t.slot===2?"#347766":H??ce.outline,h=`fill="${b}" stroke="${E}" stroke-width="${l?4:1.7}" stroke-linejoin="round"${t.split?' stroke-dasharray="6 3"':""}`;if(e==="H")return`<rect data-glyph="H" x="${i}" y="${r}" width="${o}" height="${s}" rx="${s===24?5:9}" fill="${t.sheen?"url(#abml-aqua)":"#c8ece6"}" stroke="${t.selected?ce.selected:"#387971"}" stroke-width="${l||s===24?4:1.7}"/>`;if(e==="L")return`<path data-glyph="L" d="${rr([a,r],[a,r+s]).path}" fill="none" stroke="${t.selected?ce.selected:ce.linker}" stroke-width="4"/>`;if(t.joint){let S=i+o,x=t.joint===">"?S+Math.min(22,s/5):S-Math.min(14,s/7),L=t.mirror?` transform="translate(${2*a} 0) scale(-1 1)"`:"",w=Math.min(13,s/5),I=t.joint===">"?"v39 q0 5 5 5 h6 a11 11 0 0 1 0 22 h-6 q-5 0 -5 5 v25":"v33 q0 3 -4 5 a18 18 0 0 0 0 34 q4 2 4 5 v19",q=o===78&&s===124?`M${i+14} ${r} h50 q14 0 14 14 ${I} q0 14 -14 14 h-50 q-14 0 -14 -14 v-96 q0 -14 14 -14Z`:`M${i+w} ${r} H${S-w} Q${S} ${r} ${S} ${r+w} V${d-w} C${x} ${d-w} ${x} ${d+w} ${S} ${d+w} V${r+s-w} Q${S} ${r+s} ${S-w} ${r+s} H${i+w} Q${i} ${r+s} ${i} ${r+s-w} V${r+w} Q${i} ${r} ${i+w} ${r}Z`;return`<path${L} data-glyph="constant" d="${q}" ${h}/>`}if(Hi.has(e))return`<path data-glyph="variable" d="${s===108&&o===70?`M${i} ${d-39} c0 -14 14 -22 23 -12 c6 7 18 7 24 0 c9 -10 23 -2 23 12 v79 q0 14 -14 14 h-42 q-14 0 -14 -14Z`:`M${i},${r+13} Q${i},${r-4} ${i+o/6},${r+3} Q${i+o/4},${r+7} ${i+o/3},${r+10} Q${a},${r-9} ${i+2*o/3},${r+10} Q${i+5*o/6},${r-8} ${i+o},${r+13} V${r+s-7} Q${i+o},${r+s} ${i+o-7},${r+s} H${i+7} Q${i},${r+s} ${i},${r+s-7}Z`}" ${h}/>`;if(e==="X"||e==="J"||e==="C"){let S=`${a},${r} ${i+o},${r+s/4} ${i+o},${r+3*s/4} ${a},${r+s} ${i},${r+3*s/4} ${i},${r+s/4}`;return`<polygon data-glyph="${e}" points="${S}" ${h}/>`}let g=Math.min(13,s/2);return`<rect data-glyph="constant" x="${i}" y="${r}" width="${o}" height="${s}" rx="${g}" ${h}/>`}function xo(e,n,t,i=!1){return`<g data-glyph="glycan" transform="${`translate(${e} ${n})${t?` scale(${t.direction*.88} ${.88})`:""}`}"${i&&t?.n297?' tabindex="0" data-hint="CH2 \xB7 EU N297 \xB7 N-X-S/T"':""}><path d="M0 0 H12 V-23 M7 -34 L12 -23 L17 -34" fill="none" stroke="#387d70" stroke-width="2.4"/>
+      <g fill="#438dcc" stroke="#25567f" stroke-width="1.4">
+        <rect x="8.3" y="-3.7" width="7.4" height="7.4" rx="1"/>
+        <rect x="8.3" y="-15.2" width="7.4" height="7.4" rx="1"/>
+      </g>
+      <g fill="#51bc8e" stroke="#22674f" stroke-width="1.4">
+        <circle cx="12" cy="-23" r="3.7"/><circle cx="7" cy="-34" r="3.7"/><circle cx="17" cy="-34" r="3.7"/>
+      </g></g>`}function or(e,n,t){return`<g data-glyph="charge"><circle cx="${e}" cy="${n}" r="11" fill="#fff"/><path d="M${e-5},${n}h10${t==="+"?"m-5,-5v10":""}" fill="none" stroke="${ce.text}" stroke-width="2.2"/></g>`}var rl=new Set([...di,"CH5"]),ol=new Set([...li,"CLASS"]),sl=new Set(Pt),ha=(e,n)=>Number.isSafeInteger(e)&&e>=n;function Lo(e){return e.length>=2&&new Set(e.map(({split:n})=>n)).size===e.length&&e.every(({split:n,type:t,id:i})=>i!==void 0&&i===e[0]?.id&&t===e[0]?.type&&n!==void 0&&ha(n,1)&&n<=e.length)}function Mo(e){let n=new Map;for(let{domains:i}of e.chains)for(let r of i){let{specificity:o}=r;if(!o)continue;let s=r.commentGroups.flat().find(a=>a.key==="ANTI"&&a.value.trim())?.value.trim();n.set(o,n.get(o)??s)}let t=Ei([...n.keys()]);return[...n.keys()].sort().map(i=>{let r=n.get(i),o=[...new Set(i)].map(d=>n.get(d)),s=!r&&i.length>1&&o.every(Boolean)?o.join("/"):void 0,a=t.get(i);return{specificity:i,...r?{antigen:r}:{},...s?{inferred:s}:{},...a!==void 0?{slot:a}:{}}})}var Aa=[...tt.flat(),"RF"],yl=Oe.filter(({id:e})=>e.startsWith("cFAE-")||Aa.includes(e));var cr="1.4 1.3 1.2 1.1 1-30 35-45 45.1 45.2 45.3",Qt="77-84 84.1 84.2 84.3 84.4",Ut="85.4 85.3 85.2 85.1",Ca=`${cr} ${Qt} ${Ut} 85-96 98-110 113-121`,Ha=`1.3 1.2 1.1 1-15 15.1 15.2 16-31 34-45 45.1 45.2 45.3 45.4 ${Qt} ${Ut} 85-110 113-125`,Ea=`1.3 1.2 1.1 1-30 35-45 45.1 45.2 45.3 45.4 ${Qt} ${Ut} 85-110 112-125 129-130`,Sa=`${cr} 45.4 45.5 ${Qt} 84.5 ${Ut} 85-110 113-126`,va=`1.5 ${cr} 45.4 45.5 ${Qt} ${Ut} 85-109 114-127`,xa="107A 108-168 170-200 203-215";function Ro(e){return e.split(" ").flatMap(n=>{let t=/^(\d+)-(\d+)$/.exec(n);if(!t)return[n];let i=Number(t[1]);return Array.from({length:Number(t[2])-i+1},(r,o)=>String(i+o))})}function vt(e,n,t,i){let r=Ro(n),o=typeof t=="string"?Ro(t):t;if(r.length!==e.length||o.length!==e.length)throw new Error("Constant reference numbering does not match the reference sequence length.");return Array.from(e,(s,a)=>{let d=r[a],c={reference:s,imgt:o[a],...i&&a===e.length-1?{imgtDomain:i}:{}};return d==="-"?c:/^\d+$/.test(d)?{...c,position:d,eu:Number(d)}:{...c,position:d}})}var La={CH1:"ASTKGPSVFPLAPCSRSTSESTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSNFGTQTYTCNVDHKPSNTKVDKTV",H:"ERKCCVECPPCP",CH2:"APPVAGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSHEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTFRVVSVLTVVHQDWLNGKEYKCKVSNKGLPAPIEKTISKTKG",CH3:"QPREPQVYTLPPSREEMTKNQVSLTCLVKGFYPSDISVEWESNGQPENNYKTTPPMLDSDGSFFLYSKLTVDKSRWQQGNVFSCSVMHEALHNHYTQKSLSLSPGK"},Da={CH1:"ASTKGPSVFPLAPCSRSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYTCNVNHKPSNTKVDKRV",H:`ELKTPLGDTTHTCPRCP${"EPKSCDTPPPCPRCP".repeat(3)}A`,CH2:"PELLGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSHEDPEVQFKWYVDGVEVHNAKTKPREEQYNSTFRVVSVLTVLHQDWLNGKEYKCKVSNKALPAPIEKTISKTKG",CH3:"QPREPQVYTLPPSREEMTKNQVSLTCLVKGFYPSDIAVEWESSGQPENNYNTTPPMLDSDGSFFLYSKLTVDKSRWQQGNIFSCSVMHEALHNRFTQKSLSLSPGK"};function To(e,n){let t=Array.from({length:e},(i,r)=>`H${r+1}`);return n===void 0?t:[...t,n]}var wa=[17,15,15,15].flatMap((e,n)=>Array.from({length:e},(t,i)=>`H${n+1}.${i+1}`)),Ma=`216-218 - - 219-228 ${Array(45).fill("-").join(" ")} 229-231`;function Bt(e,n){let t=e==="P01859",i=e==="P01860",r=e==="P01861",o=t?"216-220 222 224 226-230":i?Ma:r?"216-220 224-231":"216-231",s=t?To(12):i?[...wa,"1.6"]:To(r?12:15,"1.6"),a=t?"231-235 237-341":r?"232-340":"232-341",d=`${t?"1.6 1.5":"1.5 1.4"} ${Ha}${r?"":" 1.4"}`;return{CH1:vt(n.CH1,"118-215",Ca),H:vt(n.H,o,s,t?void 0:"CH2"),CH2:vt(n.CH2,a,d,r?void 0:"CH3"),CH3:vt(n.CH3,`${r?341:342}-447`,`${r?"1.4 ":""}${Ea}`)}}function ar(e){let{CH1:n,H:t,CH2:i,CH3:r}=Ke[e];return{CH1:n.sequence,H:t.sequence,CH2:i.sequence,CH3:r.sequence}}var Go=new Map([["P01857",Bt("P01857",ar("IgG1"))],["Y14737",Bt("Y14737",ar("IgG1(REM)"))],["P01859",Bt("P01859",La)],["P01860",Bt("P01860",Da)],["P01861",Bt("P01861",ar("IgG4"))],["P01834",{CL:vt(nt.kappa.sequence,"108-214",Sa)}],...hi.map(({accession:e,sequence:n})=>[e,{CL:vt(n,xa,va)}])]);function Fo(e){return e?.replace(/^(P018(?:57|59|60|61))-1$/,"$1")}function xt(e,n){let t=Fo(e);return!t||n!=="CH1"&&n!=="H"&&n!=="CH2"&&n!=="CH3"&&n!=="CL"?[]:Go.get(t)?.[n]??[]}function dr(e){let n=Fo(e);if(!(n===void 0||!Go.has(n)))return hi.some(({accession:t})=>t===n)?"Kabat":"EU"}function lr(e,n,t){return xt(e,n).find(i=>i.position===String(t))}function Io(e,n,t){return lr(e,n,t)?.imgt}function ur(e){return e?e.kind==="delete"?{removed:e.count,added:""}:{removed:e.kind==="substitute"?e.residue.length:0,added:e.residue}:{removed:0,added:""}}function Si(e,n,t,i){if(!t||!No(e,t)||n?.type!=="L"||n.split!==void 0)return;let r=t.metadata?.observedJunction;if(!(r?.placement!=="linker"||t.metadata?.junctionEdit||i!==r.observed))return{junction:!0,index:0,eu:null,from:r.reference,to:r.observed,presetId:null,category:"other",origin:"observed"}}function No(e,n){return!!e&&(e.type==="VH"||e.type==="VL")&&(n.type==="CH1"||n.type==="CL")&&e.split===void 0&&n.split===void 0}function Ra(e){return e.origin==="aseq"?"ASEQ":e.accession}function ko(e,n,t,i){let r=n.domain.metadata?.junctionEdit,o=n.domain.metadata?.observedJunction;if(!r&&!o)return n;let s=b=>({...n,sequence:r?null:n.sequence,length:r?null:n.length,mutationWarnings:[...n.mutationWarnings,b]}),a=(b,E,h)=>({junction:!0,index:0,eu:null,from:b,to:E,presetId:null,category:"other",origin:h});if(r&&o)return s("Unresolved junction: conflicting edit and observation");if(o?.placement==="linker")return n.origin==="aseq"&&Si(i,e,n.domain,t?.origin==="aseq"?t.sequence:void 0)?n:s("Observed junction does not match the adjacent Linker ASEQ");if(!No(e,n.domain)||!n.sequence)return s("Unresolved junction: missing baseline or domain adjacency");if(o)return n.origin!=="aseq"||!n.sequence.startsWith(o.observed)?s("Observed junction does not match the supplied ASEQ"):{...n,changes:[...n.changes,a(o.reference,o.observed,"observed")]};if(!r||r.v!==e.type||r.c!==n.domain.type||r.source!==Ra(n)||ur(r.edit).removed>r.prefix.length)return s("Junction edit no longer matches its source or adjacent domains");let{removed:d,added:c}=ur(r.edit),l=n.origin==="aseq",u=l?c+r.prefix.slice(d):r.prefix;if(n.sequence.length!==r.size+(l?c.length-d:0)||!n.sequence.startsWith(u))return s("Junction edit no longer matches its baseline; review before exporting");let f=l?n.sequence:c+n.sequence.slice(d),H=c.length-d;return{...n,sequence:f,length:f.length,changes:[a(r.prefix.slice(0,d),c,"engineered"),...n.changes.filter(b=>b.index>=(l?c.length:d)).map(b=>l?b:{...b,index:b.index+H})]}}var Ta=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],Ga=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];function Cn(e,n){return e>>>n|e<<32-n}function Lt(e){let n=Math.ceil((e.length+9)/64)*64,t=new Uint8Array(n);for(let a=0;a<e.length;a++)t[a]=e.charCodeAt(a);t[e.length]=128;let i=new DataView(t.buffer),r=e.length*8;i.setUint32(n-8,Math.floor(r/2**32)),i.setUint32(n-4,r);let o=[...Ta],s=new Uint32Array(64);for(let a=0;a<n;a+=64){for(let h=0;h<16;h++)s[h]=i.getUint32(a+h*4);for(let h=16;h<64;h++){let g=s[h-15],S=s[h-2],x=Cn(g,7)^Cn(g,18)^g>>>3,L=Cn(S,17)^Cn(S,19)^S>>>10;s[h]=s[h-16]+x+s[h-7]+L}let d=o[0],c=o[1],l=o[2],u=o[3],f=o[4],H=o[5],b=o[6],E=o[7];for(let h=0;h<64;h++){let g=Cn(f,6)^Cn(f,11)^Cn(f,25),S=f&H^~f&b,x=E+g+S+Ga[h]+s[h]>>>0,L=Cn(d,2)^Cn(d,13)^Cn(d,22),w=d&c^d&l^c&l,I=L+w>>>0;E=b,b=H,H=f,f=u+x>>>0,u=l,l=c,c=d,d=x+I>>>0}[d,c,l,u,f,H,b,E].forEach((h,g)=>{o[g]=o[g]+h>>>0})}return Array.from(o,a=>a.toString(16).padStart(8,"0")).join("")}var Ia=e=>typeof e=="number"&&Number.isSafeInteger(e)&&e>0;var vi=e=>new Set(e).size===e.length;function $o(e){return typeof e=="string"&&["VH","VL","VHH","CH1","H","CH2","CH3","CL"].includes(e)}function Dt(e){let n=e.replace(/[\t\n\v\f\r ]/g,"");return/^[ACDEFGHIKLMNPQRSTVWYBXZJUOacdefghiklmnpqrstvwybxzjuo]+$/.test(n)?n.toUpperCase():void 0}function Vo(e){let n=new Map,t=new Map;for(let{id:r,kind:o,value:s}of e.sequences)o==="ASEQ"&&n.set(r,n.has(r)?void 0:Dt(s));for(let[r,o]of e.chains.entries())for(let[s,a]of o.domains.entries()){if(a.id===void 0||!n.has(a.id))continue;let d=t.get(a.id)??[];d.push({chain:r,index:s,domain:a}),t.set(a.id,d)}let i=new Map;for(let[r,o]of t){let s=n.get(r),a=o[0];s&&((o.length===1?a.domain.split!==void 0:!Na(o,s.length))||i.set(r,{domain_id:r,domain_type:a.domain.type,aseq:s,sites:o}))}return i}function Na(e,n){let t=e[0];if(!Lo(e.map(({domain:r})=>r)))return!1;let i=0;for(let{chain:r,domain:o}of e){let[s,...a]=o.commentGroups.flat().filter(({key:c})=>c==="LENGTH"),d=s?.value.trim();if(r!==t.chain||a.length||!d||!/^\d+$/.test(d)||!Ia(Number(d)))return!1;i+=Number(d)}return i===n}function ka(e){return new Set(e.flatMap(n=>[n.domain_id,...n.eu?.dependencies?.map(t=>t.domain_id)??[]]))}function $a(e,n,t=new Map){let i=new Map;for(let r of ka(n)){let o=e.get(r)?.aseq;if(!o)continue;let s=t.get(o)??Lt(o);t.set(o,s),i.set(r,s)}return i}function Po(e,n=[]){if(!n.length)return new Map;let t=Vo(e);return Va(t,$a(t,n),n)}function Va(e,n,t){let i=new Map;for(let r of t){let{domain_id:o,domain_type:s}=r,a=e.get(o),d=a?.domain_type===s?n.get(o):void 0,c=[],l=[],u=E=>E.aseq_sha256===d&&!!a&&E.unnumbered===a.aseq.length-E.residues.length&&vi(E.residues.map(h=>h.domain_position))&&E.residues.every(h=>a.aseq[h.domain_position-1]===h.observed);for(let E of r.variable_numbering??[])u(E)&&vi(E.residues.map(h=>`${h.position}${h.insertion}`))?l.push(E):c.push(E.scheme);let f=r.eu,H=f&&a&&!Et(a.sites[0].domain)&&!r.missing_dependency&&u(f)&&vi(f.residues.map(E=>`${E.eu}${E.insertion??""}`))&&(!f.ambiguities||vi(f.ambiguities.map(E=>E.domain_position))&&f.ambiguities.every(E=>E.domain_position<=a.aseq.length&&!f.residues.some(h=>h.domain_position===E.domain_position)))&&f.substitutions.every(E=>f.residues.some(h=>h.domain_position===E.domain_position&&h.eu===E.eu&&h.insertion===E.insertion&&h.reference===E.reference&&h.observed===E.observed))&&f.dependencies?.every(E=>n.get(E.domain_id)===E.aseq_sha256&&e.get(E.domain_id)?.sites[0]?.chain===a?.sites[0]?.chain)!==!1?f:void 0;f&&!H&&c.push("EU");let b=a?.sites.length===1&&r.germline?.aseq_sha256===d?r.germline:void 0;r.germline&&!b&&c.push("Germline"),i.set(o,{status:c.length?"stale":H||l.length||b?"valid":"unavailable",...H?{eu:H}:{},...b?{germline:b}:{},stale:c,variable_numbering:l,unavailable:r.unavailable??[],evidence:r})}return i}var Pa="ANARCI 2026.2.13.2",qo="1-9 11-30 35-59 62-72 74-104",mr="11-29 36-57 65-72 74-80 83-109",Ko="1-52 52A 53-82 82A 82B 82C 83",qa={"3WD5_3":{Kabat:`${Ko}-100 100A 100B 100C 100D 101-113`,IMGT:`${qo} 105-111 112A 112-128`},"3WD5_2":{Kabat:"1-107",IMGT:`1-10 ${mr} 114-127`},"1LIL_1":{Kabat:"2-9 11-95 95A 96-107",IMGT:`2-9 ${mr} 113-127`},WO2025128706A1_3:{Kabat:"1-9 11-95 95A 95B 96-107",IMGT:`1-9 ${mr} 110 113-127`},"3K1K_2":{Kabat:`${Ko}-98 101-113`,IMGT:`${qo} 105-108 114-128`}};function Ka(e){return e.split(" ").flatMap(n=>{let[,t,i,r]=/^(\d+)(?:-(\d+)|([A-Z]+))?$/.exec(n),o=Number(t);return i?Array.from({length:Number(i)-o+1},(s,a)=>({position:o+a,insertion:""})):[{position:o,insertion:r??""}]})}function xi(e,n,t=null){let i=[...Object.values(en),_n].find(o=>o.accession===At(e));if(i===void 0||i.sequence.length!==n.length)return[];let r=qa[i.accession];return["Kabat","IMGT"].map(o=>{let s=Ka(r[o]).map((d,c)=>({...d,domainPosition:c+1,chainPosition:t===null?null:t+c+1,observed:n.charAt(c)})),a=i.accession.startsWith("WO")?i.accession:`PDB ${i.accession}`;return{scheme:o,source:`${Pa} \xB7 ${a}`,unnumbered:n.length-s.length,residues:s}})}function Oo({chains:e}){let n=e.flatMap(({domains:a},d)=>a.map((c,l)=>({chain:d,index:l,domain:c}))),t=new Map,i=new Map,r=(a,d,c)=>{let l=a.get(d)??[];l.push(c),a.set(d,l)};for(let a of n)if(a.domain.id!==void 0&&r(t,a.domain.id,a),Kt(a.domain))for(let d of a.domain.partners)r(i,d,a);let o=({domain:a},d)=>[...new Set([...a.partners.flatMap(c=>t.get(c)??[]),...i.get(a.id??0)??[]])].filter(c=>c.domain.type===d),s=[];for(let a of n){let d=a.domain;if(d.type!=="VH"||d.id===void 0||d.split!==void 0||t.get(d.id)?.length!==1)continue;let[c,...l]=o(a,"VL");if(!c||l.length)continue;let u=c.domain;u.id===void 0||u.split!==void 0||t.get(u.id)?.length!==1||o(c,"VH").length!==1||d.partners.filter(f=>f===u.id).length!==1||u.partners.filter(f=>f===d.id).length!==1||[...d.partners,...u.partners].some(f=>t.get(f)?.length!==1)||s.push({vh:{chain:a.chain,index:a.index,id:d.id},vl:{chain:c.chain,index:c.index,id:u.id}})}return s}var ja="disulfide";function gr(e){let n=e.commentGroups.flat().filter(({key:t})=>t==="LENGTH");if(n.length===1&&n[0]?.value.trim()===String(_n.sequence.length))return _n;try{let t=Ot(e);if(t?.mode==="ref"&&t.signature===_n.accession)return _n}catch{return en.lambda}return en.lambda}function _a(e){if(e.type==="VH")return en.VH;if(e.type!=="VL")return;let n=St(e);return n==="lambda"?gr(e):n?en[n]:e.metadata?.lightType===void 0?en.kappa:void 0}function jo(e,n){let i=xi(e.accession,e.sequence).find(r=>r.scheme==="Kabat")?.residues.find(r=>r.position===mn[n].position&&r.insertion==="");if(!i||!Zi.test(i.observed)||i.observed==="C")throw Error(`No verified framework reference for ${n} Kabat ${mn[n].position}.`);return i.domainPosition-1}function Ba(e,n,t){return e.slice(0,n)+t+e.slice(n+1)}function pr(e,n,t,i){if(!(i?e.mode==="ref"&&At(e.signature)===i.accession&&n===i.sequence&&e.index===jo(i,t)&&n[e.index]===e.from:e.mode==="aseq"&&e.signature===n&&n[e.index]==="C"))throw Error(`Stale or conflicting FR ownership for ${t}.`)}function br(e,n,t,i){let r={sequence:n,changes:[],mutationWarnings:[]},o=Kt(e);if(!o||e.split!==void 0)return r;try{let s=Ot(e);s&&pr(s,n,o,t);let a=s?.index??(t?void 0:Ji(e,o,n,i));if(a===void 0||!s&&n[a]!=="C")return r;let d=s?.from==="C"||!s?"":s.from,c=s&&s.from!=="C"?"engineered":"observed";return{...r,sequence:t?Ba(n,a,"C"):n,changes:[{index:a,eu:null,kabat:mn[o].position,from:d,to:"C",presetId:mn[o].presetId,category:ja,origin:c}]}}catch(s){return r.mutationWarnings.push(s.message),r}}function Qa(e,n,t,i,r=!1){let o=e.chains[n.chain].domains[n.index],s=Ot(o),a=e.sequences.filter(h=>h.id===n.id);if(a.some(h=>h.kind==="DSEQ"))throw Error(`${t} has a conflicting DSEQ.`);let d=a.filter(h=>h.kind==="ASEQ");if(d.length>1)throw Error(`Duplicate ${t} ASEQ records.`);let c=d.length?void 0:_a(o);if(r&&!d.length&&s?.mode==="ref"&&At(s.signature)!==c?.accession){let h=(t==="VH"?[en.VH]:[en.kappa,en.lambda,_n]).find(g=>g.accession===At(s.signature));if(h)return pr(s,h.sequence,t,h),{address:n,domain:o,kind:t,mark:s,framework:h,sequence:h.sequence,status:"applied",from:s.from,index:s.index,reason:`Remove the ${t} FR edit from the previous framework.`}}let l=c,u=d.length?Dt(d[0].value):l?.sequence;if(!u)throw Error(d.length?`Invalid ${t} ASEQ.`:`Select a supported ${t} reference framework.`);let f=o.commentGroups.flat().filter(h=>h.key==="LENGTH");if(f.length&&(f.length!==1||!/^\d+$/.test(f[0].value.trim())||Number(f[0].value)!==u.length))throw Error(`Conflicting ${t} LENGTH.`);let H={address:n,domain:o,kind:t,mark:s,sequence:u,framework:l};if(s)return pr(s,u,t,l),{...H,status:"applied",from:s.from,index:s.index};let b=l?jo(l,t):Ji(o,t,u,i?.get(n.id));if(b===void 0)throw Error(`Current backend Kabat numbering must verify exact ${t} position ${mn[t].position} (no insertion).`);let E=u[b];if(!E||!Zi.test(E))throw Error(`Unknown residue at ${t} Kabat ${mn[t].position}.`);return E!=="C"?{...H,status:"available",from:E,index:b}:{...H,status:"imported",from:void 0,index:b}}function _o(e,{chain:n,index:t},i){let r=e.chains[n]?.domains[t],o=r&&Kt(r);if(!r||r.id===void 0||!o||mn[o].presetId!==i)return!1;try{return!!Ot(r)&&Qa(e,{chain:n,index:t,id:r.id},o).status==="applied"}catch{return!1}}function Qo(e,n,t,i){let r=Ke[n][e.kind].sequence,o=e.kind==="CH3"&&n==="IgG1"&&!i?.alternate_reference&&(i?.reference_version==="G1m17,nG1m1"||i?.reference_version==="G1m17,nG1m1 / IGHG1*03");return t.map((s,a)=>o&&e.sites[a].eu===356?"E":r[s])}function ot(e,n,t){if(e.supportedSubclasses&&!e.supportedSubclasses.includes(n))return null;let i=Ke[n][e.kind].sequence,r=Array.from(i,(d,c)=>Ct(n,e.kind,c)),o=e.sites.map(d=>r.indexOf(d.eu)),s=Qo(e,n,o,t),a=e.deletion==="n-terminal"?0:i.length-e.sites.length;return o.every((d,c)=>s[c]===e.sites[c].from&&(e.sites[c].to!==""||d===a+c))?o:null}function Uo(e,n,t,i){return Qo(e,n,t,i).join("")}function st(e,n){return n===void 0&&(e==="charge-positive"||e==="charge-negative")?"kih":Ve.find(t=>t.id===e&&(n===void 0||t.sites.some(({from:i,eu:r,to:o})=>`${i}${r}${o||"del"}`===n)))?.category}function zo(e,n){let t=Ve.find(({id:r})=>r===e);if(!t)return!1;let i=Di(n.reference);return t.supportedSubclasses&&(!i||!ot(t,i,n))||e==="cFAE-R409K"||(e==="cFAE-K409R"||e==="cFAE-F405L")&&!["P01857","P01857-1","Y14737"].includes(n.reference)?!1:t.sites.every(({eu:r,from:o,to:s})=>n.substitutions.some(a=>a.eu===r&&a.insertion===void 0&&a.reference===o&&a.observed===s))}function Li(e){let n=Ve.find(t=>t.id===e);return n?jn.filter(t=>ot(n,t)):jn}function Wo(e,n){return e==="cFAE-R409K"||e==="cFAE-F405L"&&n==="IgG4"}function Di(e){if(e==="P01857"||e==="P01857-1")return"IgG1";if(e==="Y14737")return"IgG1(REM)";if(e==="P01861"||e==="P01861-1")return"IgG4"}function Yo(e,n){return e.metadata?.subclass!==void 0?rt(e):n&&!n.alternate_reference?Di(n.reference)??null:null}function Zo(e,n){if(!n)return;let t=Di(n.reference);if(t!==e)throw Error(`Sequence EU reference is ${t?`${t} (${n.reference})`:n.reference}, not ${e}.`)}function zt(e,n){let t=[],i=!1;for(let{preset:r,subclass:o,mode:s,owned:a,fromChars:d,annotation:c}of e.metadata?.fcEdits??[]){let l=Ve.find(f=>f.id===r&&f.kind===e.type),u=l&&ot(l,o,s==="aseq"?n:void 0);if(!l||!u||t.some(f=>f.rule.id===r)||new Set(a).size!==a.length||a.some(f=>f<0||f>=l.sites.length)||!/^[A-Z]+$/.test(d)||d.length!==l.sites.length||(s==="ref"||l.deletion)&&(a.length!==l.sites.length||d!==Uo(l,o,u))||l.sites.some(({to:f},H)=>d[H]!==f!==a.includes(H))){i=!0;continue}t.push({rule:l,sc:o,mode:s,owned:a,fromChars:d,annotation:c})}return{list:t,invalid:i}}function Ar(e,n,t){let i=zt(e,t);return!i.invalid&&i.list.some(r=>r.rule.id===n)}function wi(e,n,t,i,r){let o=new Map,s=new Map,a=new Set;for(let d of e){let c=r(d.rule,t);if(d.sc!==n||d.mode!==(t?"aseq":"ref")||!c||c.some((l,u)=>s.has(l)&&s.get(l)!==d.rule.sites[u].to||(i[l]??"")!==(t?d.rule.sites[u].to:d.fromChars[u]))||t&&d.owned.some(l=>a.has(c[l])))throw Error(`Stale or conflicting ${d.rule.id} ownership.`);for(let[l,u]of c.entries())s.set(u,d.rule.sites[l].to);for(let l of d.owned)a.add(c[l]);o.set(d,c)}return o}function Jo(e,n,t,i=!0){let r={sequence:n,changes:[],mutationWarnings:[]},o=rt(e),s=e.type;if(t||!uo(s)||!o||e.split!==void 0)return r;let{list:a,invalid:d}=zt(e);if(d&&r.mutationWarnings.push("Unrecognized or duplicate Fc edit metadata; no changes projected."),d||n!==Ke[o][s].sequence)return r;try{let c=wi(a,o,!1,n,u=>ot(u,o)),l=Array.from(n);for(let[u,f]of c)for(let[H,b]of f.entries()){let{to:E}=u.rule.sites[H],h=u.fromChars[H];l[b]!==E&&(l[b]=E,r.changes.push({index:b,eu:null,from:h,to:E,category:u.rule.category,presetId:u.rule.id,origin:"engineered"}))}r.sequence=l.join(""),r.changes.sort((u,f)=>u.index-f.index)}catch(c){r.mutationWarnings.push(`${c.message} No changes projected.`)}return r}function Xo(e,n,t){if(!n)throw Error("Verified backend EU numbering is required to edit a supplied ASEQ.");let i=new Map,r=new Set;if(n.unnumbered!==e.length-n.residues.length)throw Error("Stale backend EU numbering for the current ASEQ.");for(let s of n.residues){if(e[s.domain_position-1]!==s.observed||i.has(s.eu)||r.has(s.domain_position))throw Error("Stale or conflicting backend EU numbering for the current ASEQ.");i.set(s.eu,s),r.add(s.domain_position)}let o=Ke[t];return(s,a)=>{let d=[],c=ot(s,t,n);if(!c)return null;let l=Uo(s,t,c,n),u=s.deletion&&s.sites.length;for(let[f,{eu:H,from:b,to:E}]of s.sites.entries()){let h=l[f];if(b!==h)return null;let g=i.get(H);if(E===""&&u&&a){let S=n.deletions.filter(x=>x.eu===H);if(g||S.length!==1||S[0].reference!==h||S[0].name!==`${h}${H}del`)return null;d.push(e.length)}else{let S=s.deletion==="n-terminal"?f+1:e.length-u+1+f;if(!g||g.reference!==h||E===""&&g.domain_position!==S)return null;d.push(g.domain_position-1)}}if(u&&a){let f=Array.from(o[s.kind].sequence,(g,S)=>Ct(t,s.kind,S)),H=mo(s,o[s.kind].sequence,f),b=s.deletion==="n-terminal"?s.sites.at(-1).eu+1:s.sites[0].eu-1,E=i.get(b),h=s.deletion==="n-terminal"?1:e.length;if(!H||E?.domain_position!==h||E.reference!==H||E.observed!==H)return null}return d}}function es(e,n,t,i=!0){let r=Yo(e,t),{list:o,invalid:s}=zt(e,t);if(!t||!r||e.split!==void 0||!o.length||s)return[];try{Zo(r,t);let a=wi(o,r,!0,n,Xo(n,t,r));return Array.from(a).flatMap(([d,c])=>d.owned.map(l=>({index:c[l],...d.rule.sites[l],from:d.fromChars[l],presetId:d.rule.id,category:d.rule.category,origin:"engineered"}))).sort((d,c)=>d.index-c.index)}catch{return[]}}function ns(e,n,t,i,r){if(n.split!==void 0||n.id!==void 0&&e.chains.flatMap(l=>l.domains).filter(l=>l.id===n.id).length!==1)throw Error("Ambiguous or split domain ID");let o=e.sequences.filter(l=>l.id===n.id&&l.kind==="ASEQ");if(o.length>1)throw Error("Duplicate ASEQ records");let s=o.length===1,a=s?Dt(o[0].value):Ke[t][i].sequence;if(!a)throw Error("Invalid supplied ASEQ");let d=n.commentGroups.flat().filter(l=>l.key==="LENGTH");if(d.length&&(d.length!==1||!/^\d+$/.test(d[0].value.trim())||Number(d[0].value)!==a.length))throw Error("Conflicting domain LENGTH");s&&Zo(t,r);let c=s?Xo(a,r,t):l=>ot(l,t);return{sequence:a,supplied:s,resolve:c}}function Cr(e,n,t,i){let{list:r,invalid:o}=zt(n,i),s=r.find(a=>a.rule.id===t);if(o||!s||i?.alternate_reference)return!1;try{let{sequence:a,supplied:d,resolve:c}=ns(e,n,s.sc,s.rule.kind,i);return wi(r,s.sc,d,a,c).has(s)}catch{return!1}}var Bo=Ve.filter(e=>Un(e.id));var Hr=Ve.filter(e=>e.id.startsWith("cFAE-")),Ua=e=>Hr.some(n=>n.id===e),wt="cFAE-F405L-R409K",ou=Hr.find(e=>e.id===wt);function yr(e,n,t,i,r,o){if(!n||n.alternate_reference)return null;let s=Oe.find(({id:c})=>c===e.id);if(Wo(e.id,Di(n.reference)??null)&&!(o&&s&&zn(o,s))||(Un(e.id)?.family==="ARTS3"||e.id==="IHH-AAA-CH3"||e.id==="H-upper-del"||/^(?:QL|LPLIL)-CH[23]$/.test(e.id))&&!n.presets?.includes(e.id))return null;let a=i(e,!0);if(!a||a.some((c,l)=>(t[c]??"")!==e.sites[l].to))return null;let d=Bo.indexOf(e);return d>=0&&Bo.slice(0,d).some(c=>yr(c,n,t,i,r))||Ua(e.id)&&e.id!==wt&&Hr.some(c=>c!==e&&i(c,!0)?.every((l,u)=>t[l]===c.sites[u].to))||e.id!=="QL-CH3"&&Ve.some(c=>Ht(c,e)&&yr(c,n,t,i,r,o))||a.every(c=>[...r.values()].some(l=>l.includes(c)))?null:a}function ts(e,n,t,i,r){let o=e.chains[n]?.domains[t],s=Ve.find(l=>l.id===i&&l.kind===o?.type);if(!s||!o||!r)return!1;let a=Yo(o,r),{list:d,invalid:c}=zt(o,r);if(!a||!ot(s,a,r)||c)return!1;try{let{sequence:l,supplied:u,resolve:f}=ns(e,o,a,s.kind,r);return u&&!!yr(s,r,l,f,wi(d,a,!0,l,f),o)}catch{return!1}}var za=/^[ACDEFGHIKLMNPQRSTVWY]$/,Wa=/^N[ACDEFGHIKLMNQRSTVWY][ST]$/;function is(e){let{domain:n,eu:t,sequence:i}=e;if(n.type!=="CH2"||n.split!==void 0||!t||!i||lr(t.reference.accession,"CH2",297)?.reference!=="N")return;let r=t.residues.find(o=>o.eu===297&&o.reference==="N")?.domainPosition;if(r!==void 0)return Er(i,r)}function Er(e,n){let t=e.slice(n-1,n+2);if(!(t.length!==3||[...t].some(i=>!za.test(i))))return{position:n,present:Wa.test(t)}}function Sr(e){return typeof e!="string"?"":e.replace(/[\s\u0000-\u001f\u007f-\u009f]+/g," ").trim().slice(0,80).trimEnd().toWellFormed().replace(/[\ufffe\uffff]/g,"\uFFFD")}function rs(e){let n=e.commentGroups.flat().filter(r=>r.key==="LENGTH"),t=n[0]?.value.trim();if(n.length!==1||!t||!/^\d+$/.test(t))return null;let i=Number(t);return Number.isSafeInteger(i)?i:null}function vr(e,n=!1){switch(e.type){case"VH":case"VHH":return en[e.type];case"VL":case"CL":{let t=St(e)??(n&&e.metadata?.lightType===void 0?"kappa":null);return e.type==="VL"&&t==="lambda"?gr(e):t?(e.type==="VL"?en:nt)[t]:void 0}case"CH1":case"H":case"CH2":case"CH3":{let t=rt(e)??(n&&e.metadata?.subclass===void 0?"IgG1":null);return t?Ke[t][e.type]:void 0}default:return}}function Za(e,n,t){let i=`_${t}`,r=n.endsWith(i)?n.slice(0,-i.length):n,o=xt(e,t),s=xt(r,t);return o.length>0&&o.length===s.length&&o.every(({position:a,imgt:d,imgtDomain:c},l)=>{let u=s[l];return a===u.position&&d===u.imgt&&c===u.imgtDomain})}function Ja(e,n,t,i){let{reference:r,reference_version:o}=n,s=r==="Y14737"?"https://www.ebi.ac.uk/ena/browser/view/Y14737":`https://www.uniprot.org/uniprotkb/${encodeURIComponent(r)}/entry`,a=es(e.domain,e.sequence,n,i),d=[...e.changes,...a];function c(b,E,h,g,S){if(d.some(L=>L.index===E&&L.to===g))return;let x=n.presets?.find(L=>st(L,S))??(S==="K447del"?S:null);d.push({index:E,eu:n.coordinate_system?null:b,from:h,to:g,origin:"observed",presetId:x,category:x&&st(x,S)||"other"})}for(let b of n.substitutions)c(b.eu,b.domain_position-1,b.reference,b.observed,b.name);for(let b of n.deletions)b.name==="K447del"&&c(b.eu,e.sequence.length,b.reference,"",b.name);let l=new Map,{alternate_reference:u}=n,f=!u||Za(r,u,e.domain.type),H=n.residues.map(b=>{let E=`${b.eu}${b.insertion??""}`;if(f){let h=Io(r,e.domain.type,E);h&&l.set(b.domain_position,h)}return{...b.insertion?{}:{eu:b.eu},position:E,domainPosition:b.domain_position,chainPosition:t===null?null:t+b.domain_position,reference:b.reference,observed:b.observed}});return{...e,changes:d,constantImgt:l,eu:{scheme:"EU",reference:{accession:r,sourceUrl:s,...o?{version:o}:{}},...n.coordinate_system?{coordinateSystem:n.coordinate_system}:{},residues:H,unnumbered:n.unnumbered,evidence:n}}}function Xa(e,n,t){if(e.sequence===null)return e;if(e.origin==="framework"){let u=xi(n.accession??"",n.sequence,t).map(f=>({...f,residues:f.residues.map(H=>({...H,observed:e.sequence[H.domainPosition-1]??H.observed}))}));return u.length?{...e,variableNumbering:{maps:u,warnings:[]}}:e}if(e.origin!=="reference"||!n.accession)return e;let i=xt(n.accession,e.domain.type);if(i.length!==n.sequence.length||i.some((u,f)=>u.reference!==n.sequence[f]))return e;let r=e.domain.type==="CH2"?e.sequence.length-n.sequence.length:0,o=r===-1?i.slice(0,-1):r===1?[...i,xt("P01857-1","CH2").at(-1)]:i,s=e.changes.find(u=>u.junction),a=s?.from===""?s.to.length:0,d=s?.to===""?s.from.length:0,c=new Map,l=o.slice(d).flatMap((u,f)=>{let H=f+1+a,b=e.sequence[H-1];return b?(c.set(H,u.imgt),u.position===void 0?[]:[{...u.eu===void 0?{}:{eu:u.eu},position:u.position,reference:u.reference,domainPosition:H,observed:b,chainPosition:t===null?null:t+H}]):[]});return{...e,constantImgt:c,eu:{scheme:"EU",reference:{accession:n.accession,...n.version?{version:n.version}:{},sourceUrl:n.sourceUrl},...dr(n.accession)==="Kabat"?{coordinateSystem:"Kabat"}:{},residues:l,unnumbered:e.sequence.length-l.length}}}function ec(e,n,t,i,r){if(!$o(e.domain.type))return e;let o=n?[...n.stale.filter(c=>c!=="Germline").map(c=>`${c} numbering is stale.`),...n.unavailable.filter(c=>!c.startsWith("Germline unavailable:"))]:[],s=e.origin==="aseq"&&e.sequence!==null,a=s&&n?.eu&&e.domain.split===void 0?Ja(e,n.eu,t,r):e,d=s?(n?.variable_numbering??[]).map(c=>({scheme:c.scheme,source:`${c.source} ${c.source_version}`,unnumbered:c.unnumbered,residues:c.residues.filter(l=>l.domain_position>i&&l.domain_position<=i+(e.length??0)).map(l=>({domainPosition:l.domain_position,position:l.position,insertion:l.insertion,observed:l.observed,chainPosition:t===null?null:t+l.domain_position-i}))})):[];return{...a,numbering:{status:n?.status??"not-annotated",warnings:o},...d.length?{variableNumbering:{maps:d,warnings:[]}}:{},...s&&e.domain.split===void 0&&n?.germline?{germline:n.germline}:{}}}function nc(e){let n=new Map;for(let[r,o]of e.chains.entries())for(let[s,a]of o.domains.entries()){if(a.id===void 0)continue;let d=n.get(a.id)??[];d.push({chain:r,index:s,domain:a}),n.set(a.id,d)}let t=new Map;for(let r of e.sequences)r.kind==="ASEQ"&&t.set(r.id,t.has(r.id)||!/^[A-Z]+$/i.test(r.value)?null:r.value.toUpperCase());let i=new Map;for(let[r,o]of n){let s=t.get(r);if(s===void 0&&o.length===1&&o[0].domain.split===void 0)continue;for(let u of o)i.set(`${u.chain}:${u.index}`,null);if(!s)continue;let a=o[0];if(o.length===1&&a.domain.split===void 0){i.set(`${a.chain}:${a.index}`,s);continue}let d=o.toSorted((u,f)=>(u.domain.split??0)-(f.domain.split??0)),c=d.map(u=>rs(u.domain));if(o.length<2||d.some((u,f)=>u.chain!==a.chain||u.domain.type!==a.domain.type||u.domain.split!==f+1)||c.some(u=>u===null||u<=0)||c.reduce((u,f)=>u+(f??0),0)!==s.length)continue;let l=0;d.forEach((u,f)=>{let H=l+c[f];i.set(`${u.chain}:${u.index}`,s.slice(l,H)),l=H})}return i}function xr(e,n){let t=nc(e),i=new Set(e.sequences.filter(({kind:s})=>s==="ASEQ").map(({id:s})=>s)),r=new Set(e.sequences.filter(({kind:s,id:a})=>s==="DSEQ"&&!i.has(a)).map(({id:s})=>s)),o=1e6;return e.chains.map((s,a)=>{let c=s.domains.map((f,H)=>{let b={domain:f,domainIndex:H,regions:[],changes:[],mutationWarnings:[]},E=t.get(`${a}:${H}`),h=H===s.domains.length-1;if(E){let w=br(f,E,void 0,f.id===void 0?void 0:n?.get(f.id));return{...b,...w,origin:"aseq",length:E.length,source:`AbML ASEQ(${f.id})`}}let g=rs(f),S=w=>({...b,origin:"unknown",length:g,source:w,sequence:null});if(E===null||f.split!==void 0)return S("Ambiguous ASEQ or unresolved split boundaries");let x=vr(f),L=x??vr(f,!0);if(L){if(f.commentGroups.flat().some(I=>I.key==="LENGTH")&&g!==L.sequence.length)return S("Declared LENGTH does not match reference");let w=L.regions.length?br(f,L.sequence,L):Jo(f,L.sequence,!1,h);return{...b,...L,...w,source:x?L.source:`Default example \xB7 ${L.source}`,sequence:w.mutationWarnings.length?null:w.sequence,length:w.sequence.length,origin:L.regions.length?"framework":"reference"}}return f.type==="VL"||f.type==="CL"?S("Missing or unsupported human light chain type"):f.type==="H"||f.type==="CH1"||f.type==="CH2"||f.type==="CH3"?S("Missing or unsupported human IgG subclass"):f.type!=="C"&&g!==null&&g>0&&g<=o?(o-=g,{...S("Declared LENGTH only; residues unknown"),sequence:"X".repeat(g)}):S("No supported sequence reference or explicit ASEQ")}).map(f=>{let H=f.domain.id;return f.origin==="aseq"||H===void 0||!r.has(H)?f:{...f,source:`${f.source} \xB7 DSEQ(${H}) has no ASEQ`,mutationWarnings:[...f.mutationWarnings,`DSEQ(${H}) has no ASEQ. This chain does not contain the encoded protein sequence.`]}}),l=0,u=c.map((f,H)=>{let b=c[H+1],E=f.origin==="aseq"&&b?.origin==="aseq"?Si(s.domains[H-1],f.domain,b.domain,f.sequence):void 0,h=ko(s.domains[H-1],E?{...f,changes:[...f.changes,E]}:f,c[H-1],s.domains[H-2]),g=h;if(h.domain.type==="CH2"&&b?.domain.type==="CH3"&&h.origin==="reference"&&b.origin==="reference"&&h.sequence&&b.sequence){let q=h.accession===Ke.IgG4.CH2.accession,V=b.accession===Ke.IgG4.CH3.accession;if(q!==V){let U=q?`${h.sequence}G`:h.sequence.slice(0,-1);g={...h,sequence:U,length:U.length}}}let{id:S,split:x}=g.domain,L=x===void 0?0:c.reduce((q,V)=>V.domain.id===S&&V.domain.split!==void 0&&V.domain.split<x?q+(V.length??0):q,0),w=g.origin==="reference"||g.origin==="framework"?vr(g.domain,!0):void 0,I=w?Xa(g,w,l):ec(g,S===void 0?void 0:n?.get(S),l,L,H===c.length-1);return l=l===null||g.length===null?null:l+g.length,I});return{chainIndex:a,segments:u,sequence:u.length&&u.every(f=>f.sequence!==null)?u.map(f=>f.sequence).join(""):null,length:l,isTemplate:u.some(f=>f.origin!=="aseq"||f.sequence?.includes("X"))}})}function tn(e,n){let t=n==="start"?-e.height/2:e.height/2+(n==="upper-hinge"?24:0),i=(e.angle??0)*Math.PI/180;return[e.x+e.width/2-t*Math.sin(i),e.y+e.height/2+t*Math.cos(i)]}var Lr=108,tc=124,ic=78,rc=28,Hn=24,Mt=12;function Ti(e,n){let t=e[n-1];if(!t||t.type==="L"||e[n]?.type!=="L")return n;let i=n+1;for(;e[i]?.type==="L";)i++;return i<e.length?i:n}function wr(e,n,t,i){let r=t-n;for(let o=0;o<r;o++)e.push({row:i,floating:{index:o,count:r}})}var Me=(e,n)=>`c${e}d${n}`,Wt=e=>e.slice(1).split("d").map(Number);function Dr(e,n){if(e[0]?.type!=="VL"||n[0]?.type!=="VH"||n[1]?.type!=="CL")return;let t=Ti(e,1);return t>1&&e[t]?.type==="CH1"?t:void 0}function oc(e){let n=new Set(e.map(({type:t})=>t));return n.has("CH2")&&(n.has("CH3")||n.has("CH4"))?"fc":n.has("CL")&&n.has("VL")&&!n.has("CH1")?"light":n.has("VH")&&n.has("VL")?"scfv":n.has("VH")&&(n.has("CH1")||n.has("CL"))?"fab":n.has("VL")&&(n.has("CL")||n.has("CH1"))?"light":n.has("VHH")?"vhh":n.has("X")?"fusion":"other"}function Mi(e){if(e.type==="L")return[18,Mt];if(e.type==="H")return[28,66];if(e.type==="C")return[36,28];if(e.split===void 0){if(e.type==="CH2"||e.type==="CH3")return[ic,e.type==="CH3"&&e.modifiers.some(n=>n===">"||n==="@")?124:108];if(["VH","VL","VHH","CH1","CL"].includes(e.type))return[70,108]}return[e.type==="X"?86:78,e.split===void 0?34:26]}function sc(e){return Ai(e,{hideManagedPresets:!0}).flatMap(({key:n,value:t,span:i})=>n==="LENGTH"?[]:[{key:n,value:t,span:i}])}function ac(e){let n=[];for(let t of e.split(/\r?\n/)){let i="",r=0;for(let o of t){let s=(o.codePointAt(0)??0)>255?14:8;r+s>256&&(n.push(i),i="",r=0),i+=o,r+=s}n.push(i)}return n}function cc(e,n){let t=Array.from({length:e},(r,o)=>o),i=[...t];for(let r=0;r<6;r++){let o=i.map((s,a)=>{let d=s*2,c=2;for(let[l,u]of n[a]??[])d+=(i[l]??s)*u,c+=u;return d/c});t.sort((s,a)=>(o[s]??s)-(o[a]??a)||s-a),t.forEach((s,a)=>{i[s]=a})}return i}function dc(e,n,t,i){let[r,o]=e;if(!r||!o)return 0;let s=t.get(n);if(s?.length!==1)return 0;let a=s[0],d=/^c(\d+)d2$/.exec(a);if(!d||t.get(a)?.length!==1)return 0;let[c,l,u,f]=i[Number(d[1])]?.domains??[];if(!c||!l||!u||!f||l.type!=="L"||!["VH","VHH"].includes(c.type))return 0;let H=[r.type,u.type].sort().join(":"),b=[o.type,f.type].sort().join(":");return H==="VH:VL"&&b==="CH1:CL"?2:0}function lc(e){let n=new Map;for(let{from:t,to:i}of e)for(let[r,o]of[[t,i],[i,t]]){let s=n.get(r);s?s.push(o):n.set(r,[o])}return n}function uc(e,n){if(e.length===2&&n.size===0)for(let{i:r,domains:o}of e){let s=e[1-r];if(s.domains.length!==2)continue;let a=Dr(o,s.domains);a!==void 0&&n.set(Me(r,a),[Me(s.i,1)])}let t=e.map(()=>[]),i=e.filter(({domains:r})=>r.length).map(r=>({...r,positions:t[r.i],delay:dc(r.domains,Me(r.i,0),n,e)}));for(let r=0;i.length;r++){let o=new Set(i.flatMap(({i:s,domains:a,positions:d,delay:c})=>r<c||a[d.length]?.type==="L"?[]:[Me(s,d.length)]));for(let{i:s,domains:a,positions:d,delay:c}of i){if(r<c)continue;let l=d.length,u=Ti(a,l);if(u>l&&n.get(Me(s,u))?.some(f=>o.has(f))&&wr(d,l,u,r-1),Yt(a,d.length)){d.push(...as(r));continue}Rt(a,d.length)&&d.push({row:r},{row:r+1},{row:r}),d.push({row:r})}i=i.filter(({domains:s,positions:a})=>a.length<s.length)}return t}function fc(e,n,t){let i=[];for(let r=0,o=0;r<e.domains.length;r++,o++){let s=Ti(e.domains,r),a=t.get(Me(e.i,s))??[];if(s>r&&t.get(Me(e.i,r-1))?.some(d=>{let[c,l]=Wt(d);return n.has(c)&&a.includes(Me(c,l+1))})&&(wr(i,r,s,o-1),r=s),Yt(e.domains,r)){i.push(...as(o)),r+=5;continue}Rt(e.domains,r)&&(i.push({row:o},{row:o+1},{row:o}),r+=3),i.push({row:o})}return i}function os(e,n){let t=new Set(e),i=[];for(let r of e){if(!t.delete(r))continue;let o=[r];for(let s of o)for(let a of n[s]?.keys()??[])t.delete(a)&&o.push(a);i.push(o.sort((s,a)=>s-a))}return i}function mc(e,n,t,i){let r=new Map,o=new Set;for(let{from:s,to:a,disulfides:d}of i){let[c,l]=Wt(s),[u,f]=Wt(a),H=n[c],b=n[u];if(!d||c===u||o.has(c)||o.has(u)||!H||!b||H.domains[l]?.type!=="H"||b.domains[f]?.type!=="H")continue;let[E,h]=c<u?[c,u]:[u,c];r.set(E,1),r.set(h,-1);let g=(L,w)=>[...t[L].keys()].filter(I=>n[I]?.role==="light"&&!t[I]?.has(w)).sort((I,q)=>I-q),S=[...g(E,h),E,h,...g(h,E)],x=S.map(L=>e[L]).sort((L,w)=>L-w);S.forEach((L,w)=>{e[L]=x[w],o.add(L)})}return r}var Gn=64,En=104,Ri=92;function Rt(e,n){if(e[n+2]?.type!=="L")return!1;function t(i,r){let o=e[i],s=e[i+3];return o?.id!==void 0&&s?.id!==void 0&&o.id!==s.id&&[o.type,s.type].sort().join(":")===r&&o.partners.includes(s.id)&&s.partners.includes(o.id)}return t(n,"VH:VL")&&t(n+1,"CH1:CL")}function Yt(e,n){let t=e[n],i=e[n+6];return t?.id!==void 0&&i?.id!==void 0&&t.id!==i.id&&e[n+1]?.type==="L"&&e[n+5]?.type==="L"&&[t.type,i.type].sort().join(":")==="VH:VL"&&t.partners.includes(i.id)&&i.partners.includes(t.id)&&at(e,n+2)}function as(e){return[{row:e+1},{row:e},{row:e},{row:e},{row:e},{row:e}]}function at(e,n){let t=e[n],i=e[n+2];return t?.id!==void 0&&i?.id!==void 0&&e[n+1]?.type==="L"&&(t.type==="VH"&&i.type==="VL"||t.type==="VL"&&i.type==="VH")&&t.partners.length===1&&t.partners[0]===i.id&&i.partners.length===1&&i.partners[0]===t.id}function pc(e,n,t){let{domains:i,i:r}=e,o=l=>(t.get(Me(r,l))??[]).some(u=>{let[f,H]=Wt(u);return f!==r&&t.get(Me(r,l+1))?.includes(Me(f,H+1))}),s=n;for(;s+1<i.length&&(i[s+1].type==="CH3"||i[s+1].type==="CH4");)s++;if(!i.slice(s+1).some(({type:l})=>l==="VH"||l==="VL"||l==="VHH"))return i.map(()=>0);let a=i.map(()=>0),d=i.map((l,u)=>u>s&&l.type!=="L"?u:-1).filter(l=>l>=0),c=0;for(let l=0;l<d.length;l++){let u=d[l];Yt(i,u)?(a[u]=a[u+2]=Gn,c=a[u+4]=a[u+6]=Gn+En,l+=3):Rt(i,u)?(a[u]=a[u+1]=Gn,c=a[u+3]=a[u+4]=Gn+Ri,l+=3):["VH","VL"].includes(i[u].type)&&["CH1","CL"].includes(i[u+1]?.type??"")&&o(u)?(c=a[u]=a[u+1]=Gn,l++):at(i,u)?(a[u]=Gn,c=a[u+2]=Gn+En,l++):(c<Gn+En&&(c=d.length===1?Gn:Math.min(108,c+36)),a[u]=c)}for(let l=s+1;l<i.length;l++){if(i[l].type!=="L")continue;let u=l>s+1?a[l-1]:0,f=a.slice(l+1).find((H,b)=>i[l+1+b].type!=="L")??u;a[l]=(u+f)/2}return a}function Mr(e,n=!0,t){let i=o=>o.domains.some(s=>s.type==="CH3"||s.type==="CH4"),r=e.chains.some(o=>!i(o)&&o.domains.some(s=>/^(CH[1-5S]|CL)$/.test(s.type))&&o.domains.every(s=>s.partners.length===0));return cs(e,n,e.chains.filter(i).length===2&&!r,t)}function cs(e,n,t,i){let r=e.chains.map(({domains:m},p)=>({domains:m,i:p,role:oc(m),glycanDomain:m.some(({type:A})=>A==="CH4")?"CH3":"CH2"})),o=r.some(({glycanDomain:m,domains:p})=>m==="CH2"&&p.some(({type:A})=>A==="CH2"))?xr(e,i).map(({segments:m})=>m.map(p=>{let{domain:A}=p;if(A.split===void 0)return p.origin==="aseq"||p.changes.length?is(p):void 0;if(A.type!=="CH2"||A.id===void 0)return;let y=m.filter(D=>D.domain.id===A.id),v=i?.get(A.id)?.eu?.residues.find(D=>D.eu===297&&D.reference==="N");if(!v||!p.sequence)return;let M=0,R="";for(let D of y.sort((P,k)=>P.domain.split-k.domain.split)){if(!D.sequence||D.length!==D.sequence.length)return;D.domain.split<A.split&&(M+=D.length),R+=D.sequence}return v.domain_position<=M||v.domain_position>M+p.sequence.length?{present:!1}:Er(R,v.domain_position)??{present:!1}})):[],s=(m,p,A,y)=>m.type===p&&(p!=="CH2"||!Et(m))&&!m.modifiers.includes("!")&&(p==="CH2"?o[A]?.[y]?.present:void 0)!==!1&&(m.split===void 0||m.split===1||!!o[A]?.[y]?.present),a=new Map;for(let{domains:m,i:p}of r)m.forEach(({id:A},y)=>{A!==void 0&&!a.has(A)&&a.set(A,{key:Me(p,y),chain:p})});let d=new Map;for(let{domains:m,i:p}of r)m.forEach(({id:A,partners:y},v)=>{if(A===void 0)return;let M=d.get(A);M||d.set(A,M=new Map);for(let R of y)M.has(R)||M.set(R,Me(p,v))});let c=r.map(()=>new Map),l=[],u=new Map;for(let{domains:m,i:p}of r)m.forEach(({id:A,partners:y,disulfides:v},M)=>{let R=Me(p,M);M&&l.push({from:Me(p,M-1),to:R,kind:"backbone",disulfides:0});for(let[D,P]of y.entries()){let k=a.get(P);if(!k||P===A)continue;let F=A===void 0?R:d.get(A)?.get(P)??R,T=A===void 0?k.key:d.get(P)?.get(A)??k.key,j=[F,T].sort().join(":"),z=v[D]??0,Z=u.get(j);if((!Z||z>Z.disulfides)&&u.set(j,{from:F,to:T,kind:"interaction",disulfides:z}),p!==k.chain){let de=c[p],oe=c[k.chain];de?.set(k.chain,(de.get(k.chain)??0)+1),oe?.set(p,(oe.get(p)??0)+1)}}});l.push(...u.values());let f=(m,p)=>m.domains.some(A=>A.type==="CH3"&&A.modifiers.includes(p)),H=r.find(m=>f(m,">")),b=r.find(m=>f(m,"@")),E=t&&H&&b&&H!==b&&!f(H,"@")&&!f(b,">"),h=r.filter(({role:m})=>m==="fc");E&&h[0]===b&&h.reverse();let g=h[0],S=h[1],x=g!==void 0&&S!==void 0&&h.length===2&&(c[g.i]?.has(S.i)||[g,S].every(({domains:m})=>m.every(({type:p,id:A})=>A===void 0||!["H","CH2","CH3","CH4","CHS"].includes(p)))),L=r.filter(({i:m,role:p,domains:A})=>p!=="fc"&&(h.some(y=>c[m]?.has(y.i))||p==="light"&&!c[m]?.size&&h.some(y=>Dr(A,y.domains)!==void 0||A[0]?.type==="VL"&&A[1]?.type==="CL"&&y.domains[0]?.type==="VH"&&y.domains[1]?.type==="CH1"&&!c[y.i]?.size))),w=r.map(({i:m})=>m);if(x){let m=new Set([g.i,S.i,...L.map(({i:A})=>A)]),p=w.filter(A=>!m.has(A));if(p.length)return ss(e,[w.filter(A=>m.has(A)),...os(p,c)],l,n,t,i)}else if(h.length>2){let m=os(w,c);if(m.length>1&&m.some(p=>p.filter(A=>r[A]?.role==="fc").length===2))return ss(e,m,l,n,t,i)}let I=lc(u.values()),q=new Set(L.map(({i:m})=>m)),V=h.map(m=>fc(m,q,I)),U=h.map(({domains:m})=>m.findIndex(({type:p})=>p==="CH2")),N=U.map((m,p)=>V[p][m].row),O=Math.max(0,...N),te=(m,p)=>O-N[m]+V[m][p].row,Se=h.map((m,p)=>pc(m,U[p],I)),ve=h.map(({domains:m},p)=>new Map(m.flatMap((A,y)=>{let v=Se[p]?.[y]??0;return A.type!=="L"&&v>0?[[te(p,y),v]]:[]}))),xe=new Set,pe=h.map(({domains:m,i:p},A)=>new Set(m.flatMap((y,v)=>{if(v>=U[A]||!at(m,v))return[];let M=m[v+3],R=M?.type==="CH1"?"CL":M?.type==="CL"?"CH1":void 0;return R&&I.get(Me(p,v+3))?.some(D=>{let[P,k]=Wt(D),F=r[P].domains;return q.has(P)&&k>=3&&F[k]?.type===R&&at(F,k-3)})?(xe.add(Me(p,v)),[]):[te(A,v+2)]}))),Y=cc(r.length,c),he=x?new Map:mc(Y,r,c,u.values());!x&&E&&Y[H.i]>Y[b.i]&&([Y[H.i],Y[b.i]]=[Y[b.i],Y[H.i]]),!x&&E&&(he.set(H.i,1),he.set(b.i,-1));let be=h.map(({domains:m,glycanDomain:p,i:A},y)=>new Set(m.flatMap((v,M)=>s(v,p,A,M)?[te(y,M)]:[]))),_e=x?[]:uc(r,I),Le=new Map;if(x){let m=v=>(c[v]?.get(g.i)??0)-(c[v]?.get(S.i)??0),p=[...L].sort((v,M)=>m(M.i)-m(v.i)||v.i-M.i),A=[[],[]],y=0;for(let{i:v,domains:M}of p){let R=m(v),D=R===0?y++%2:R>0?0:1,P=D===0?g:S,k=te(D,0),F=new Map;for(let{from:W,to:He}of u.values()){let Pe=W.startsWith(`c${v}d`)?W:He,Je=Pe===W?He:W;if(!Pe.startsWith(`c${v}d`)||!Je.startsWith(`c${P.i}d`))continue;let Ee=Number(Pe.split("d")[1]),Ue=Number(Je.split("d")[1]),wn=te(D,Ue)-(P.domains[Ue]?.type==="H"?1:0);F.has(Ee)||F.set(Ee,wn)}if(!c[v]?.size){let W=Dr(M,P.domains);W!==void 0&&(F.set(0,k),F.set(W,k+1))}let T=[...F].sort(([W],[He])=>W-He)[0],K=T?T[1]-T[0]:Math.max(0,O-3),j=[],z=K;for(let W=0;W<M.length;W++){let He=Ti(M,W);He>W&&F.get(He)===z&&(wr(j,W,He,z-1),W=He),z=Math.max(z,F.get(W)??z),j.push({row:z}),z++}let Z=j[0]?.row??K,de=z-Z,oe=A[D],ae=P.glycanDomain!=="CH2"&&j.some(({row:W,floating:He})=>!He&&be[D]?.has(W))?Math.ceil(_t):0,ee=Math.max(0,...j.map(({row:W,floating:He})=>He?0:ve[D]?.get(W)??0)),ye=j.some(W=>!W.floating&&pe[D]?.has(W.row))?En:0,le=Math.max(ae,ee,ye),ke=Math.max(...M.map(W=>Mi(W)[0])),$e=le;for(;oe.some(W=>An(W,{x:$e-ke/2,y:Z,width:ke,height:de}));)$e+=Lr;oe.push({x:$e-ke/2,y:Z,width:ke,height:de}),Le.set(v,{side:D,offset:$e,rows:j})}}let Be=!x&&r.some(({domains:m,glycanDomain:p,i:A})=>m.some((y,v)=>s(y,p,A,v)))?Lr+Math.ceil(_t):Lr,De=Y.map(m=>m*Be);if(!x&&r.length>1){let m=0;for(let{i:p,domains:A}of[...r].sort((y,v)=>Y[y.i]-Y[v.i])){let y=he.get(p),v=y&&A.some((M,R)=>at(A,R))?En:0;y===1&&(m+=v),De[p]=De[p]+m,y===-1&&(m+=v),A.forEach((M,R)=>{!y&&at(A,R)&&(m+=En),Rt(A,R)&&(m+=Ri)})}}let Ce=r.flatMap(({domains:m,i:p,role:A,glycanDomain:y})=>m.map(({span:v,commentGroups:M,...R},D)=>{let P=De[p],k=he.get(p),F=Le.get(p),T=x&&A==="fc"?p===g.i?0:1:void 0,K=T===void 0?F?.rows[D]??_e[p]?.[D]:V[T]?.[D],j=T===void 0?K?.row??D:te(T,D);if(T!==void 0){let ae=Math.min(54,Math.max(0,O-j-1)*18)+(Se[T]?.[D]??0);k=T===0?1:-1,P=-k*(60+(j<O?0:ae))}else F&&(P=(F.side===0?-1:1)*(152+F.offset));let z=R.type==="H"&&m[D-1]?.type==="CH1"&&m[D+1]?.type==="L"&&M.flat().some(ae=>ae.key==="LENGTH"&&ae.value==="5"),[Z,de]=z?[12,24]:Mi(R),oe=y==="CH2"&&k?k:k===1?-1:1;return{key:Me(p,D),chain:p,index:D,role:A,domain:R,x:P-Z/2,width:Z,height:de,row:j,floating:K?.floating,...k?{fcInward:k}:{},...s(R,y,p,D)?{glycanDirection:oe,...o[p]?.[D]?.present?{glycanAtN297:!0}:{}}:{}}})),re=new Set,Ie=new Map,Qe=new Map;for(let{height:m,row:p,floating:A}of Ce)A?Qe.set(p,Math.max(Qe.get(p)??0,A.count*Mt+10)):(re.add(p),Ie.set(p,Math.max(Ie.get(p)??0,m)));let on=new Set(Ce.filter(m=>x&&m.floating?.count===1&&m.row===O-3&&r[m.chain].domains[m.index-1]?.type==="VL"&&r[m.chain].domains[m.index+1]?.type==="CH1"&&r[m.chain].domains[m.index].commentGroups.flat().some(p=>p.key==="LENGTH"&&p.value==="2")).map(m=>m.chain));on.size&&Qe.get(O-3)===22&&Qe.set(O-3,15);let Ze=new Set(Ce.filter(m=>m.index>0&&r[m.chain].domains[m.index-1]?.type==="L"&&Rt(r[m.chain].domains,m.index)).map(m=>m.row)),Dn=new Set(Ce.filter(m=>Yt(r[m.chain].domains,m.index)).map(m=>m.row)),sn=new Map,Ne;for(let m of[...re].sort((p,A)=>p-A)){let p=Ie.get(m),A=0;if(Ne){let y=Qe.get(Ne.row)??(p===Mt||Ne.height===Mt?8:14),v=0;x&&(m===O-1?v=14:m===O?v=2:m===O+1&&p>=108?v=7:m===O-2&&!Qe.has(Ne.row)?v=1:m<O-2&&Ne.height===Mt&&(v=28)),(Ze.has(m)||Dn.has(m))&&(v+=40),A=v+Ne.center+(Ne.height+p)/2+y+(m-Ne.row-1)*tc}sn.set(m,A),Ne={row:m,height:p,center:A}}let $=Ce.map(({row:m,floating:p,...A})=>{let y=sn.get(m);if(m===O-3&&on.has(A.chain)&&(y-=15),p){let v=r[A.chain].domains,M=Mi(v[A.index-p.index-1])[1],R=Mi(v[A.index-p.index+p.count])[1];y=(y+M/2+sn.get(m+1)-R/2)/2+(p.index-(p.count-1)/2)*Mt}return A.height===24&&A.domain.type==="H"&&(y-=14),A.domain.type==="VHH"&&r.length===1&&r[0].domains.every(v=>v.type==="VHH"||v.type==="L")&&(y=A.index/2*153),{...A,y:y-A.height/2}}),un=sn.get(O-1);if(x&&un!==void 0&&h.every(({domains:m},p)=>m[U[p]-1]?.type==="H")){let m=un-26;$.forEach((p,A)=>{let y=p.y+p.height/2,v=$[A-2];if(p.domain.type==="VHH"&&v?.chain===p.chain&&v.domain.type==="CH3"&&$[A-1]?.domain.type==="L"&&$[A+1]?.chain!==p.chain){$[A]={...p,y:v.y+v.height+36};return}if(y>=m||p.glycanDirection){let T=$[A-1];if(T?.chain===p.chain&&Le.has(p.chain)){let K=Fn(T)[0];$[A]={...p,y:Math.max(p.y,K.y+K.height+14)}}return}let M=p.x+p.width/2,R=Math.sign(M),D=R*rc,P=D*Math.PI/180,k=M-R*60,F=y-m;$[A]={...p,angle:D,x:R*60+k*Math.cos(P)-F*Math.sin(P)-p.width/2,y:m+k*Math.sin(P)+F*Math.cos(P)-p.height/2}})}let an=m=>m?.domain.type==="L"&&!m.domain.partners.length&&m.index===r[m.chain].domains.length-1,Kn=an($.at(-1))?$.slice(0,-1):$,Nt=r.length===1&&Kn.length%4===3&&Kn.every((m,p)=>p%2?m.domain.type==="L":["VH","VL"].includes(m.domain.type)&&I.get(m.key)?.[0]===$[p%4?p-2:p+2]?.key);$.forEach((m,p)=>{let A=$[p+1],y=$[p+2],v=r[m.chain].domains;if(Yt(v,m.index)){let T=m.fcInward===1?-1:m.fcInward===-1||r.length>1?1:-1,K=(m.angle??0)*Math.PI/180,j=v.slice(0,m.index).some(ee=>ee.type==="H"||ee.type==="CH3"),z=$[p+2],Z=j?m:$[p+6],de=T*En*Math.cos(K),oe=T*En*Math.sin(K);(j?[z,Z,Z,z]:[Z,z,z,Z]).forEach((ee,ye)=>{let le=p+2*ye,ke=j?ye>=2:ye<2;$[le]={...$[le],x:ee.x+(ke?de:0),y:ee.y+(ke?oe:0)}});for(let ee of[1,3,5]){let ye=$[p+ee],le=$[p+ee-1],ke=$[p+ee+1],$e=ee===(j?5:1);$[p+ee]={...ye,...$e?{outerLoop:T}:{},...$e||ee===3?{loop:!0}:{},x:(le.x+ke.x+le.width-ye.width)/2+($e?T*56:0),y:(le.y+ke.y+le.height-ye.height)/2}}return}if(A?.loop)return;if(Rt(v,m.index)){let T=x&&m.role==="fc";if(!(T&&m.index>v.findIndex(de=>de.type==="CH2"))){let de=(m.angle??0)*Math.PI/180,oe=T?-m.fcInward*Ri:Ri,ae=T?p-m.index:p+3,ee=T?p+2:p-m.index+v.length;for(let ye=ae;ye<ee;ye++){let le=$[ye];$[ye]={...le,x:le.x+oe*Math.cos(de),y:le.y+oe*Math.sin(de)}}}let j=$[p+1],z=$[p+3],Z=$[p+2];$[p+2]={...Z,scfab:!0,x:(j.x+z.x+j.width-Z.width)/2,y:(j.y+z.y+j.height-Z.height)/2};return}if(!y||!A||!at(v,m.index)||I.get(m.key)?.length!==1||I.get(y.key)?.length!==1)return;let M=x&&m.role==="fc",R=he.get(m.chain),D=v.findIndex(T=>T.type==="H")>y.index,P=m.angle===y.angle&&((M||R!==void 0)&&D||Le.has(m.chain)),k=M&&v.slice(0,m.index).some(T=>T.type==="CH3"||T.type==="CH4");if(k&&m.index>=2&&$[p-2].domain.type==="CH3"&&$[p-1].domain.type==="L"){let T=$[p-2];$[p]={...m,y:T.y+T.height+(T.domain.modifiers.some(K=>K===">"||K==="@")?38:54)}}if(P||k||R){let T=P?y:$[p],K=(T.angle??0)*Math.PI/180,j=R?-R:Math.sign(T.x+T.width/2),z=(xe.has(m.key)?-j:j)*En;$[P?p:p+2]={...P?m:y,x:T.x+z*Math.cos(K),y:T.y+z*Math.sin(K)}}else if(Nt&&m.index%4===0){let T=m.index%8?52:-52,K=m.index/4*221;$[p]={...m,x:T-m.width/2,y:K},$[p+2]={...y,x:-T-y.width/2,y:K}}else if(!x)$[p+2]={...y,x:m.x+En,y:m.y};else return;if(P){let T=$[p];for(let K=p-1;K>=p-m.index;K--){let j=$[K];$[K]={...j,x:j.x+T.x-m.x,y:j.y+T.y-m.y}}}let F=$[p+2];for(let T=p+3;T<$.length&&$[T].chain===m.chain;T++){let K=$[T];T===p+3&&an(K)?$[T]={...K,x:F.x+(F.width-K.width)/2,y:F.y+F.height+12}:!P&&!Nt&&($[T]={...K,x:K.x+F.x-y.x,y:K.y+F.y-y.y})}$[p+1]={...A,loop:!0,x:($[p].x+$[p+2].x+m.width-A.width)/2,y:($[p].y+$[p+2].y+m.height-A.height)/2}});let kt=$.flatMap(m=>Fn(m)).reduce((m,p)=>Math.min(m,p.x),1/0),$t=$.flatMap(m=>Fn(m)).reduce((m,p)=>Math.min(m,p.y),1/0),C=$.map(m=>({...m,x:m.x-kt+Hn,y:m.y-$t+Hn}));return ds(e,C,l,x?"fc-dimer":"lanes",n)}function ss(e,n,t,i,r,o){let s=[],a=0,d="lanes";for(let c of n){let l=cs({...e,chains:c.map(u=>e.chains[u])},!1,r,o);s.push(...l.nodes.map(u=>({...u,key:Me(c[u.chain],u.index),chain:c[u.chain],x:u.x+a}))),a+=l.width,l.scaffold==="fc-dimer"&&(d="fc-dimer")}return s.sort((c,l)=>c.chain-l.chain||c.index-l.index),ds(e,s,t,d,i)}function ds(e,n,t,i,r){let o=n.flatMap(c=>Fn(c)).reduce((c,l)=>Math.max(c,l.x+l.width),Hn),s=n.flatMap(c=>Fn(c)).reduce((c,l)=>Math.max(c,l.y+l.height),Hn),a=[],d=Hn;for(let c of r?n:[]){let l=e.chains[c.chain]?.domains[c.index];if(!l)continue;let u=sc(l);if(!u.length)continue;let H=[`${c.chain+1}.${c.index+1} ${c.domain.type}`,...u.flatMap(({key:E,value:h})=>ac(`${E}: ${h.trim()}`))],b=16*H.length+12;a.push({node:c.key,lines:H,x:o+Hn,y:d,width:284,height:b}),d+=b+8}return{scaffold:i,nodes:n,edges:t,labels:a,width:Math.ceil(o+Hn+(a.length?284+Hn:0)),height:Math.ceil(Math.max(s+Hn,a.length?d+Hn:0))}}function Fn(e,n=!0){if(e.angle){let t=Math.abs(e.angle)*Math.PI/180,i=e.width*Math.cos(t)+e.height*Math.sin(t),r=e.height*Math.cos(t)+e.width*Math.sin(t);return[{x:e.x+(e.width-i)/2,y:e.y+(e.height-r)/2,width:i,height:r}]}if(e.domain.type==="CH3"&&e.height===124&&e.domain.modifiers.includes(">")){let t=22;return[{x:e.x-(e.fcInward===-1?t:0),y:e.y,width:e.width+t,height:e.height}]}return n&&e.glycanDirection!==void 0?[e,Ci(e,e.glycanDirection).bounds]:[e]}function Gi(e){return e.slice(1).map((n,t)=>[e[t],n])}function ls(e){return Gi(e).reduce((n,[[t,i],[r,o]])=>n+Math.hypot(r-t,o-i),0)}function us(e,n){let t=e.filter(([r,o],s)=>s===0||r!==e[s-1][0]||o!==e[s-1][1]),i=Gi(t).map(([[r,o],[s,a]])=>{let d=Math.hypot(s-r,a-o);return[(o-a)/d,(s-r)/d]});return t.map(([r,o],s)=>{let a=i[s-1]??i[s],d=i[s]??a;if(!a||!d)return[r,o];let c=1+a[0]*d[0]+a[1]*d[1];return c<.25?[r+d[0]*n,o+d[1]*n]:[r+(a[0]+d[0])*n/c,o+(a[1]+d[1])*n/c]})}function fs(e,n,t,i,r){let o=(g,S)=>!t.some(x=>yo(g,S,x,2.5));if(!r&&o(e,n))return[e,n];let[s,a]=e,[d,c]=n,{x:l,y:u,width:f,height:H}=i,b=new Set([l+5,l+f-5,(s+d)/2,...t.flatMap(({x:g,width:S})=>[g-5,g+S+5])]),E=new Set([u+5,u+H-5,(a+c)/2,...t.flatMap(({y:g,height:S})=>[g-5,g+S+5])]),h=[];for(let g of b)g>=l+3&&g<=l+f-3&&(!r||Math.abs(s-g)>16)&&h.push([e,[g,a],[g,c],n]);if(!r)for(let g of E)g>=u+3&&g<=u+H-3&&h.push([e,[s,g],[d,g],n]);return h.sort((g,S)=>ls(g)-ls(S)),h.find(g=>Gi(g).every(([S,x])=>o(S,x)))??[e,n]}function Zt(e,n,t){let i=e.length*8+6;return{x:n-i/2,y:t-14.7,width:i,height:19}}function Rr(e,n,t,i){let r=[...Gi(n)].sort(([[o,s],[a,d]],[[c,l],[u,f]])=>Math.hypot(u-c,f-l)-Math.hypot(a-o,d-s));for(let o of[-4,6,13,20,-12,-20,29,-29,38,-38])for(let[[s,a],[d,c]]of r)for(let l of[.5,.4,.6,.3,.7,.2,.8]){let u=s+l*(d-s),f=a+l*(c-a)+o,H=Zt(e,u,f);if(nr({...H,x:H.x-i.x,y:H.y-i.y},i.width,i.height)&&!t.some(b=>An(H,b,.5)))return[u,f]}}var Fi=[{id:"disulfide",label:"Disulfide",color:"#184F95"},{id:"fcrn",label:"FcRn",color:"#B54A20"},{id:"effector",label:"Effector function",color:"#6250D6"},{id:"kih",label:"KiH / Heterodimerization",color:"#A6347A"},{id:"other",label:"Others",color:"#1B7F3A"}];function We(e,n,t=e){let i=Li(e);return{id:e,name:t,domain:n,presets:[e],...i.length<jn.length?{supportedSubclasses:i}:{}}}var gc={id:"Charge pair",name:"Charge pair (legacy annotation)",domain:"CH3",presets:["charge-positive","charge-negative"],annotationOnly:!0};function Ii(e,n){return{id:e,name:e,domain:"CH2",domainLabel:"H + CH2",presets:[n],supportedSubclasses:["IgG4"],parts:[{domain:"CH2",preset:n},{domain:"H",preset:"S228P"}]}}function Tr(e,n){return{id:e,name:e,domain:"CH2",domainLabel:"CH2 + CH3",presets:[`${e}-CH2`],parts:[{domain:"CH2",preset:`${e}-CH2`},{domain:"CH3",preset:`${e}-CH3`}],...n?{recognitionOnly:n}:{},supportedSubclasses:Li(`${e}-CH2`)}}var hs=[We("S228P","H"),We("C220S","H"),We("H-upper-del","H","Upper hinge deletion"),{id:"KiH disulfide",name:"KiH disulfide",domain:"CH3",presets:["KIH-S354C","KIH-Y349C"]},We("YTE","CH2"),We("LS","CH3"),...["LALA","LALAPG","P329G","FALA","N297A","N297Q","N297G"].map(e=>We(e,"CH2")),We("L235E","CH2"),Ii("IgG4-PE","L235E"),Ii("IgG4-PAA","FALA"),Ii("SPLE-PG","L235E-P329G"),Ii("PAA-PG","FALA-P329G"),...["FES","FEA","DAPA","LALAPA","LALAGA","AEASS","D265A","DE","DLE","GAALIE","GASDALIE","SELF"].map(e=>We(e,"CH2")),We("HEXABODY-E430G","CH3","HexaBody (E430G)"),We("HEXABODY-E345R","CH3","HexaBody (E345R)"),Tr("LPLIL",!0),{id:"KiH",name:"KiH",domain:"CH3",presets:["KIH-knob","KIH-hole"]},{id:"cFAE",name:"cFAE (DuoBody)",domain:"CH3",presets:["cFAE-F405L","cFAE-K409R",wt,"cFAE-R409K"]},...tt.map(e=>({id:e[0].slice(0,-2),name:e[0].slice(0,-2),domain:"CH3",presets:e,supportedSubclasses:Li(e[0])})),{id:"Charge pair (DD\u2013KK)",name:"Charge pair (DD\u2013KK)",domain:"CH3",presets:["DDKK-pos-D","DDKK-neg-K","DDKK-pos-E","DDKK-neg-R"]},{id:"Charge pair (ART-S3)",name:"Charge pair (ART-S3)",domain:"CH3",presets:["ARTS3-pos-D","ARTS3-neg","ARTS3-pos-E"]},Tr("IHH-AAA"),Tr("QL"),We("N434A","CH3"),We("RF","CH3"),We("K447del","CH3"),We("GKdel","CH3"),We("IgG4-R409K","CH3")],tf=Fi.flatMap(e=>{let n={id:e.id,name:e.label,entries:hs.filter(t=>st(t.presets[0])===e.id)};return e.id==="other"?[{id:"crossmab",name:"CrossMab",entries:[]},n]:[n]}),bc="Engineered interchain Fv disulfide stabilizing VH\u2013VL pairing",yc="Complementary knob and hole shapes promote CH3 heterodimerization",Ac="Engineered inter-CH3 disulfide stabilizing KiH",Cc="Electrostatic steering promotes CH3 heterodimerization",Hc="Promotes heterodimerization by controlled Fab-arm exchange",Ec="Reduces FcRn binding and can shorten half-life",Sc="Charge annotation only; no sequence edit";function vc(e){if(Un(e.id))return Cc;switch(e.id){case"N297A":case"N297G":case"N297Q":return"Removes CH2 N-glycosylation to silence effector function";case"S228P":return"Stabilizes the IgG4 core hinge and suppresses Fab-arm exchange";case"K447del":return"Removes C-terminal heavy-chain K447";case"GKdel":return"Removes the last two reference CH3 residues (G446 and K447)";case"IgG4-R409K":return"Stabilizes the IgG4 CH3 interface";case"C220S":case"H-upper-del":return"Removes the EU C220 site of a chain that has no light-chain partner";case"RF":return"Abrogates Protein A binding on one Fc chain for asymmetric purification";case"DSFV-H44C":case"DSFV-L100C":return bc;case"KIH-knob":case"KIH-hole":return yc;case"KIH-S354C":case"KIH-Y349C":return Ac;case"charge-positive":case"charge-negative":return Sc;case"cFAE-F405L":return"IgG1 cFAE role; F405L alone is historical on IgG4.";case"cFAE-K409R":return"IgG1 cFAE role complementary to F405L.";case"cFAE-R409K":return"Historical IgG4 annotation; not a complementary cFAE role.";case wt:return"IgG4 cFAE double mutant; the partner must retain CH3 F405/R409.";case"IHH-AAA-CH2":case"IHH-AAA-CH3":return Ec;case"ZW1-A":case"ZW1-B":case"EW-RVT-A":case"EW-RVT-B":return"Complementary CH3 roles promote heterodimerization"}switch(e.term){case"ENHANCEFCRN":return"Enhances FcRn binding to extend serum half-life";case"ENHANCEFCGR":return"Enhances activating Fc\u03B3 receptor engagement";case"ENHANCEFCGR2B":return"Enhances Fc\u03B3RIIb engagement";case"ENHANCECDC":return"Promotes Fc assembly on antigen-bound surfaces and can enhance complement activity";case"NOFCGR":return"Reduces Fc\u03B3R / C1q effector function";default:return""}}function Jt(e){let n=Oe.find(({id:i})=>i===e);if(n)return{name:n.name,sites:Tn(e),summary:vc(n)};let t=[...hs,gc].find(({id:i})=>i===e);if(t){let i=Jt(t.presets[0]);return{name:t.name,sites:Lc(t).join(`
+`),summary:t.id==="cFAE"?Hc:i.summary}}return{name:e,sites:"",summary:""}}function xc(e){return["pos","neg"].map(n=>{let t=e.presets.filter(i=>i!==void 0&&Un(i)?.sign===n);return`${n==="pos"?"(+)":"(\u2212)"} ${t.map(i=>{let r=po(i);return`${r?`${r}: `:""}${Tn(i)}`}).join(" \xB7 ")}`})}function Lc(e){if(Un(e.presets[0]))return xc(e);if(e.id==="cFAE"){let[n,t]=e.presets;return[`IgG1 / IgG1(REM): ${Tn(n)} \xD7 ${Tn(t??"")}`,`IgG4: ${Tn(wt)} \xD7 unedited IgG4 CH3`]}return e.parts?e.parts.map(({domain:n,preset:t})=>`${n}: ${Tn(t)}`):e.presets[1]?e.presets.flatMap(n=>{if(n===void 0)return[];let{name:t,sites:i}=Jt(n);return[!i||t===i.replace(/ \(EU\)$/,"")?t:`${t}: ${i}`]}):[Tn(e.presets[0])].filter(Boolean)}function Dc(e){return e.some(({type:n})=>n==="CH4"||n==="CHS")}function ps(e,n){let t=e.chains[n.chain]?.domains,i=t?.[n.index];return i&&i.split===void 0&&!Et(i)&&!Dc(t)?{domain:i,address:n}:void 0}function wc(e,n){function t({domain:i,address:{chain:r,index:o}},s){let a=i.id===void 0?void 0:n?.get(i.id);if(Ar(i,s,a))return"sequence";if(i.id!==void 0&&ts(e,r,o,s,a))return"imported";let d=Oe.find(c=>c.id===s);if(zn(i,d)&&!Oe.some(c=>jt(c.id,s)&&Ar(i,c.id,a)))return"annotation"}return(i,r)=>{let o=Ve.find(s=>s.id===r);if(!(o&&r!=="QL-CH3"&&Ve.some(s=>Ht(s,o)&&["sequence","imported"].includes(t(i,s.id)??""))))return t(i,r)}}function gs(e,n,t,i){let r=ps(e,{chain:n,index:t});if(!r)return[];let{domain:o}=r,s=o.id===void 0?void 0:i?.get(o.id),a=wc(e,i),d=Oe.filter(f=>f.domain===o.type),c=e.sequences.some(f=>f.id===o.id&&f.kind==="ASEQ"),l=new Set(d.filter(({id:f})=>Cr(e,o,f,s)).map(({id:f})=>f)),u=new Set(s?.presets);return d.flatMap(({id:f})=>{let H=Ve.find(b=>b.id===f);if(H&&f!=="QL-CH3"&&Ve.some(b=>Ht(b,H)&&(l.has(b.id)||u.has(b.id))))return[];if(/^(IHH-AAA|QL|LPLIL)-CH[23]$/.test(f)){let b=(S,x)=>{let L=S.domain.id===void 0?void 0:i?.get(S.domain.id);return Cr(e,S.domain,x,L)||!!(L&&!L.alternate_reference&&zo(x,L))};if(!b(r,f))return[];let E=fo(e,r.address,"CH2","CH3"),h=E&&ps(e,E),g=f.slice(0,-1)+(f.endsWith("2")?"3":"2");return[{id:f,...h&&b(h,g)?Jt(f):{name:Tn(f),sites:"",summary:""}}]}if(!l.has(f)){if([...l].some(E=>jt(E,f)))return[];let b=a(r,f);if(!u.has(f)&&b!=="imported"&&!_o(e,r.address,f))return c||!b?[]:[{id:f,...Jt(f),declaredOnly:!0}]}return[{id:f,...Jt(f)}]})}var Ni=(e,n)=>`${Math.min(e,n)}:${Math.max(e,n)}`;function Mc(e){let n=new Map,t=new Set;for(let[i,r]of e.chains.entries())for(let[o,s]of r.domains.entries())s.id!==void 0&&((n.has(s.id)||s.split!==void 0)&&t.add(s.id),n.set(s.id,{chain:i,index:o,domain:s}));return{sites:n,ambiguous:t}}function Rc(e,n,{sites:t,ambiguous:i}){let r=new Set,o=new Set;for(let{ch1:s,cl:a,hinge:d}of n)for(let c of[s,a,d])r.has(c)&&o.add(c),r.add(c);return n.flatMap(s=>{let a=t.get(s.ch1),d=t.get(s.cl),c=t.get(s.hinge);if(a?.domain.type!=="CH1"||d?.domain.type!=="CL"||c?.domain.type!=="H"||a.chain===d.chain||[s.ch1,s.cl,s.hinge].some(H=>i.has(H)||o.has(H))||!a.domain.partners.includes(s.cl)&&!d.domain.partners.includes(s.ch1))return[];let l=c.chain===d.chain,u=l?d:a;if(c.chain!==u.chain||c.index<=u.index)return[];let f=!!s.upper&&l&&a.index===(e.chains[a.chain]?.domains.length??0)-1;return[{arm:s,crossed:l,ch1:a,cl:d,hinge:c,upperAtChainEnd:f}]})}function bs(e,n){return n?.arms.length?Rc(e,n.arms,Mc(e)):[]}var dt=18,Tc=16,Gc=150,Gr=22,ct=14;function Fc(e){let n=e.codePointAt(0)??0;return n>=11904?1:/[MW@%]/.test(e)?.85:/[A-Z]/.test(e)?.58:/[il.,:;'|!]/.test(e)?.28:/[\s\-–_()[\]/]/.test(e)?.3:n<128?.5:.56}var Ic=new Intl.Segmenter,ys=e=>[...Ic.segment(e)].map(({segment:n})=>n);function In(e,n){return Math.round(ys(e).reduce((t,i)=>t+Fc(i),0)*n*10)/10}function Fr(e,n){for(let t=dt;t>=Tc;t--){let i=In(e,t);if(i<=n)return{size:t,width:i}}}function Nc(e,n=Gc){let t=[],i="",r=(o,s)=>{i&&In(i+s+o,dt)>n?(t.push(i),i=o):i=i?i+s+o:o};for(let o of e.split(/\s+/).filter(Boolean)){if(In(o,dt)<=n){r(o," ");continue}let s="";for(let a of ys(o))s&&In(s+a,dt)>n&&(r(s," "),t.push(i),i="",s=""),s+=a;s&&r(s," ")}return i&&t.push(i),t}var ki=(e,n,t)=>Math.min(t,Math.max(n,e));function kc(e){let n=Math.min(...e.map(i=>i.x)),t=Math.min(...e.map(i=>i.y));return{x:n,y:t,width:Math.max(...e.map(i=>i.x+i.width))-n,height:Math.max(...e.map(i=>i.y+i.height))-t}}function As(e,n,t,i){let r=Nc(e),o=Math.max(...r.map(h=>In(h,dt)))+4,s=r.length*Gr,a=kc(n),d=a.x+a.width/2,c=a.y+a.height/2,l=h=>!t.some(g=>An(h,g,2)),u=[];i&&u.push({x:i===1?a.x+a.width+ct:a.x-ct-o,y:c-s/2,width:o,height:s});for(let h of[0,1,2,3,4,6,8]){let g=a.y+a.height+ct+h*Gr;for(let S of[0,1,-1,2,-2,3,-3])u.push({x:d-o/2+S*40,y:g,width:o,height:s})}for(let h of[0,1,2])u.push({x:a.x+a.width+ct+h*24,y:c-s/2,width:o,height:s}),u.push({x:a.x-ct-h*24-o,y:c-s/2,width:o,height:s}),u.push({x:d-o/2,y:a.y-ct-h*Gr-s,width:o,height:s});let f=u.find(l)??{x:Math.max(a.x+a.width,...t.map(h=>h.x+h.width))+ct,y:c-s/2,width:o,height:s},H=n.reduce((h,g)=>Math.hypot(g.x+g.width/2-(f.x+f.width/2),g.y+g.height/2-(f.y+f.height/2))<Math.hypot(h.x+h.width/2-(f.x+f.width/2),h.y+h.height/2-(f.y+f.height/2))?g:h),b=[ki(f.x+f.width/2,H.x,H.x+H.width),ki(f.y+f.height/2,H.y,H.y+H.height)],E=[ki(b[0],f.x,f.x+f.width),ki(b[1],f.y,f.y+f.height)];return{lines:r,x:f.x+f.width/2,y:f.y+16,box:f,leader:[b,E]}}function Ae(e){return e.toWellFormed().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,"\uFFFD").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;")}var $i=e=>Ae(e).replace(/\r\n?|\n/g,"&#10;");function $c(e){let n=[...new Intl.Segmenter().segment(e)].map(({segment:r})=>r),t=[],i=24;for(;n.length>i;){let r=n.lastIndexOf(" ",i),o=r>0?r:i;t.push(n.splice(0,o).join("")),n[0]===" "&&n.shift()}return t.push(n.join("")),t}var Cs={">":"Knob symbol (>)","@":"Hole symbol (@)","+":"Positive charge symbol (+)",_:"Negative charge symbol (_)"};function Vc(e,n,t){let i=new Set(Oe.filter(({id:r})=>e.some(o=>o.id===r)).map(({flag:r})=>r));return[...e.flatMap(({name:r,sites:o,summary:s})=>[o&&o!==r?`${t(r)} \u2014 ${t(o)}`:t(r),t(s)].filter(Boolean)),...[...new Set(n)].flatMap(r=>Object.hasOwn(Cs,r)&&!i.has(r)?[t(`${Cs[r]} \xB7 no sequence edit`)]:[])]}var Vi=12,Hs=24;function Pc(e,n){let[t,i]=Ye(e),[r,o]=Ye(n),s=(e.angle??0)*Math.PI/180,a=Math.cos(s),d=Math.sin(s),c=(r-t)*a+(o-i)*d,l=(o-i)*a-(r-t)*d,u=Math.abs(c)>=Math.abs(l),f=u?Math.sign(c)*e.width/2:0,H=u?e.height/2-14:Math.sign(l)*e.height/2;return[t+f*a-H*d,i+f*d+H*a]}var Ye=e=>[e.x+e.width/2,e.y+e.height/2];function Ir(e){return e.map(([n,t],i)=>`${i?"L":"M"}${n} ${t}`).join("")}function qc([e,n],[t,i],r,o){let s=t-e,a=i-n;if(!r){let H=o*Math.PI/180,b=-Math.sin(H),E=Math.cos(H),h=s*b+a*E,g=h>0?0:5-h/2,S=(e+t)/2,x=(n+i)/2,L=g?`Q${S+b*g} ${x+E*g} `:"L",w=[S+b*g/2,x+E*g/2+5.2],I=Math.atan2(s<0?-a:a,Math.abs(s))*180/Math.PI;return{path:`M${e} ${n} ${L}${t} ${i}`,label:w,tilt:I}}if(Math.abs(s)<32||Math.abs(a)<6)return;let d=Math.sign(s),c=t-d*27,l=Math.min(.45,8/Math.hypot(c-e,a)),u=`M${e} ${n} L${c-l*(c-e)} ${i-l*a} Q${c} ${i} ${c+d*8} ${i} L${t} ${i}`,f=[e+(c-e)*.62,n+a*.62+5.2];return{path:u,label:f}}function Es(e,[n,t],i=0){let r=Zt(e,n,t),o=i?` transform="rotate(${i} ${n} ${t-5.2})"`:"";return`<g data-bond-label="${e}" pointer-events="none"${o}><rect x="${r.x}" y="${r.y}" width="${r.width}" height="19" rx="5" fill="url(#abml-gold)" stroke="#b5750c" stroke-width="1.6"/><text x="${n}" y="${t}" text-anchor="middle" font-size="15" font-weight="700" fill="#583601">${e}</text></g>`}function Ss(e,n,t,i){let r=Math.min(n,64),o=Math.min(5,22/Math.max(r-1,1));return Array.from({length:r},(s,a)=>{let d=(a-(r-1)/2)*o,c=us(e,d);return c.forEach(i),c.length===2?`<line data-bond-line="true" x1="${c[0][0]}" y1="${c[0][1]}" x2="${c[1][0]}" y2="${c[1][1]}" ${t}/>`:`<path data-bond-line="true" d="${Ir(c)}" ${t}/>`}).join("")}function Nr(e,n={}){return Kc(e,n).svg}function Kc(e,n={}){let t=n.bindings??Po(e,n.domainAnnotations),i=n.sketch===!0,r=n.comments===!0&&!n.interactive&&!i,o=n.layout??Mr(e,r,t),s=!i&&(n.labels??!0),a=n.glycans??!0,d=i?"":Sr(n.moleculeName),c=Ae(n.title??(d||"AbML domain schematic")),l=new Map(o.nodes.map(C=>[C.key,C])),u=new Map;for(let C of bs(e,n.annotations))u.set(C.arm.ch1,C),u.set(C.arm.cl,C);let f=o.x??0,H=o.y??0,b=f,E=H,h=o.labels.length&&!r?f+48:f+o.width,g=o.labels.length&&!r?H+48:H+o.height;n.transparent&&o.nodes.some(C=>C.domain.type!=="L")&&(b=E=1/0,h=g=-1/0);let S=(C,m)=>{b=Math.min(b,C.x-m),E=Math.min(E,C.y-m),h=Math.max(h,C.x+C.width+m),g=Math.max(g,C.y+C.height+m)},x=["<desc>Solid lines trace chain backbones. Solid curves indicate linkers. Each gold S\u2013S line represents a bond between domains. Direct labels identify domains independently of color.</desc>",'<defs><linearGradient id="abml-aqua" x2=".7" y2="1"><stop stop-color="#e2f6f2"/><stop offset="1" stop-color="#bce1da"/></linearGradient><linearGradient id="abml-ice" x2=".85" y2="1"><stop stop-color="#edf5fc"/><stop offset=".54" stop-color="#e0ebf4"/><stop offset="1" stop-color="#ccdcea"/></linearGradient><linearGradient id="abml-blue" x2=".85" y2="1"><stop stop-color="#3072cb"/><stop offset=".52" stop-color="#2b6ec9"/><stop offset="1" stop-color="#205bb3"/></linearGradient><linearGradient id="abml-sky" x2=".85" y2="1"><stop stop-color="#c2e5ff"/><stop offset="1" stop-color="#92c7ec"/></linearGradient><linearGradient id="abml-orange" x2=".85" y2="1"><stop stop-color="#ffa55c"/><stop offset=".52" stop-color="#ff8a45"/><stop offset="1" stop-color="#f77835"/></linearGradient><linearGradient id="abml-peach" x2=".85" y2="1"><stop stop-color="#ffe4d2"/><stop offset="1" stop-color="#ffc7a4"/></linearGradient><linearGradient id="abml-gold" x2=".3" y2="1"><stop stop-color="#ffe69b"/><stop offset="1" stop-color="#f6c856"/></linearGradient></defs>'],L=x.length,w=[],I=[],q=[],V=C=>{for(let m=1;m<C.length;m++){let[p,A]=C[m-1],[y,v]=C[m];q.push({x:Math.min(p,y)-3,y:Math.min(A,v)-3,width:Math.abs(y-p)+6,height:Math.abs(v-A)+6})}},U=o.nodes.filter(C=>C.domain.type!=="L").map(C=>({key:C.key,boxes:Fn(C,a)})),N=U.flatMap(({boxes:C})=>C);for(let{boxes:C}of U)for(let m of C)S(m,4);for(let C of o.nodes)if(C.domain.type==="CH1"&&C.domain.id!==void 0&&u.get(C.domain.id)?.arm.upper){let[m,p]=tn(C,"end"),A=(C.angle??0)*Math.PI/180;for(let y of[-Vi/2,Vi/2])for(let v of[0,Hs])S({x:m+y*Math.cos(A)-v*Math.sin(A),y:p+y*Math.sin(A)+v*Math.cos(A),width:0,height:0},4)}!n.transparent&&o.labels.length&&!r&&(h+=20,g+=20);let O={x:b,y:E,width:h-b,height:g-E},te=(C,m)=>{if(!s)return"";let p=Rr(C,m,N,O);if(!p)return"";let A=Zt(C,...p);return N.push(A),S(A,2),Es(C,p)},Se=new Map;for(let C of o.nodes){let m=C.domain.id;if(m===void 0)continue;let p=Se.get(m)??[];p.push(C),Se.set(m,p)}for(let[C,m]of Se){if(m.length===1)continue;let p=m[0];m.some(A=>A.chain!==p.chain||A.domain.type!==p.domain.type||A.domain.split===void 0)||new Set(m.map(A=>A.domain.split)).size!==m.length?Se.delete(C):m.sort((A,y)=>A.domain.split-y.domain.split)}let ve=C=>Se.get(C)?.[0],xe=({domainId:C,position:m})=>{let p=Se.get(C)??[],A=m;for(let y of p){let v=e.chains[y.chain]?.domains[y.index],M=Number(v?.commentGroups.flat().find(({key:R})=>R==="LENGTH")?.value);if(A<=M)return y;A-=M}return p[0]},pe=new Map,Y=[...o.edges],he=new Map(o.edges.flatMap(({from:C,to:m,kind:p},A)=>{let y=l.get(C)?.domain.id,v=l.get(m)?.domain.id;return p==="interaction"&&y!==void 0&&v!==void 0?[[Ni(y,v),A]]:[]}));for(let C of n.annotations?.disulfides??[]){let m=xe(C.left),p=xe(C.right);if(!m||!p||C.left.domainId===C.right.domainId)continue;let A=Ni(C.left.domainId,C.right.domainId),y=pe.get(A)??[],v=he.get(A);if(v===void 0)he.set(A,Y.length),Y.push({from:m.key,to:p.key,kind:"interaction",disulfides:0});else if(!y.length){let M=Y[v],R=l.get(M.from)?.domain.id===C.left.domainId;Y[v]={...M,from:R?m.key:p.key,to:R?p.key:m.key}}y.some(M=>M.left.domainId===C.left.domainId?M.left.position===C.left.position&&M.right.position===C.right.position:M.left.position===C.right.position&&M.right.position===C.left.position)||(y.push(C),pe.set(A,y))}let be=new Map([...t].flatMap(([C,{eu:m}])=>m?[[C,m]]:[])),_e=n.formatHoverText??(C=>C),Le=C=>{let m=be.get(C.domainId),p=m?.residues.find(y=>y.domain_position===C.position),A=ve(C.domainId)?.domain.type??"";return p?`${A} C${p.eu}${p.insertion??""} (${m?.coordinate_system??"EU"})`:`${A} C${C.position} (${_e("Domain position")})`},Be=C=>n.interactive?` data-chain="${C}"`:"",De=o.nodes.some(C=>C.domain.type==="L"),Ce=n.automaticLayout??(n.layout&&De?Mr(e,!1,t):o),re=new Map(Ce.nodes.map(C=>[C.key,C])),Ie=new Map;for(let C of e.chains.keys()){let m=e.chains[C].domains,p=A=>`c${C}d${A}`;for(let A=0;A<m.length;A++){if(m[A].type!=="L")continue;let y=A;for(;m[A+1]?.type==="L";)A++;let v=p(y===0?y:y-1),M=p(A===m.length-1?A:A+1),R=l.get(v),D=l.get(M);if(!R||!D)continue;let P=R.domain.id===void 0?void 0:u.get(R.domain.id),k=R.domain.type==="L",F=D.domain.type==="L",T=k?"start":R.domain.type==="CH1"&&P?.arm.upper?"upper-hinge":"end",K=F?"end":"start",j=tn(re.get(v)??R,T),z=tn(re.get(M)??D,K),Z=z[0]-j[0],de=z[1]-j[1],oe=k?j:tn(R,T),ae=F?z:tn(D,K);k&&!F&&(oe=[ae[0]-Z,ae[1]-de]),F&&!k&&(ae=[oe[0]+Z,oe[1]+de]);let ee=l.get(p(y)),ye=ee?.scfab===!0,le=y===A&&(ee?.loop||ye);if(!le&&!F&&D.height===108&&["VH","VHH","VL"].includes(D.domain.type)){let Pe=(D.angle??0)*Math.PI/180;ae=[ae[0]-8*Math.sin(Pe),ae[1]+8*Math.cos(Pe)]}let ke=m.slice(y,A+1).map(Pe=>e.sequences.find(Ee=>Ee.id===Pe.id&&Ee.kind==="ASEQ")?.value.length??Number(Pe.commentGroups.flat().find(Ee=>Ee.key==="LENGTH")?.value)),$e=!R.angle&&!D.angle&&Math.abs(ae[0]-oe[0])>4&&l.get(p(A+3))?.scfab,W=le?So(oe,ae,R.angle,ye,ee?.outerLoop):rr(oe,ae,ke,$e);W.sections.forEach((Pe,Je)=>Ie.set(p(y+Je),Pe));let He=W.sections.some((Pe,Je)=>p(y+Je)===n.selected);S(W.bounds,4),q.push(W.bounds),x.push(`<path data-linker="${Ae(v)}:${Ae(M)}"${Be(C)} d="${W.path}" data-glyph="L"${le?' data-linker-loop="true"':""} fill="none" stroke="${He?ce.selected:ce.linker}" stroke-width="${He?7:6}" stroke-linecap="round"${n.interactive?' pointer-events="none"':""}></path>`)}}for(let{from:C,to:m,kind:p,disulfides:A}of Y){let y=l.get(C),v=l.get(m);if(!y||!v||p==="backbone"&&(y.domain.type==="L"||v.domain.type==="L"))continue;let M=y.domain.id===void 0?void 0:u.get(y.domain.id),R=(ne,Ge)=>{if(p==="backbone")return[ne,Ge];let qe=U.flatMap(({key:bn,boxes:Xe})=>bn===C||bn===m?Xe.slice(1):Xe),fn=y.chain===v.chain&&Math.abs(ne[0]-Ge[0])<16;return fs(ne,Ge,qe,O,fn)},D=y.domain.id===void 0||v.domain.id===void 0?"":Ni(y.domain.id,v.domain.id),P=p==="interaction"?pe.get(D)??[]:[],k=p==="interaction"&&M&&(M.arm.bond==="annotated"||P.length>0)&&v.domain.id!==void 0&&u.get(v.domain.id)===M?M:void 0,F=Math.max(A,P.length,k?1:0);if(p==="interaction"&&!F)continue;let T=k?.arm.upper,[K]=P,j=k&&K?(K.left.domainId===k.arm.ch1?K.left:K.right).position:k?.arm.endpoints?.ch1??k?.arm.ch1Sequence.length,z=T&&j!==void 0&&j>k.arm.ch1Sequence.length-T.length,Z=M?.arm.upper&&y.domain.type==="CH1"?"upper-hinge":"end",de=p==="backbone"?tn(y,Z):z&&y.domain.id===k?.arm.ch1?tn(y,"upper-hinge"):Ye(y),oe=p==="backbone"?tn(v,"start"):z&&v.domain.id===k?.arm.ch1?tn(v,"upper-hinge"):Ye(v);if(p==="backbone"){x.push(`<line x1="${de[0]}" y1="${de[1]}" x2="${oe[0]}" y2="${oe[1]}" stroke="#526c83" stroke-width="8" stroke-linecap="round"${Be(y.chain)}></line>`);continue}let ae=R(de,oe);V(ae);let ee=P.length?P.map(ne=>ne.evidence):k?["annotated"]:[],ye=ee.length===F&&ee.every(ne=>ne===ee[0]),le=ee.length?ye?ee[0]:"mixed":"declared",ke=k?` data-bond="${k.arm.ch1}"`:"",$e=`fill="none" stroke="${ce.bond}" stroke-width="${F>4?1.5:4.5}" stroke-linecap="round" stroke-linejoin="round"`,W=le==="mixed",He=ne=>{let Ge=ne?[Le(ne.left),Le(ne.right)].join(" \u2013 "):`${y.domain.type} \u2013 ${v.domain.type} \xB7 S\u2013S \xD7 ${F}`,qe={declared:"Declared in AbML",annotated:"annotated bond",canonical:"canonical bond",predicted:"predicted bond"},fn=ne?[ne.evidence]:new Set([...ee,...ee.length<F?["declared"]:[]]),bn=$i(Ge+" \xB7 "+[...fn].map(Xe=>_e(qe[Xe])).join(" / "));return n.interactive?` tabindex="0" data-hint="${bn}" data-hint-on-tap="true" aria-label="${bn}"`:""},Pe=y.domain.type==="H"&&v.domain.type==="H",Je=y.domain.type==="CH3"&&v.domain.type==="CH3",Ee=y.domain.type==="CL"?y:v.domain.type==="CL"?v:void 0,Ue=Ee===y?v:y,wn=Ee&&Ue.domain.type==="CH1"&&!z&&F===1,Mn=(y.angle??0)*Math.PI/180,pt=wn&&(y.angle??0)===(v.angle??0)&&Math.abs((v.y-y.y)*Math.cos(Mn)-(v.x-y.x)*Math.sin(Mn))<1e-6,ht=wn||Ee&&F===1&&(Ue.domain.type==="H"||z&&o.scaffold==="fc-dimer"),_=F===1&&(y.domain.type==="VH"&&v.domain.type==="VL"||y.domain.type==="VL"&&v.domain.type==="VH"),Te=Math.min(y.index,v.index),we=y.chain===v.chain&&(ht&&Ue.domain.type==="H"&&l.get("c"+Ee.chain+"d"+(Ee.index+1))?.scfab||(wn||_)&&Math.abs(y.index-v.index)===3&&l.get("c"+y.chain+"d"+(Te+(_?2:1)))?.scfab);if(!(W&&F>2)&&(Pe&&(F<=3||s)||Je&&F===1||ht||_)&&(y.chain!==v.chain||we||_)){let ne=[],Ge=F>3?1:F;for(let qe=0;qe<Ge;qe++){let fn=Ye(y)[0]<Ye(v)[0]?1:-1,bn=(ue,Vt)=>{if(_)return Pc(ue,ue===y?v:y);if(pt){let[ea,na]=tn(ue,"end");return[ea+14*Math.sin(Mn),na-14*Math.cos(Mn)]}if(ue===Ee||wn&&ue===Ue||ue.domain.type==="H"&&ue.height===24&&F<=2)return tn(ue,"end");if(z&&ue===Ue)return tn(ue,"upper-hinge");let Xs=ht&&ue===Ue&&ue.domain.type==="H"?Ye(ue)[1]-22:Je?ue.y+23:Ye(ue)[1]+(qe-(Ge-1)/2)*(Ge===3?5:26);return[Ye(ue)[0]+Vt*ue.width/2,Xs]},Xe=bn(y,fn),yn=bn(v,-fn),nn=we||pt||_?[Xe,yn]:R(Xe,yn);V(nn);let On=P[qe],gt=He(F>3?void 0:On),Jn=ht&&!we&&nn.length===2?pt?{path:Ir(nn),label:void 0,tilt:y.angle}:qc(Ee===y?Xe:yn,Ee===y?yn:Xe,!!z,Ee.angle??0):void 0;ne.push(Jn?`<path data-bond-line="true" d="${Jn.path}" ${$e}/>`:Ss(nn,1,$e,([ue,Vt])=>S({x:ue,y:Vt,width:0,height:0},5)));let bt=[Xe,yn].map(([ue,Vt])=>`<circle cx="${ue}" cy="${Vt}" r="4.5" fill="#ffdf83" stroke="#976a21" stroke-width="1.6"/>`).join(""),ci=Jn?.label??(nn.length===2?[(Xe[0]+yn[0])/2,(Xe[1]+yn[1])/2+5.2]:Rr(F>2?`S\u2013S\xD7${F}`:"S\u2013S",nn,N,O));if(_&&s&&ci){let ue=Zt("S\u2013S",...ci);S(ue,2),N.push(ue)}let Js=n.interactive?`<path d="${Jn?.path??Ir(nn)}" fill="none" stroke="transparent" stroke-width="24" pointer-events="stroke"/>`:"",ao="";s&&ci&&(F!==3||qe===1)&&(ao=Es(F>2?`S\u2013S\xD7${F}`:"S\u2013S",ci,pt||_?y.angle:Jn?.tilt)),I.push(`<g data-bond-ends="${C} ${m}"${gt}>${Js}${bt}${ao}</g>`)}w.push(`<g${ke} data-interaction="${Ae(C)}:${Ae(m)}" data-disulfide="${le}" data-bond-count="${F}">${ne.join("")}</g>`);continue}let ze=Ss(ae,F,$e,([ne,Ge])=>S({x:ne,y:Ge,width:0,height:0},3));w.push(`<g${ke} data-interaction="${Ae(C)}:${Ae(m)}" data-disulfide="${le}" data-bond-count="${F}"${n.interactive?` data-bond-ends="${C} ${m}"${He(F===1?P[0]:void 0)}`:""}>${ze}</g>`),(y.chain!==v.chain||k||ee.includes("predicted")||F>4||Math.hypot(oe[0]-de[0],oe[1]-de[1])>=90)&&I.push(te(F===1?"S\u2013S":`S\u2013S\xD7${F}`,ae))}let Qe=Ei(o.nodes.flatMap(({domain:C})=>C.specificity?[C.specificity]:[])),on=new Map(n.specificityDisplay==="antigen"?Mo(e).map(({specificity:C,antigen:m,inferred:p})=>[C,m??p]):[]);if(r&&N.push(...o.labels),n.chainLabels&&!i)for(let C of o.nodes){if(C.index!==0)continue;let m=`Chain ${C.chain+1}`,p=Math.ceil(In(m,18)*1.12)+4,A=Fn(C,!1)[0].y,y={x:Ye(C)[0]-p/2,y:A-28,width:p,height:22},v=[...N,...q],M=[0,-12,12,-20,20].find(R=>!v.some(D=>An({...y,x:y.x+R},D,3)));if(M!==void 0)y.x+=M;else for(let R of v.sort((D,P)=>P.y-D.y))An(y,R,3)&&(y.y=R.y-y.height-4);N.push(y),S(y,4),x.push(`<text data-chain-label="${C.chain+1}" x="${y.x+p/2}" y="${y.y+17}" text-anchor="middle" font-size="18" font-weight="700" fill="${ce.text}" pointer-events="none">${m}</text>`)}let Ze=[];function Dn(C,m,p,A){x.push(`<text x="${m}" y="${p}" text-anchor="${A}" font-size="18" font-weight="700" fill="${C.color}" pointer-events="none"${C.declared?' data-declared="true" font-style="italic"':""} data-mutation-label="${Ae(C.name)}">${Ae(C.name)}</text>`)}function sn(C,m){if(!m.length)return;let[p,A]=Ye(C),y=Math.ceil(Math.max(...m.map(P=>In(P.name,18)))*1.12)+5,v=m.length*22,M=C.fcInward?C.fcInward===1:p<f+o.width/2,R=[...N,...q];for(let P of[M,!M])for(let k of[8,28,42])for(let F of C.domain.type==="H"?[0,8,16,24,-12,32,-20]:[0,-12,12]){let T=P?C.x-k-y:C.x+C.width+k,K={x:T,y:A-v/2+F,width:y,height:v};if(!R.some(j=>An(K,j,2))){N.push(K),S(K,5),m.forEach((j,z)=>Dn(j,P?T+y:T,K.y+17+z*22,P?"end":"start"));return}}let D=C.domain.id===void 0?C.index+1:C.domain.id;Ze.push({domain:`Chain ${C.chain+1}, ${C.domain.type} (ID ${D})`,rows:m})}function Ne(C,m,p,A){let[y,v]=m,M=y&&v&&y.chain!==v.chain?(Ye(y)[0]+Ye(v)[0])/2<f+o.width/2?-1:1:void 0,R=As(C,m.flatMap(D=>Fn(D,!1)),[...N,...q],M);N.push(R.box),S(R.box,4),x.push(`<g${p} pointer-events="none"><line x1="${R.leader[0][0]}" y1="${R.leader[0][1]}" x2="${R.leader[1][0]}" y2="${R.leader[1][1]}" stroke="#526c83" stroke-width="1.5"/><text text-anchor="middle" font-size="${dt}" font-weight="700" fill="${ce.text}"${A}>`+R.lines.map((D,P)=>`<tspan x="${R.x}" y="${R.y+P*22}">${Ae(D)}</tspan>`).join("")+"</text></g>")}let $=new Map;if(on.size)for(let{vh:C,vl:m}of Oo(e))C.chain!==m.chain&&($.set(C.id,m.id),$.set(m.id,C.id));let un=new Set;for(let C of o.nodes){let{x:m,y:p,width:A,height:y,domain:v,fcInward:M,glycanDirection:R}=C,{type:D,split:P,specificity:k,modifiers:F}=v,[T,K]=Ye(C),j=v.id===void 0?void 0:u.get(v.id),z=`Chain ${C.chain+1}, ${D}${v.id===void 0?"":` (ID ${v.id})`}`,Z=k===void 0?void 0:on.get(k),de=k===void 0?z:`${z} \xB7 specificity ${k}${Z?` \xB7 ${Z}`:""}`,oe=e.chains[C.chain]?.domains[C.index],ae=gs(e,C.chain,C.index,be),ee=[];if(s&&(v.id===void 0||ve(v.id)===C))for(let{id:_,name:Te,declaredOnly:we}of ae){let ze=Fi.find(ne=>ne.id===st(_))?.color;ze&&ee.push({name:_==="KIH-knob"?"Knob":_==="KIH-hole"?"Hole":Te,color:ze,declared:!!we})}let ye=n.interactive?ae:[],le=new Set(ye.map(({id:_})=>_)),ke=Oe.filter(({id:_})=>le.has(_)),$e=n.interactive?Vc(ye,F,_e):[],W=n.interactive&&oe?[...new Set(Ai(oe).flatMap(({key:_,value:Te,managed:we})=>{let ze=Te.trim(),ne=ze.toUpperCase();if(!ze||_==="ANTI"&&ze===Z||_==="LENGTH"||_==="NOTE"&&[...le].some(qe=>qe.toLowerCase()===ze.toLowerCase()))return[];if(_==="MOD"&&ke.some(qe=>qe.term===ne)&&(we||Object.hasOwn(yi,ne)))return[];let Ge=_==="MOD"&&Object.hasOwn(yi,ne)?yi[ne]:void 0;return[`${_}: ${Ge?_e(Ge):ze}`]}))]:[];if(D==="L"){let _=e.chains[C.chain].domains,Te=e.sequences.find(ne=>ne.id===v.id&&ne.kind==="ASEQ")?.value.length,we=_[C.index]?.commentGroups.flat().find(ne=>ne.key==="LENGTH")?.value,ze=Te?`${Te} aa`:we?`${we} aa`:"? aa";W.push(`${_[C.index-1]?.type??"N"} \u2192 ${_[C.index+1]?.type??"C"} \xB7 ${ze}`)}let He=D==="H"||D==="L"?' data-hint-on-tap="true"':"",Pe=n.interactive?` tabindex="0"${He} data-domain-hint="${$i(_e(de))}"`+($e.length?` data-domain-mutations="${$i($e.join(`
+`))}"`:"")+(W.length?` data-domain-comments="${$i(W.join(`
+`))}"`:""):"",Je=v.partners.map(ve).find(_=>_&&(_.domain.type===D||[D,_.domain.type].sort().join(":")==="CH1:CL"||[D,_.domain.type].sort().join(":")==="VH:VL")),Ee=Je?Ye(Je)[0]<T:M===-1,Ue=F.find(_=>_===">"||_==="@");x.push(`<g data-node="${Ae(C.key)}"${Be(C.chain)}${Pe}>`);let wn=k===void 0?void 0:Qe.get(k),Mn=Ie.get(C.key);if(Mn!==void 0?n.interactive&&x.push(`<path data-linker-hit="true" d="${Mn}" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round" pointer-events="stroke"/>`):(C.angle&&x.push(`<g transform="rotate(${C.angle} ${T} ${K})">`),x.push(vo(D,C,{slot:wn,selected:n.selected===C.key,split:P!==void 0,sheen:!0,...n.interactive?{interactive:!0}:{},...Ue?{joint:Ue,mirror:Ee}:{}}))),j?.arm.upper&&D==="CH1"){let _="Upper hinge \xB7 moves with CH1",Te=n.interactive?` tabindex="0" role="button" aria-label="${Ae(_e(_))}"`:"",we=Ae(j.arm.upper+" \xB7 "+_e(_));x.push(`<g data-part="upper-hinge"${Te}${n.interactive?` data-hint="${we}" data-hint-on-tap="true"`:""}><rect x="${T-Vi/2}" y="${p+y}" width="${Vi}" height="${Hs}" rx="5" fill="url(#abml-aqua)" stroke="#387971" stroke-width="4"/>`),x.push("</g>")}if(Mn===void 0&&D!=="L"&&!(D==="H"&&y===24)){let _=Je||M?Ee?m+12:m+A-12:void 0;F.includes("+")&&x.push(or(_??m+12,p+y-12,"+")),F.includes("_")&&x.push(or(_??m+A-12,p+y-12,"_"))}C.angle&&Mn===void 0&&x.push("</g>");let pt=Ze.length;sn(C,ee);let ht=pt!==Ze.length;if(s&&D!=="L"&&!(D==="H"&&y===24)){C.angle&&x.push(`<g transform="rotate(${C.angle} ${T} ${K})">`);let _=`${D}${P===void 0?"":`\u2032${P<100?P:"\u2026"}`}`,Te=k===void 0?"":`.${k.length>4?`${k.slice(0,4)}\u2026`:k}`,we=Z&&y>=60?Fr(Z,A-10):void 0;we&&(Te=Z);let ze=D==="H",ne=T+(Ue==="@"?Ee?7:-7:0),Ge=Ue&&D==="CH3"&&A>=70&&y>=100;Ge&&!ee.some(nn=>nn.name==="Knob"||nn.name==="Hole")&&x.push(`<text x="${T}" y="${p+y-20}" text-anchor="middle" font-size="19" font-weight="700" fill="#30485e">${Ue===">"?"Knob":"Hole"}</text>`);let qe="middle",fn=k!==void 0,bn=Ge?p+77:K+(ze?7:y<60?4:Te?fn?3:-1:D==="CL"?6:10),Xe=ze?21:D==="VHH"?24:y<60?12:_.length>3?19:28,yn=Eo(D,wn);if(x.push(`<text x="${ne}" y="${bn}" text-anchor="${qe}" font-size="${Xe}" font-weight="700" fill="${yn}">${Ae(_)}</text>`),Te&&x.push(`<text x="${T}" y="${Ge?p+29:K+(y<60?12:fn?31:23)}" text-anchor="${qe}" font-size="${we?.size??(y<60||Te.length>5?9:fn&&Te.length<=3?25:19)}" font-weight="${fn?700:400}"${we?` data-specificity-antigen="${Ae(Z)}" textLength="${we.width}" lengthAdjust="spacingAndGlyphs"`:""}${!we&&Te.length>13?` textLength="${A-10}" lengthAdjust="spacingAndGlyphs"`:""} fill="${yn}">${Ae(Te)}</text>`),C.angle&&x.push("</g>"),Z&&!we&&!un.has(C.key)){let nn=v.id===void 0?void 0:$.get(v.id),On=nn!==void 0?ve(nn):o.nodes.find(bt=>bt.chain===C.chain&&bt.index===C.index+2&&bt.domain.type!==D&&["VH","VL"].includes(bt.domain.type)&&["VH","VL"].includes(D)),gt=On&&On.domain.specificity===k&&!un.has(On.key)&&(On.height<60||!Fr(Z,On.width-10))?On:void 0;un.add(C.key),gt&&un.add(gt.key);let Jn=[C,...gt?[gt]:[]];Ne(Z,Jn,` data-antigen-label="${Ae(Z)}"`,` data-specificity-antigen="${Ae(Z)}"`)}}ht&&x.push(`<text x="${m+A-3}" y="${p+13}" text-anchor="end" font-size="13" font-weight="700" fill="${ce.text}">[${Ze.length}]</text>`),a&&R!==void 0&&x.push(xo(...Ci(C,R).anchor,{direction:R,...C.glycanAtN297?{n297:!0}:{}},n.interactive)),x.push("</g>")}if(x.push(...w,...I),r)for(let{x:C,y:m,width:p,height:A,lines:y}of o.labels)S({x:C,y:m,width:p,height:A},2),x.push(`<rect x="${C}" y="${m}" width="${p}" height="${A}" rx="6" fill="${ce.fill}" stroke="${ce.frame}"/>`),y.forEach((v,M)=>x.push(`<text x="${C+12}" y="${m+17+M*16}" font-size="12" fill="${M?ce.muted:ce.text}">${Ae(v)}</text>`));if(Ze.length){let C=Math.max(240,...Ze.flatMap(y=>y.rows.map(v=>In(v.name,20)+12))),m=(b+h-C)/2,p=g,A=p+20;x.push('<g data-mutation-key="true">');for(let[y,{domain:v,rows:M}]of Ze.entries()){x.push(`<text x="${m}" y="${A}" font-size="15" font-weight="700" fill="${ce.text}">${Ae(`[${y+1}] ${v}`)}</text>`);for(let R of M)Dn(R,m,A+=22,"start");A+=26}x.push("</g>"),S({x:m,y:p,width:C,height:A-p},6)}if(d){let C=$c(d),m=(b+h)/2,p=15,A=20,y=Math.max(...C.map(v=>[...v].length))*(p+1);E-=C.length*A+16,b=Math.min(b,m-y/2-12),h=Math.max(h,m+y/2+12),x.push(`<text data-molecule-name="true" x="${m}" y="${E+20}" text-anchor="middle" font-size="${p}" font-weight="700" fill="${ce.text}">`+C.map((v,M)=>`<tspan x="${m}" dy="${M?A:0}">${Ae(v)}</tspan>`).join("")+"</text>")}x.push("</svg>");let an=Math.floor(b),Kn=Math.floor(E),Nt={x:an,y:Kn,width:Math.ceil(h)-an,height:Math.ceil(g)-Kn},{width:kt,height:$t}=Nt;return n.transparent||x.splice(L,0,`<rect${an?` x="${an}"`:""}${Kn?` y="${Kn}"`:""} width="${kt}" height="${$t}" fill="${ce.surface}"/>`),x.unshift(`<svg xmlns="http://www.w3.org/2000/svg" width="${kt}" height="${$t}" viewBox="${an} ${Kn} ${kt} ${$t}" role="${n.interactive?"group":"img"}" aria-label="${c}" font-family="DiagramSans,NotoSansSC,'Arial Narrow','Helvetica Neue',Arial,sans-serif">`),{svg:x.join(`
+`),bounds:Nt}}var kr="TCAG",Oc="FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",$r={},Pi={},jc=0;for(let e of kr)for(let n of kr)for(let t of kr){let i=Oc[jc++],r=e+n+t;$r[r]=i,(Pi[i]??=[]).push(r)}for(let e of"GCC TGC GAC GAG TTC GGC CAC ATC AAG CTG ATG AAC CCC CAG CGC AGC ACC GTG TGG TAC".split(" ")){let n=$r[e];Pi[n]=[...new Set([e,...Pi[n]])]}var B=(e,n)=>{if(!e)throw Error(n)},Vr=e=>Lt(e).slice(0,16).toUpperCase(),vs=e=>Array.from(e,n=>({A:"T",G:"C",C:"G",T:"A"})[n]).reverse().join(""),Sn=e=>e.match(/CGTCTC|GAGACG|GGTCTC|GAGACC|GAAGAC|GTCTTC/g)||[],vn=e=>(B(e.length%3===0&&/^[AGCT]+$/.test(e),"DNA must contain complete A/C/G/T codons."),e.match(/.../g).map(n=>$r[n]).join(""));function Tt(e){B(/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(e),"Use the 20 standard amino acids without stops or gaps.");let n="",t=Array(e.length).fill(0);for(let i=0,r=0;i<e.length;){B(i>=0&&++r<5e4,"Unable to encode cleanly. Supply reviewed coding DNA.");let o=Pi[e[i]];if(t[i]===o.length){t[i--]=0,n=n.slice(0,-3);continue}let s=e[i]==="G"?i%4:0,a=o[(t[i]+++s)%o.length],d=n.slice(-5)+a;!Sn(d).length&&!/(.)\1{5}/.test(d)&&(n+=a,i++)}return B(vn(n)===e,"Back-translation failed."),n}function xs(e,n){let t=e.trim().replace(/^>[^\n]*\n/,"").replace(/\s/g,"").toUpperCase();B(t&&t.length<=1800,"Enter a single domain.");let i=n==="DNA"?t:Tt(t),r=vn(i);return B(!r.includes("*"),"Remove stop codons."),B(r.length>=65&&r.length<=200,"Expected 65\u2013200 residues per mature variable domain."),B(!Sn(i).length,"Internal Type IIS site. Review the coding sequence."),{dna:i,aa:r}}function Xt(e){let n=new Set;return e.every(t=>!/^[ACTG]{4}$/.test(t)||vs(t)===t||n.has(t)?!1:(n.add(t),n.add(vs(t)),!0))}function _c(e,n,t){let i=e+n+t;B(Xt([e,t])&&!Sn(i).length,"Check the insert junctions for a Type IIS site or conflicting overhang.");let r="ATGCATCGTCTCA"+i+"TGAGACGATGCAT";return B(Sn(r).join(",")==="CGTCTC,GAGACG","Unexpected donor restriction sites."),r}function qi(e,n,t,i,r){let o=_c(n,t,i);return{label:e,left:n,right:i,variable:r,dna:o,id:Vr(o)}}var Ki={LALAPG:["L234A","L235A","P329G"],FALAPG:["F234A","L235A","P329G"],LS:["M428L","N434S"],YTE:["M252Y","S254T","T256E"],knob:["S354C","T366W"],hole:["Y349C","T366S","L368A","Y407V"]},Bc={E06:"Charge-pair substitutions are unspecified.",E07:"Charge-pair substitutions are unspecified.",E08:"The relocated Fab disulfide is unspecified.",E09:"Fab charge pairs and Fc pairing are unresolved.",E10:"TCR constants are shown as X domains only.",E13:"Species-specific constant regions are unresolved.",E18:"Fab charge-pair substitutions are unspecified.",E28:"The DART terminal disulfide requires a defined sequence."},lt=e=>e.type+"."+e.specificity,Pr=e=>Number(e.commentGroups.flat().find(n=>n.key==="LENGTH")?.value),Qc=e=>e.map(n=>[n.type,n.specificity,n.modifiers,n.commentGroups.flat().map(t=>t.value)]).map(n=>JSON.stringify(n)).join("/"),pn=co.map(e=>{let{molecule:n,diagnostics:t}=yt(e.abml);B(!t.some(d=>d.severity==="error"),"Invalid format "+e.id);let i=[...new Map(n.chains.map(d=>[Qc(d.domains),d.domains])).values()],r=i.flat(),o=[...new Set(r.filter(d=>/^V/.test(d.type)).map(lt))],s=r.some(d=>d.type==="CH2"),a=e.abml.includes("CH3>")?"Knob + hole":e.id==="E03"?"cFAE":e.id==="E02"?"Fc* selection":s?"Symmetric Fc":"Fc-free";return{...e,molecule:n,chains:i,inputs:o,fc:s,pair:a,issue:Bc[e.id],iso:e.id==="M02"?"IgG4":"IgG1",common:o.includes("VL.ab"),vhh:o.some(d=>d.startsWith("VHH"))}});function ei(e,n=!1){return Nr(e.molecule,{sketch:n,transparent:!0,labels:!n,chainLabels:!1,glycans:!1,title:e.name}).replaceAll("#286ac3","#246bd6").replaceAll("#ff914b","#fc6688")}function qr(e,n){return{route:n?.[e.id]?"entry":"blocks",light:"kappa",silence:e.id==="E18",life:""}}function Nn(e,n){return B(e.fc||!n.silence&&!n.life,"Fc settings require an Fc."),B(["","YTE","LS"].includes(n.life),"Unknown Fc setting."),B(!(e.id==="E02"&&n.life),"Fc* combinations require separate review."),[...n.silence?Ki[e.iso==="IgG4"?"FALAPG":"LALAPG"]:[],...Ki[n.life]||[]]}function Uc(e,n,t){let i=n.type;if(/^V/.test(i))return{label:lt(n),variable:!0};if(i==="L"){let s=Pr(n);return B(s>0,"Missing linker length."),{label:"Linker "+s,aa:"GGGGS".repeat(Math.ceil(s/5)).slice(0,s)}}if(i==="CL"){let s=e.id==="E12"?n.id===14?"lambda":"kappa":t.light;return{label:"CL "+s,aa:nt[s].sequence}}let r=Ke[e.iso][i]?.sequence;B(r,"Undefined domain "+i);let o=Nn(e,t).filter(s=>(Number(s.slice(1,-1))<340?"CH2":"CH3")===i);i==="CH3"&&(n.modifiers.includes(">")&&o.push(...Ki.knob),n.modifiers.includes("@")&&o.push(...Ki.hole),e.id==="E02"&&n.id===12&&o.push("H435R","Y436F"),e.id==="E03"&&o.push(n.id===5?"F405L":"K409R")),i==="H"&&(e.id==="M02"&&o.push("S228P"),e.id==="M04"&&o.push("C220S"),e.id==="M03"&&(r=r.slice(0,5)));for(let s of o){let a=[...r].findIndex((d,c)=>Ct(e.iso,i,c)===Number(s.slice(1,-1)));B(r[a]===s[0],"EU reference mismatch at "+s),r=r.slice(0,a)+s.at(-1)+r.slice(a+1)}return{label:[i,...o].join(" "),aa:r}}function zc(e){let n=[];for(let t of e){let i=n.at(-1);t.label.startsWith("Linker")&&t.aa.length<10&&i?.variable||t.variable&&i?.variable&&i.at(-1).label.startsWith("Linker")||t.label==="H"&&t.aa.length===5?i.push(t):n.push(Object.assign([t],{variable:!!t.variable}))}return n.map(t=>({label:t.map(i=>i.label).join(" + "),variable:t.variable,dna:t.map(i=>i.dna).join("")}))}function Ls(e,n,t){return B(!e.issue,e.issue),e.chains.map((i,r)=>{let o=[{label:"Leader",aa:"MGWSCIILFLVATATGVHS"},...i.map(g=>Uc(e,g,n))];for(let g of o)g.dna=g.variable?t[g.label].dna:Tt(g.aa);let s=zc(o),a=s.map(g=>g.dna).join("")+"TGATAA",d=o.map(g=>g.variable?t[g.label].aa:g.aa).join("");B(vn(a)===d+"**","Chain translation mismatch."),B(!Sn(a).length,"Type IIS site spans a junction. Review sequence boundaries.");let c="AGCC"+a+"GCTT",l=["AGCC","GCTT"],u=[0],f=4;for(let g=0;g<s.length-1;g++){let S=s[g],x=s[g+1];f+=S.dna.length;let L=x.variable,w=Math.min(18,(L?S:x).dna.length/2-4),I;for(let q=0;q<=w;q++){let V=L?f-4-q:f+q,U=c.slice(V,V+4);if(/[GC]/.test(U)&&/[AT]/.test(U)&&Xt([...l,U])){I=V,l.push(U);break}}B(I,"No distinct fixed junction available. Review the linker or use the entry bank."),u.push(I)}u.push(c.length-4);let H=s.map((g,S)=>qi(g.label,c.slice(u[S],u[S]+4),c.slice(u[S]+4,u[S+1]),c.slice(u[S+1],u[S+1]+4),g.variable)),b=H.map(g=>g.dna.slice(13,-17)).join("")+H.at(-1).right;B(b===c,"GGA reconstruction failed.");let E=0,h=o.map(g=>({label:g.label,start:E,end:E+=g.dna.length}));return{name:"Chain-"+(r+1),product:a,aa:d,donors:H,features:h}})}function Oi(e){let n=new Map;for(let t of e)for(let i of t.donors){n.has(i.id)||n.set(i.id,{...i,uses:[]});let r=n.get(i.id);B(r.dna===i.dna,"Block identity conflict."),r.uses.push(t.name+" / "+i.label)}return[...n.values()]}var ge=Uint8Array,rn=Uint16Array,Yr=Int32Array,Bi=new ge([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),Qi=new ge([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),_r=new ge([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),Gs=function(e,n){for(var t=new rn(31),i=0;i<31;++i)t[i]=n+=1<<e[i-1];for(var r=new Yr(t[30]),i=1;i<30;++i)for(var o=t[i];o<t[i+1];++o)r[o]=o-t[i]<<5|i;return{b:t,r}},Fs=Gs(Bi,2),Is=Fs.b,Br=Fs.r;Is[28]=258,Br[258]=28;var Ns=Gs(Qi,0),Wc=Ns.b,Ds=Ns.r,Qr=new rn(32768);for(ie=0;ie<32768;++ie)kn=(ie&43690)>>1|(ie&21845)<<1,kn=(kn&52428)>>2|(kn&13107)<<2,kn=(kn&61680)>>4|(kn&3855)<<4,Qr[ie]=((kn&65280)>>8|(kn&255)<<8)>>1;var kn,ie,Ln=(function(e,n,t){for(var i=e.length,r=0,o=new rn(n);r<i;++r)e[r]&&++o[e[r]-1];var s=new rn(n);for(r=1;r<n;++r)s[r]=s[r-1]+o[r-1]<<1;var a;if(t){a=new rn(1<<n);var d=15-n;for(r=0;r<i;++r)if(e[r])for(var c=r<<4|e[r],l=n-e[r],u=s[e[r]-1]++<<l,f=u|(1<<l)-1;u<=f;++u)a[Qr[u]>>d]=c}else for(a=new rn(i),r=0;r<i;++r)e[r]&&(a[r]=Qr[s[e[r]-1]++]>>15-e[r]);return a}),Yn=new ge(288);for(ie=0;ie<144;++ie)Yn[ie]=8;var ie;for(ie=144;ie<256;++ie)Yn[ie]=9;var ie;for(ie=256;ie<280;++ie)Yn[ie]=7;var ie;for(ie=280;ie<288;++ie)Yn[ie]=8;var ie,ri=new ge(32);for(ie=0;ie<32;++ie)ri[ie]=5;var ie,Yc=Ln(Yn,9,0),Zc=Ln(Yn,9,1),Jc=Ln(ri,5,0),Xc=Ln(ri,5,1),Kr=function(e){for(var n=e[0],t=1;t<e.length;++t)e[t]>n&&(n=e[t]);return n},hn=function(e,n,t){var i=n/8|0;return(e[i]|e[i+1]<<8)>>(n&7)&t},Or=function(e,n){var t=n/8|0;return(e[t]|e[t+1]<<8|e[t+2]<<16)>>(n&7)},Zr=function(e){return(e+7)/8|0},oi=function(e,n,t){return(n==null||n<0)&&(n=0),(t==null||t>e.length)&&(t=e.length),new ge(e.subarray(n,t))};var ed=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","invalid extra field","date not in range 1980-2099","filename too long","stream finishing","invalid zip data","comment too long"],Fe=function(e,n,t){var i=new Error(n||ed[e]);if(i.code=e,Error.captureStackTrace&&Error.captureStackTrace(i,Fe),!t)throw i;return i},nd=function(e,n,t,i){var r=e.length,o=i?i.length:0,s=r*8,a=!t,d=n.i,c=a||d!=2,l=n.f||0,u=n.p||0,f=n.b||0,H=n.l,b=n.d,E=n.m,h=n.n;if(!r||l&&!H)return a?new ge(0):t.subarray(0,n.b||0);a&&(t=new ge(r*3));var g=function(sn){var Ne=t.length;if(sn>Ne){var $=new ge(Math.max(Ne*2,sn));$.set(t),t=$}};do{if(!H){l=hn(e,u,1);var S=hn(e,u+1,3);if(u+=3,S)if(S==1)H=Zc,b=Xc,E=9,h=5;else if(S==2){var I=hn(e,u,31)+257,q=hn(e,u+10,15)+4,V=I+hn(e,u+5,31)+1;u+=14;for(var U=new ge(V),N=new ge(19),O=0;O<q;++O)N[_r[O]]=hn(e,u+O*3,7);u+=q*3;for(var te=Kr(N),Se=(1<<te)-1,ve=Ln(N,te,1),O=0;O<V;){var xe=ve[hn(e,u,Se)];u+=xe&15;var x=xe>>4;if(x<16)U[O++]=x;else{var pe=0,Y=0;for(x==16?(Y=3+hn(e,u,3),u+=2,pe=U[O-1]):x==17?(Y=3+hn(e,u,7),u+=3):x==18&&(Y=11+hn(e,u,127),u+=7);Y--;)U[O++]=pe}}var he=U.subarray(0,I),be=U.subarray(I);E=Kr(he),h=Kr(be),H=Ln(he,E,1),b=Ln(be,h,1)}else Fe(1);else{var x=Zr(u)+4,L=e[x-4]|e[x-3]<<8,w=x+L;if(w>r){d&&Fe(0);break}c&&g(f+L),t.set(e.subarray(x,Math.min(w,x+t.length-f)),f),n.b=f+=L,n.p=u=w*8,n.f=l;continue}if(u>s){d&&Fe(0);break}}c&&g(f+131072);for(var _e=(1<<E)-1,Le=(1<<h)-1,Be=u;;Be=u){var pe=H[Or(e,u)&_e],De=pe>>4;if(u+=pe&15,u>s){d&&Fe(0);break}if(pe||Fe(2),De<256)t[f++]=De;else if(De==256){Be=u,H=null;break}else{var Ce=De-254;if(De>264){var O=De-257,re=Bi[O];Ce=hn(e,u,(1<<re)-1)+Is[O],u+=re}var Ie=b[Or(e,u)&Le],Qe=Ie>>4;Ie||Fe(3),u+=Ie&15;var be=Wc[Qe];if(Qe>3){var re=Qi[Qe];be+=Or(e,u)&(1<<re)-1,u+=re}if(u>s){d&&Fe(0);break}c&&g(f+131072);var on=f+Ce;if(f<be){var Ze=o-be,Dn=Math.min(be,on);for(Ze+f<0&&Fe(3);f<Dn;++f)t[f]=i[Ze+f]}for(;f<on;++f)t[f]=t[f-be]}}n.l=H,n.p=Be,n.b=f,n.f=l,H&&(l=1,n.m=E,n.d=b,n.n=h)}while(!l&&(c||f<t.length));return f!=t.length&&a?oi(t,0,f):t.subarray(0,f)},$n=function(e,n,t){t<<=n&7;var i=n/8|0;e[i]|=t,e[i+1]|=t>>8},ni=function(e,n,t){t<<=n&7;var i=n/8|0;e[i]|=t,e[i+1]|=t>>8,e[i+2]|=t>>16},jr=function(e,n){for(var t=[],i=0;i<e.length;++i)e[i]&&t.push({s:i,f:e[i]});var r=t.length,o=t.slice();if(r<=1){var s=r&&t[0].s,a=new ge(s+1);return a[s]=1,{t:a,l:1}}t.sort(function(I,q){return I.f-q.f}),t.push({s:-1,f:25001});var d=t[0],c=t[1],l=0,u=1,f=2;for(t[0]={s:-1,f:d.f+c.f,l:d,r:c};u!=r-1;)d=t[t[l].f<t[f].f?l++:f++],c=t[l!=u&&t[l].f<t[f].f?l++:f++],t[u++]={s:-1,f:d.f+c.f,l:d,r:c};for(var H=o[0].s,i=1;i<r;++i)o[i].s>H&&(H=o[i].s);var b=new rn(H+1),E=Ur(t[u-1],b,0);if(E>n){var i=0,h=0,g=E-n,S=1<<g;for(o.sort(function(q,V){return b[V.s]-b[q.s]||q.f-V.f});i<r;++i){var x=o[i].s;if(b[x]>n)h+=S-(1<<E-b[x]),b[x]=n;else break}for(h>>=g;h>0;){var L=o[i].s;b[L]<n?h-=1<<n-b[L]++-1:++i}for(;i>=0&&h;--i){var w=o[i].s;b[w]==n&&(--b[w],++h)}E=n}return{t:new ge(b),l:E}},Ur=function(e,n,t){return e.s==-1?Math.max(Ur(e.l,n,t+1),Ur(e.r,n,t+1)):n[e.s]=t},ws=function(e){for(var n=e.length;n&&!e[--n];);for(var t=new rn(++n),i=0,r=e[0],o=1,s=function(d){t[i++]=d},a=1;a<=n;++a)if(e[a]==r&&a!=n)++o;else{if(!r&&o>2){for(;o>138;o-=138)s(32754);o>2&&(s(o>10?o-11<<5|28690:o-3<<5|12305),o=0)}else if(o>3){for(s(r),--o;o>6;o-=6)s(8304);o>2&&(s(o-3<<5|8208),o=0)}for(;o--;)s(r);o=1,r=e[a]}return{c:t.subarray(0,i),n}},ti=function(e,n){for(var t=0,i=0;i<n.length;++i)t+=e[i]*n[i];return t},ks=function(e,n,t){var i=t.length,r=Zr(n+2);e[r]=i,e[r+1]=i>>8,e[r+2]=e[r]^255,e[r+3]=e[r+1]^255;for(var o=0;o<i;++o)e[r+o+4]=t[o];return(r+4+i)*8},Ms=function(e,n,t,i,r,o,s,a,d,c,l){$n(n,l++,t),++r[256];for(var u=jr(r,15),f=u.t,H=u.l,b=jr(o,15),E=b.t,h=b.l,g=ws(f),S=g.c,x=g.n,L=ws(E),w=L.c,I=L.n,q=new rn(19),V=0;V<S.length;++V)++q[S[V]&31];for(var V=0;V<w.length;++V)++q[w[V]&31];for(var U=jr(q,7),N=U.t,O=U.l,te=19;te>4&&!N[_r[te-1]];--te);var Se=c+5<<3,ve=ti(r,Yn)+ti(o,ri)+s,xe=ti(r,f)+ti(o,E)+s+14+3*te+ti(q,N)+2*q[16]+3*q[17]+7*q[18];if(d>=0&&Se<=ve&&Se<=xe)return ks(n,l,e.subarray(d,d+c));var pe,Y,he,be;if($n(n,l,1+(xe<ve)),l+=2,xe<ve){pe=Ln(f,H,0),Y=f,he=Ln(E,h,0),be=E;var _e=Ln(N,O,0);$n(n,l,x-257),$n(n,l+5,I-1),$n(n,l+10,te-4),l+=14;for(var V=0;V<te;++V)$n(n,l+3*V,N[_r[V]]);l+=3*te;for(var Le=[S,w],Be=0;Be<2;++Be)for(var De=Le[Be],V=0;V<De.length;++V){var Ce=De[V]&31;$n(n,l,_e[Ce]),l+=N[Ce],Ce>15&&($n(n,l,De[V]>>5&127),l+=De[V]>>12)}}else pe=Yc,Y=Yn,he=Jc,be=ri;for(var V=0;V<a;++V){var re=i[V];if(re>255){var Ce=re>>18&31;ni(n,l,pe[Ce+257]),l+=Y[Ce+257],Ce>7&&($n(n,l,re>>23&31),l+=Bi[Ce]);var Ie=re&31;ni(n,l,he[Ie]),l+=be[Ie],Ie>3&&(ni(n,l,re>>5&8191),l+=Qi[Ie])}else ni(n,l,pe[re]),l+=Y[re]}return ni(n,l,pe[256]),l+Y[256]},td=new Yr([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),id=new ge(0),rd=function(e,n,t,i,r,o){var s=o.z==null?e.length:o.z,a=new ge(i+s+5*(1+Math.ceil(s/7e3))+r),d=a.subarray(i,a.length-r),c=o.l,l=(o.r||0)&7,u=o.w||0;if(n){l&&(d[0]=o.r>>3);for(var f=td[n-1],H=f>>13,b=f&8191,E=(1<<t)-1,h=o.p||new rn(32768),g=o.h||new rn(E+1),S=Math.ceil(t/3),x=2*S,L=function(an){return(e[an]^e[an+1]<<S^e[an+2]<<x)&E},w=new Yr(25e3),I=new rn(288),q=new rn(32),V=0,U=0,N=o.i||0,O=0,te=u;N+2<s;++N){var Se=L(N),ve=N&32767,xe=g[Se];if(h[ve]=xe,g[Se]=ve,u<=N){var pe=s-N;if((V>7e3||O>24576)&&(pe>423||!c)){l=Ms(e,d,0,w,I,q,U,O,te,N-te,l),O=V=U=0,te=N;for(var Y=0;Y<286;++Y)I[Y]=0;for(var Y=0;Y<30;++Y)q[Y]=0}var he=2,be=0,_e=b,Le=ve-xe&32767;if(pe>2&&Se==L(N-Le))for(var Be=Math.min(H,pe)-1,De=Math.min(32767,N),Ce=Math.min(258,pe);Le<=De&&--_e&&ve!=xe;){if(e[N+he]==e[N+he-Le]){for(var re=0;re<Ce&&e[N+re]==e[N+re-Le];++re);if(re>he){if(he=re,be=Le,re>Be)break;for(var Ie=Math.min(Le,re-2),Qe=0,Y=0;Y<Ie;++Y){var on=N-Le+Y&32767,Ze=h[on],Dn=on-Ze&32767;Dn>Qe&&(Qe=Dn,xe=on)}}}ve=xe,xe=h[ve],Le+=ve-xe&32767}if(be){w[O++]=268435456|Br[he]<<18|Ds[be];var sn=Br[he]&31,Ne=Ds[be]&31;U+=Bi[sn]+Qi[Ne],++I[257+sn],++q[Ne],u=N+he,++V}else w[O++]=e[N],++I[e[N]]}}for(N=Math.max(N,u);N<s;++N)w[O++]=e[N],++I[e[N]];l=Ms(e,d,c,w,I,q,U,O,te,N-te,l),c||(o.r=l&7|d[l/8|0]<<3,l-=7,o.h=g,o.p=h,o.i=N)}else{for(var $=Math.max(s,u+c),N=u;N<$;N+=65535){var un=N+65535;un>=s&&(d[l/8|0]=c,un=s),l=ks(d,l+1,e.subarray(N,un))}o.i=s}return oi(a,0,i+Zr(l)+r)},od=(function(){for(var e=new Int32Array(256),n=0;n<256;++n){for(var t=n,i=9;--i;)t=(t&1&&-306674912)^t>>>1;e[n]=t}return e})(),sd=function(){var e=-1;return{p:function(n){for(var t=e,i=0;i<n.length;++i)t=od[t&255^n[i]]^t>>>8;e=t},d:function(){return~e}}};var ad=function(e,n,t,i,r){if(!r&&(r={l:1},n.dictionary)){var o=n.dictionary.subarray(-32768),s=new ge(o.length+e.length);s.set(o),s.set(e,o.length),e=s,r.w=o.length}return rd(e,n.level==null?6:n.level,n.mem==null?r.l?Math.ceil(Math.max(8,Math.min(13,Math.log(e.length)))*1.5):20:12+n.mem,t,i,r)},Jr=function(e,n){var t={};for(var i in e)t[i]=e[i];for(var i in n)t[i]=n[i];return t};var xn=function(e,n){return e[n]|e[n+1]<<8},cn=function(e,n){return(e[n]|e[n+1]<<8|e[n+2]<<16|e[n+3]<<24)>>>0},ii=function(e,n){return cn(e,n)+cn(e,n+4)*4294967296},Re=function(e,n,t){for(;t;++n)e[n]=t,t>>>=8},Wn=function(e,n,t){for(;t;++n)t-=e[n]=t%256,t/=256};function cd(e,n){return ad(e,n||{},0,0)}function dd(e,n){return nd(e,{i:2},n&&n.out,n&&n.dictionary)}var $s=function(e,n,t,i){for(var r in e){var o=e[r],s=n+r,a=i;Array.isArray(o)&&(a=Jr(i,o[1]),o=o[0]),ArrayBuffer.isView(o)?t[s]=[o,a]:(t[s+="/"]=[new ge(0),a],$s(o,s,t,i))}},Rs=typeof TextEncoder<"u"&&new TextEncoder,zr=typeof TextDecoder<"u"&&new TextDecoder,ld=0;try{zr.decode(id,{stream:!0}),ld=1}catch{}var ud=function(e){for(var n="",t=0;;){var i=e[t++],r=(i>127)+(i>223)+(i>239);if(t+r>e.length)return{s:n,r:oi(e,t-1)};r?r==3?(i=((i&15)<<18|(e[t++]&63)<<12|(e[t++]&63)<<6|e[t++]&63)-65536,n+=String.fromCharCode(55296|i>>10,56320|i&1023)):r&1?n+=String.fromCharCode((i&31)<<6|e[t++]&63):n+=String.fromCharCode((i&15)<<12|(e[t++]&63)<<6|e[t++]&63):n+=String.fromCharCode(i)}};function ji(e,n){if(n){for(var t=new ge(e.length),i=0;i<e.length;++i)t[i]=e.charCodeAt(i);return t}if(Rs)return Rs.encode(e);for(var r=e.length,o=new ge(e.length+(e.length>>1)),s=0,a=function(l){o[s++]=l},i=0;i<r;++i){if(s+5>o.length){var d=new ge(s+8+(r-i<<1));d.set(o),o=d}var c=e.charCodeAt(i);c<128||n?a(c):c<2048?(a(192|c>>6),a(128|c&63)):c>55295&&c<57344?(c=65536+((c&1023)<<10)|e.charCodeAt(++i)&1023,a(240|c>>18),a(128|c>>12&63),a(128|c>>6&63),a(128|c&63)):(a(224|c>>12),a(128|c>>6&63),a(128|c&63))}return oi(o,0,s)}function _i(e,n){if(n){for(var t="",i=0;i<e.length;i+=16384)t+=String.fromCharCode.apply(null,e.subarray(i,i+16384));return t}else{if(zr)return zr.decode(e);var r=ud(e),o=r.s,t=r.r;return t.length&&Fe(8),o}}var fd=function(e,n){return n+30+xn(e,n+26)+xn(e,n+28)},md=function(e,n,t){return n?_i(e):t?t(e):_i(e,!0)},pd=function(e){return new Date((e>>25)+1980,(e>>21&15)-1,e>>16&31,e>>11&31,e>>5&63,(e&31)<<1)},hd=function(e,n,t){var i=xn(e,n+28),r=xn(e,n+30),o=md(e.subarray(n+46,n+46+i),xn(e,n+8)&2048,t),s=n+46+i,a=gd(e,s,r,cn(e,n+20),cn(e,n+24),cn(e,n+42)),d=a[0],c=a[1],l=a[2];return[xn(e,n+10),pd(cn(e,n+12)),d,c,o,s+r+xn(e,n+32),cn(e,n+38),l]},gd=function(e,n,t,i,r,o){var s=i==4294967295,a=r==4294967295,d=o==4294967295,c=n+t,l=s+a+d;if(l){for(;n+4<c;n+=4+xn(e,n+2))if(xn(e,n)==1)return[s?ii(e,n+4+8*a):i,a?ii(e,n+4):r,d?ii(e,n+4+8*(a+s)):o,1]}return[i,r,o,0]},Vs=function(e){var n=0;if(e)for(var t in e){var i=e[t].length;n+=i+4}return n>65535&&Fe(9),n},Wr=function(e,n,t){return Math.max(e,n,t)>4294967295?t<0?20:28:0},Ts=function(e,n,t,i,r,o,s,a){var d=i.length,c=a&&a.length,l=t.extra,u=t.size;l&&l[1]&&Fe(9),Re(e,n,s>=0?33639248:67324752),n+=4,s>=0&&(e[n++]=20,e[n++]=t.os),e[n]=20,n+=2,e[n++]=t.flag<<1|(o<0&&8),e[n++]=r&&8,e[n++]=t.compression,e[n++]=t.compression>>8;var f=new Date(t.mtime==null?Date.now():t.mtime),H=f.getFullYear()-1980;if((H<0||H>119)&&Fe(10),Re(e,n,H<<25|f.getMonth()+1<<21|f.getDate()<<16|f.getHours()<<11|f.getMinutes()<<5|f.getSeconds()>>1),n+=4,o>=0){var b=Wr(u,o,s);if(b){var E=new ge(b-4);l=Jr(l||{},{1:E}),Wn(E,0,u),Wn(E,8,o),s>=0&&(Wn(E,16,s),s=4294967295),u=o=4294967295}Re(e,n,t.crc),Re(e,n+4,o),Re(e,n+8,u)}Re(e,n+12,d),Re(e,n+14,Vs(l)),n+=16,s>=0&&(Re(e,n,c),Re(e,n+6,t.attrs),Re(e,n+10,s),n+=14),e.set(i,n),n+=d;for(var h in l){var g=l[h],S=g.length;Re(e,n,+h),Re(e,n+2,S),e.set(g,n+4),n+=4+S}return c&&(e.set(a,n),n+=c),n},bd=function(e,n){return e>65535||n>4294967295?98:22},yd=function(e,n,t,i,r,o){(i>65535||o>4294967295)&&(Re(e,n,101075792),e[n+4]=44,e[n+12]=e[n+14]=45,Wn(e,n+24,i),Wn(e,n+32,i),Wn(e,n+40,r),Wn(e,n+48,o),Re(e,n+56,117853008),Wn(e,n+64,n+t),e[n+72]=1,i=65535,r=o=4294967295,n+=76),Re(e,n,101010256),Re(e,n+8,i),Re(e,n+10,i),Re(e,n+12,r),Re(e,n+16,o)};function Ps(e,n){n||(n={});var t=Object.create(null),i=[];$s(e,"",t,n);var r=0,o=0;for(var s in t){var a=t[s],d=a[0],c=a[1],l=c.level==0?0:8,u=ji(s),f=u.length,H=c.comment,b=H&&ji(H),E=b?b.length:0,h=Vs(c.extra);f>65535&&Fe(11),E>65535&&Fe(15);var g=l?cd(d,c):d,S=g.length,x=sd();x.p(d),i.push(Jr(c,{size:d.length,crc:x.d(),c:g,f:u,m:b,u:f!=s.length||b&&H.length!=E,o:r,compression:l}));var L=30+f+h+Wr(d.length,S,-1)+S;o+=L+46+f+h+Wr(d.length,S,r)+E,r+=L}for(var w=new ge(o+bd(i.length,r)),I=r,q=o-r,V=0;V<i.length;++V){var u=i[V];w.set(u.c,Ts(w,u.o,u,u.f,u.u,u.c.length,-1)),r=Ts(w,r,u,u.f,u.u,u.c.length,u.o,u.m)}return yd(w,r,0,i.length,q,I),w}function qs(e,n){for(var t=Object.create(null),i=e.length,r=i-22;cn(e,r)!=101010256;--r)(r<0||i-r>65558)&&Fe(13);var o=xn(e,r+8),s=cn(e,r+16);if(cn(e,r-20)==117853008){var a=ii(e,r-12);cn(e,a)==101075792&&(o=cn(e,a+32),s=ii(e,a+48))}if(!o)return t;for(var d=n&&n.filter,c=n&&n.filenameDecoder,l=0;l<o;++l){var u=hd(e,s,c),f=u[0],H=u[1],b=u[2],E=u[3],h=u[4],g=u[5],S=u[6],x=u[7],L=fd(e,x);s=g,(s>i||L+b>i||f==8&&E>b*1032)&&Fe(13),(!d||d({name:h,compression:f,mtime:H,attrs:S,size:b,originalSize:E}))&&(f?f==8?t[h]=dd(e.subarray(L,L+b),{out:new ge(E)}):Fe(14,"unknown compression type "+f):t[h]=oi(e,L,L+b))}return t}function Ks(e){let n=qs(e),t=o=>_i(n[o]).replaceAll("\r",""),i=t("reports/slot_map.tsv").trim().split(`
+`).slice(1).map(o=>o.split("	")),r={};for(let o of JSON.parse(t("reports/build_manifest.json"))){let s=o.gb.match(/E\d\d/)[0],a=t("vectors/"+o.gb),d=a.split("ORIGIN")[1].replace(/[\d\s/]/g,"").toUpperCase(),c=S=>t("demo/"+o.key+"_demo_"+S+".fa").trim().split(`
+`).slice(1).join(""),l=c("product"),u=c("protein");B(vn(l.slice(0,-20))===u+"**",s+" reference translation failed");let f=Array.from(a.matchAll(/(\d+)\.\.(\d+)\s+\/label="([^"]+)"/g),S=>({start:+S[1]-1,end:+S[2],label:S[3]})),H=[],b=[],E=0,h=0;for(let[S,,x,L,w,I,q,V]of i.filter(U=>U[0]===o.gb)){let{start:U,end:N}=f.find(Se=>Se.label===x+": "+L),O=U+h,te=O+ +q+ +V+354*L.split("+").length+15*(L.split("+").length-1);B(d.slice(E,U)===l.slice(E+h,O)&&d.slice(N,N+10)===l.slice(te,te+10),s+" fixed mismatch"),B(d.slice(U-4,U)===w&&d.slice(N,N+4)===I&&d.slice(U+1,U+7)==="GAGACG"&&d.slice(N-7,N-1)==="CGTCTC",s+" BsmBI geometry mismatch"),B((O+Number(q))%3===0,s+" frame mismatch"),H.push({start:U,end:N,label:L,left:w,right:I,prefix:l.slice(O,O+Number(q)),suffix:l.slice(te-Number(V),te)}),b.push(w,I),E=N,h=te-N}B(d.slice(E)===l.slice(E+h)&&Xt(b)&&H.length===o.slots,s+" invalid slot map"),B(Sn(d).length===b.length,s+" unexpected restriction site");for(let S of f.filter(x=>x.label==="E2A"))B(vn(d.slice(S.start,S.end)).endsWith("DVESNPGP"),s+" outdated E2A");let g=pn.find(S=>S.id===s);B(g.inputs.slice().sort().join()===[...new Set(H.flatMap(S=>S.label.split("+")))].sort().join(),s+" variable identity mismatch"),r[s]={dna:d,features:f.filter(S=>!/^OH|^stuffer|^BsmBI/.test(S.label)),slots:H}}return B(Object.keys(r).length===30&&i.length===104,"Incomplete atlas"),r}function Xr(e){if(e.issue)return e.issue;if(["E11","E14","E15","E20"].includes(e.id))return"Atlas linker boundaries need review. Use separate chains for a new design with explicit linker lengths.";if(e.id==="E19")return"The merged slot and topology disagree on linker length. Use separate chains for the six-residue model.";if(e.id==="E03")return"cFAE needs separate parental antibodies. Use separate chains for parental design review."}function Os(e,n,t,i){let r=Xr(e);B(!r,r);let o=i[e.id],{slots:s,features:a}=o,d=o.dna;B(n.light==="kappa","Entry light chains are fixed.");let c=Nn(e,n),l=a.map(g=>({...g}));for(let g of c){let S=Number(g.slice(1,-1)),x=S<341?231:341,L=l.filter(w=>w.label.startsWith(x===231?"CH2":"CH3"));B(L.length===e.chains.flat().filter(w=>w.type===(x===231?"CH2":"CH3")).length&&L.length>0,"Incomplete Fc pair");for(let w of L){let I=w.start+3*(S-x);B(I+3<=w.end&&vn(d.slice(I,I+3))===g[0],"Reference mismatch at "+g),d=d.slice(0,I)+Tt(g.at(-1))+d.slice(I+3),w.label=w.label.replace(" (wild type)","")+" "+g}}B(Sn(d).length===s.length*2,"Unexpected site in the edited cassette.");let u=[{dna:d,id:Vr(d),label:c.length?"Edited entry cassette":"Entry cassette",variable:!1,left:"",right:""}],f=0,H="",b=[];for(let g of s){let S=g.prefix+g.label.split("+").map(I=>t[I].dna).join(Tt("GGGGS"))+g.suffix,x=qi(g.label,g.left,S,g.right,!0);u.push(x),B(d.slice(g.start-4,g.start)===g.left&&d.slice(g.end,g.end+4)===g.right,"Entry junction changed.");let L=H.length-f;for(let I of l.filter(q=>q.start>=f&&q.end<=g.start))b.push({...I,start:I.start+L,end:I.end+L});H+=d.slice(f,g.start);let w=H.length;H+=x.dna.slice(17,-17),b.push({label:g.label,start:w+g.prefix.length,end:H.length-g.suffix.length}),f=g.end}let E=H.length-f;for(let g of l.filter(S=>S.start>=f))b.push({...g,start:g.start+E,end:g.end+E});H+=d.slice(f);let h=vn(H.slice(0,-20));B(h.endsWith("**")&&!h.slice(0,-2).includes("*")&&!Sn(H).length,"Review frame or Type IIS sites at the junctions.");for(let g of b.filter(S=>/^V/.test(S.label)))B(g.start%3===0&&vn(H.slice(g.start,g.end))===g.label.split("+").map(S=>t[S].aa).join("GGGGS"),"Variable-domain mismatch.");return[{name:"Entry-"+e.id,product:H,aa:h.slice(0,-2),donors:u,features:b,entryFeatures:l}]}function _s(e,n,t,i,r=[]){let o=[],s={},a=[],d=n.route==="entry"?Xr(e):e.issue;d&&o.push(d);for(let c of e.inputs){let l=t[c];if(!l?.text?.trim())a.push(c);else try{s[c]=xs(l.text,l.kind)}catch(u){o.push(c+" \xB7 "+u.message)}}if(o.length)return{errors:o,pending:a,seq:s};try{let c=a.length>0,l=c?Object.fromEntries(e.inputs.map((b,E)=>[b,{aa:"A".repeat(101+E),dna:"GCT".repeat(101+E)}])):s,u=n.route==="entry"?Os(e,n,l,i):Ls(e,n,l),f=Oi(u).filter(b=>!b.variable).map(b=>({...b,stock:r.includes(b.id)})),H=u.flatMap(b=>b.donors.filter(E=>E.variable).map(E=>({label:E.label,left:E.left,right:E.right,chain:b.name})));return{errors:o,pending:a,seq:s,fixed:f,inserts:H,chains:c?void 0:u,orders:c?void 0:Oi(u).filter(b=>b.variable)}}catch(c){return o.push(c.message),{errors:o,pending:a,seq:s}}}function js(e,n,t){return["LOCUS       "+e.padEnd(16)+String(n.length).padStart(12)+" bp    DNA     linear   SYN "+new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).toUpperCase().replaceAll(" ","-"),"DEFINITION  Aureka Scene computational review cassette, no backbone.","ACCESSION   "+e,"VERSION     "+e,"KEYWORDS    .","SOURCE      synthetic DNA construct","  ORGANISM  synthetic DNA construct","            .","FEATURES             Location/Qualifiers","     source          1.."+n.length,'                     /mol_type="other DNA"',...t.flatMap(i=>["     misc_feature    "+(i.start+1)+".."+i.end,'                     /label="'+i.label+'"']),"ORIGIN",...n.toLowerCase().match(/.{1,60}/g).map((i,r)=>String(r*60+1).padStart(9)+" "+i.match(/.{1,10}/g).join(" ")),"//",""].join(`
+`)}var Gt=(e,n)=>">"+e+`
+`+n.match(/.{1,70}/g).join(`
+`)+`
+`;function eo(e,n,t){return{schema:"aureka-scene/1",format:e.id,name:e.name,baseAbML:e.abml,options:n,fcEdits:Nn(e,n),domains:e.molecule.chains.flatMap(i=>i.domains.filter(r=>/^V/.test(r.type)).map(r=>({id:r.id,key:lt(r),...t.seq[lt(r)]}))),errors:t.errors,pending:t.pending,slots:t.inserts,fixed:t.fixed?.map(({dna:i,...r})=>r)}}function Bs(e,n,t){B(t.chains&&!t.errors.length&&!t.pending.length,"Resolve the sequence and framework checks first.");let i={},r=(a,d)=>i[a]=ji(d),o=Oi(t.chains);r("design.json",JSON.stringify(eo(e,n,t),null,2)),r("base-topology.abml",e.abml),r("base-topology.svg",ei(e)),r("variable-donors.fasta",t.orders.map(a=>Gt(a.id+" "+a.label,a.dna)).join("")),r("fixed-parts.fasta",t.fixed.map(a=>Gt(a.id+" "+a.label,a.dna)).join(""));let s=[["assembly","order","part_id","part","class","left","right","bp","status","dna"]];for(let a of t.chains)r(a.name+".gb",js(a.name,a.product,a.features)),r(a.name+".faa",Gt(a.name,a.aa)),a.entryFeatures&&r("entry-template.gb",js(e.id+"-template",a.donors[0].dna,a.entryFeatures)),a.donors.forEach((d,c)=>s.push([a.name,c+1,d.id,d.label,d.variable?"variable":"fixed",d.left,d.right,d.dna.length,d.variable?"new":t.fixed.find(l=>l.id===d.id).stock?"stock confirmed by user":"stock unconfirmed",d.dna]));return r("assembly.tsv",s.map(a=>a.join("	")).join(`
+`)),r("review.txt",["Aureka Scene | "+e.id+" "+e.name,"Computational design only. No backbone, promoter or physical stock is supplied.","Base AbML and sketch show topology. See design.json for options and domain-to-sequence mapping.","Inspect sequence identity, context, linker choice, synthesis constraints and ligation fidelity before use.","No expression, pairing, binding or Fc phenotype has been measured. Input domain identity is user assigned.","The variable-only list assumes every matching fixed DNA part is available. Confirm exact IDs against inventory.","Unconfirmed fixed parts: "+t.fixed.filter(a=>!a.stock).length,n.route==="entry"?"Entry mode uses an intact reference cassette and flanked slot donors. Product includes tandem stops and downstream cloning sites. Reference domain features may end within codons.":"Separate chains are independent assemblies. Outer junctions AGCC and GCTT flank each ORF. GenBank omits those two external windows. Use a compatible destination. No vector is included.","Donors include BsmBI flanks and shared four-base windows. Do not concatenate intact donors.","Fixed donor labels describe their principal domains. Boundaries can lie inside fixed sequence.","Unique physical parts: "+o.length,"Variable donors: "+t.orders.length].join(`
+`)),Ps(i)}var J=e=>document.querySelector(e),dn=J("#modal"),no=JSON.parse(J("#bank").textContent),Pn=no?Ks(Uint8Array.from(atob(no.zip),e=>e.charCodeAt(0))):null,Ft=e=>({T1:"Tier 1",T2:"Tier 2",PAT:"IP review",Archive:"Archived"})[no?.tiers[e.id]]||"";J("#privacy").textContent=Pn?"Local only \xB7 Entry bank loaded":"Local only \xB7 No uploads";var me=e=>String(e).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"),se=(e,n,t="outline")=>'<button class="'+t+'" data-action="'+e+'">'+n+"</button>",ft=(e,n="")=>'<span class="tag '+n+'">'+me(e)+"</span>",zi=(e,n,t,i=!1,r=!1)=>'<label class="choice"><input type="checkbox" data-key="'+e+'" '+(i?"checked ":"")+(r?"disabled":"")+"><span>"+me(n)+(t?"<small>"+me(t)+"</small>":"")+"</span></label>",Ui=(e,n,t)=>'<div class="seg">'+n.map(([i,r])=>'<button data-option="'+e+'" data-value="'+i+'" class="'+(t===i?"on":"")+'">'+r+"</button>").join("")+"</div>",Qs=(e,n)=>'<select id="'+e+'" aria-label="'+e+'">'+n.map(t=>"<option>"+me(t)+"</option>").join("")+"</select>",to=(e,n=!1)=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ei(e,n)),Ws=new Map(pn.map(e=>[e.id,to(e,!0)])),io=e=>pn.find(n=>n.id===e),G=pn[0],fe=qr(G,Pn),je={},ln="AA",gn=[],X,si=100,ai=!1,Zn=new Set;function qn(e,n){dn.innerHTML='<div class="modalTitle row"><h2>'+me(e)+"</h2>"+se("close","\xD7","bare")+'</div><div class="body">'+n+"</div>",dn.open||dn.showModal(),dn.scrollTop=0}function ut(e,n,t="application/octet-stream"){let i=document.createElement("a");i.href=URL.createObjectURL(new Blob([n],{type:t})),i.download=e,i.click(),setTimeout(()=>URL.revokeObjectURL(i.href),5e3)}var ro={Bispecific:e=>e.val.split("+").length===2,Trispecific:e=>e.val.split("+").length===3,"Fc-free":e=>!e.fc,"With Fc":e=>e.fc,"Shared VL":e=>e.common,"Use VHH":e=>e.vhh,"Knob + hole":e=>e.pair==="Knob + hole","2 + 1 sites":e=>e.val==="2+1","2 + 2 sites":e=>e.val==="2+2","\u2264 2 chains":e=>e.chains.length<=2,"Reduce Fc":e=>e.fc,"Longer half-life":e=>e.fc&&e.id!=="E02"};function oo(){J("#criteria").innerHTML=ai?'<div class="function">'+Object.keys(ro).map(e=>zi("filter:"+e,e,"",Zn.has(e))).join("")+"</div><small>Choose a match to apply these goals.</small>":"",document.querySelectorAll("[data-method]").forEach(e=>e.classList.toggle("on",e.dataset.method==="function"===ai))}J("#families").innerHTML=Qs("family",["All families",...new Set(pn.map(e=>e.family))])+(Pn?Qs("priority",["All tiers","Tier 1","Tier 2","IP review","Archived"]):"");function mt(){let e=J("#search").value.trim().toLowerCase(),n=pn.filter(i=>(!J("#family").selectedIndex||i.family===J("#family").value)&&(!J("#priority")?.selectedIndex||Ft(i)===J("#priority").value)&&(!ai||[...Zn].every(r=>ro[r](i)))&&[i.id,i.name,i.pair,i.family,i.val,i.inputs.join(" ")].join(" ").toLowerCase().includes(e));J("#count").textContent=n.length+" / "+pn.length;let t="";J("#formats").innerHTML=n.map(i=>{let r=i.family!==t?'<div class="eyebrow group">'+me(i.family)+"</div>":"";return t=i.family,r+'<button class="item '+(i===G?"active":"")+'" data-format="'+i.id+'"><span class="thumb"><img alt="" src="'+Ws.get(i.id)+'"></span><span><strong>'+me(i.name)+"</strong><small>"+i.id+" \xB7 "+i.val+" \xB7 "+(Ft(i)||i.chains.length+" ch")+"</small></span></button>"}).join("")||'<div class="map"><p>No matching formats.</p>'+se("reset","Clear filters","link")+"</div>"}function Ys(){Zn.clear(),J("#family").selectedIndex=0,Pn&&(J("#priority").selectedIndex=0),J("#search").value="",oo(),mt()}function so(){J("#scene").innerHTML='<div class="title"><div class="row">'+ft(G.id)+(Ft(G)?ft(Ft(G),Ft(G)==="IP review"?"hot":""):"")+'<span class="eyebrow">'+G.family+"</span></div><h1>"+me(G.name)+'</h1><div class="facts"><span><b>'+G.val+"</b> binding sites</span><span><b>"+G.chains.length+"</b> unique chains</span><span><b>"+G.inputs.length+'</b> variable inputs</span></div></div><div class="panel"><div class="canvas"><div class="tools">'+se("abml","AbML","tool")+se("svg","SVG \u2193","tool")+'</div><img id="art" alt="'+me(G.name)+' topology" src="'+to(G)+'"><div class="zoom">'+se("minus","\u2212","tool")+se("fit","100%","tool percent")+se("plus","+","tool")+'</div></div><div class="legend"><span><i></i>Specificity A</span>'+(G.val.includes("+")?'<span><i class="b"></i>Specificity B</span>':"")+(G.common?'<span><i class="e"></i>Shared VL</span>':G.val==="1+1+1"?'<span><i class="e"></i>Specificity C</span>':"")+'<span><i class="c"></i>Constant</span>'+(G.fc?'<span><i class="d"></i>Hinge</span>':"")+'</div></div><div class="panel map"><div class="row"><h2>Chain architecture</h2>'+ft(G.pair)+"</div>"+G.chains.map((e,n)=>'<div class="chain"><span>C0'+(n+1)+'</span><div class="rail">'+e.map(t=>{let i=t.type.startsWith("V"),r=i?lt(t):t.type==="L"?"L"+Pr(t):t.type==="CH3"?t.type+(t.modifiers.includes(">")?" K":t.modifiers.includes("@")?" H":""):t.type;return'<b class="'+(i?"v"+(t.specificity==="ab"?"c":t.specificity[0]):t.type==="H"?"hinge":"")+'">'+r+"</b>"}).join("")+"</div></div>").join("")+"<small>"+Zs()+'</small></div><div id="summary"></div>',si=100}function Zs(){return G.issue?G.issue:G.common?"Both specificities use VL.ab. Supply one compatible light chain for both arms.":G.id==="E03"?"Two parental IgGs require separate production. Review F405L and K409R on opposite parents.":G.id==="E02"?"Fc* is a purification strategy. It does not enforce heterodimer formation.":G.id==="E12"?"One heavy chain pairs with separate \u03BA and \u03BB light chains.":"Rows show unique encoded chains. The diagram includes repeated copies in the assembled molecule."}function Vn(){let e=fe.route==="entry",n=G.abml.includes("CL"),t=G.id==="E12"||e,i=Nn(G,fe);J("#settings").innerHTML='<div class="setting"><div class="row"><h2>Framework</h2>'+ft(G.fc?G.iso:"Fc-free")+"</div>"+zi("pair",G.pair,G.common?G.id==="E01"?"Shared VL \xB7 S354C / T366W paired with Y349C / T366S / L368A / Y407V":"Shared light chain \xB7 format linked":G.pair==="Knob + hole"?"S354C / T366W paired with Y349C / T366S / L368A / Y407V":"Linked to the selected topology",!0,!0)+(G.fc?zi("silence","Reduce Fc effector activity",G.iso==="IgG4"?"FALA-PG \xB7 F234A / L235A / P329G":"LALA-PG \xB7 L234A / L235A / P329G",fe.silence,G.id==="E18")+zi("life","Extend half-life",G.id==="E02"?"Fc* combination requires review":"Choose one FcRn mutation set",!!fe.life,G.id==="E02")+(fe.life?Ui("life",[["LS","LS \xB7 CH3"],["YTE","YTE \xB7 CH2"]],fe.life):""):"")+(i.length?'<div class="note">Selected EU edits \xB7 '+i.join(" / ")+"<br>Design goals only. Function is untested.</div>":"")+(n?"<h3>Light-chain constant</h3>"+(t?"<small>"+(G.id==="E12"?"\u03BA and \u03BB \xB7 paired by format":"\u03BA \xB7 fixed in entry cassette")+"</small>":Ui("light",[["kappa","\u03BA  Kappa"],["lambda","\u03BB  Lambda"]],fe.light)):"")+'</div><div class="setting"><div class="row"><h2>DNA assembly</h2>'+ft("BsmBI")+"</div>"+(Pn?.[G.id]?Ui("route",[["entry","Entry cassette"],["blocks","Separate chains"]],fe.route):"")+"<small>"+(e?"Fill the reference slots. Multi-chain cassettes use 2A peptides.":"One Golden Gate assembly per unique chain. Fixed parts are reusable by exact ID.")+'</small><div id="status"></div>'+se("review","Review DNA blocks \u2192","blue full")+'</div><div class="setting" id="inputSection"><div class="row"><h2>Variable domains</h2>'+se("paste","Paste FASTA","link")+"</div><small>Enter mature domains without leaders or stops. Choose the input alphabet first.</small>"+Ui("kind",[["AA","Protein"],["DNA","Coding DNA"]],ln)+G.inputs.map((r,o)=>'<div class="field"><div class="row"><b>'+r+'</b><small id="len'+o+'"></small></div><textarea spellcheck="false" aria-label="'+r+'" maxlength="2400" data-seq="'+r+'" placeholder="'+(ln==="AA"?"Amino acid sequence":"5\u2032 to 3\u2032 coding sequence")+'">'+me(je[r]?.text||"")+"</textarea></div>").join("")+(It.size?se("reuse","Reuse inputs from a design","link"):"")+se("clear","Clear current inputs","link")+"</div>",Wi()}function Wi(){X=_s(G,fe,je,Pn,gn);let e=!!X.chains;G.inputs.forEach((t,i)=>J("#len"+i).textContent=X.seq[t]?X.seq[t].aa.length+" aa \xB7 "+X.seq[t].dna.length+" bp":X.pending.includes(t)?"Required":"Review");let n=X.errors.map(t=>'<div class="warn">'+me(t)+"</div>").join("");J("#status").innerHTML=n||'<div class="note">'+(e?"Sequence checks passed":Object.keys(X.seq).length+" of "+G.inputs.length+" inputs supplied")+"<br>"+X.fixed.length+" fixed part"+(X.fixed.length===1?"":"s")+" \xB7 "+X.inserts.length+" variable slot"+(X.inserts.length===1?"":"s")+"</div>",J("#summary").innerHTML='<div class="panel map"><div class="row"><h2>Golden Gate plan</h2>'+se("bank","Check stock \u2197","link")+"</div>"+(n||X.inserts.map(t=>'<div class="row" style="margin:8px 0">'+ft(t.left)+"<code>"+t.label+"</code>"+ft(t.right)+"</div>").join("")+"<small>5\u2032 and 3\u2032 junctions \xB7 "+X.fixed.filter(t=>t.stock).length+" of "+X.fixed.length+" fixed parts confirmed in stock.</small>")+"</div>"}function Ad(){let e=X.pending.length,n=X.fixed?.filter(t=>!t.stock).length;qn(G.id+" \xB7 Assembly review","<h2>"+me(G.name)+"</h2><p>"+me(Zs())+"</p><p>"+me([fe.route==="entry"?"Entry cassette":"Separate chains",G.pair,...Nn(G,fe)].join(" \xB7 "))+"</p>"+X.errors.map(t=>'<div class="warn">'+me(t)+"</div>").join("")+(e?'<div class="note">Still needed \xB7 '+X.pending.join(", ")+" "+se("inputs","Enter sequences \u2192","link")+"</div>":"")+(X.fixed?"<h3>Variable slots \xB7 "+X.inserts.length+"</h3>"+Us(["Assembly","Domain order","5\u2032","3\u2032"],X.inserts.map(t=>[t.chain,t.label,t.left,t.right]))+"<h3>Fixed parts \xB7 "+(X.fixed.length-n)+" / "+X.fixed.length+" in stock</h3>"+Us(["Block","Sequence ID","bp","Inventory"],X.fixed.map(t=>[t.label,t.id,t.dna.length,t.stock?"Confirmed":"Unconfirmed"]))+(n?'<div class="warn">Confirm or prepare '+n+" fixed part(s) before ordering only variable inserts. "+se("bank","Check inventory","link")+"</div>":""):"")+(X.chains?'<h3 class="success">In silico sequence checks passed</h3><p>'+X.orders.length+" distinct variable donors \xB7 "+X.chains.map(t=>t.name+" "+t.product.length+" bp").join(" \xB7 ")+"</p>":"")+'<p>Backbone omitted. Verify linkers, pairing, sequence provenance, ligation fidelity and synthesis constraints. No functional or experimental validation.</p><div class="actions">'+se("json","Design JSON")+se("svg","Topology SVG")+(X.chains?se("zip","Download review ZIP","primary")+(n?"":se("order","Variable donors FASTA \u2193","blue")):"")+"</div>")}function Us(e,n){return'<div class="table"><table><thead><tr>'+e.map(t=>"<th>"+me(t)+"</th>").join("")+"</tr></thead><tbody>"+n.map(t=>"<tr>"+t.map(i=>"<td>"+me(i)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>"}function zs(){qn("Block bank","<p>Tick a part only if the exact DNA sequence is in your inventory. A different junction or Fc edit creates a different ID. Inventory is local to this session. Save it with Project.</p>"+(X.fixed?.map(e=>'<label class="choice"><input type="checkbox" data-stock="'+e.id+'" '+(e.stock?"checked":"")+"><span>"+me(e.label)+" \xB7 "+e.dna.length+" bp<small>"+e.id+" \xB7 "+me(e.uses.join(" \xB7 "))+"</small></span></label><details><summary>Inspect DNA</summary><pre>"+e.dna+"</pre></details>").join("")||"<p>Resolve the current design warnings to see fixed blocks.</p>")+'<h3 id="stockCount">Inventory across designs \xB7 '+gn.length+'</h3><pre id="stockIds">'+gn.join(`
+`)+'</pre><div class="actions">'+se("review","Assembly review")+(X.fixed?se("fixed","Fixed FASTA \u2193","primary"):"")+se("resetstock","Clear inventory","link")+"</div>")}function Cd(e){G=io(e),fe=qr(G,Pn),je={},mt(),so(),Vn(),J("#scene").scrollTop=0,J("#settings").scrollTop=0,dn.close()}var It=new Map;function Hd(e){if(e!==G.id){It.set(G.id,{raw:je,opt:fe,kind:ln}),Cd(e);let n=It.get(e);n&&({raw:je,opt:fe,kind:ln}=n)}else dn.close();ai&&[...Zn].every(n=>ro[n](G))&&(Zn.has("Reduce Fc")&&(fe.silence=!0),Zn.has("Longer half-life")&&(fe.life=fe.life||"LS")),Vn()}function Ed(){qn("Local project",'<p>Save this format, its options, all current sequence fields and the confirmed inventory. These files contain your data. Keep them private.</p><div class="actions">'+se("save","Save project \u2193","primary")+'<input type="file" id="file" accept=".json"></div><div id="msg"></div>')}function Sd(e){let n=io(e.id),t=e.opt;if(!n||e.version!==1||!["AA","DNA"].includes(e.kind)||!["entry","blocks"].includes(t.route)||!["kappa","lambda"].includes(t.light)||!["","LS","YTE"].includes(t.life)||typeof t.silence!="boolean"||!Array.isArray(e.stock)||e.stock.some(r=>!/^[A-F0-9]{16}$/.test(r)))throw Error("Invalid project.");if(t.route==="entry"&&(!Pn?.[n.id]||t.light!=="kappa"))throw Error("This project requires its local entry bank.");if(n.id==="E18"&&!t.silence)throw Error("Inconsistent framework.");Nn(n,t);let i={};for(let r of n.inputs)if(e.raw[r]){if(e.raw[r].kind!==e.kind||typeof e.raw[r].text!="string"||e.raw[r].text.length>2400)throw Error("Invalid sequence field.");i[r]={text:e.raw[r].text,kind:e.kind}}It.clear(),G=n,fe={route:t.route,light:t.light,silence:t.silence,life:t.life},je=i,ln=e.kind,gn=[...new Set(e.stock)],Ys(),so(),Vn(),dn.close()}function vd(){qn("AbML \xB7 Base topology",'<p>MultiAb parses and renders the structure. Fc and light-chain selections are stored separately in the design JSON. Custom sketches are preview-only.</p><textarea id="abmlText" maxlength="4000">'+me(G.abml)+'</textarea><div class="actions">'+se("parse","Preview AbML","primary")+se("base","Download base AbML")+'</div><div id="msg"></div>')}function xd(){try{let{molecule:e,diagnostics:n}=yt(J("#abmlText").value),t=n.find(i=>i.severity==="error");if(t||!e.chains.length||e.chains.flatMap(i=>i.domains).length>80)throw Error(t?.message||"Use 1\u201380 domains.");J("#msg").innerHTML='<img style="width:100%;height:310px" src="'+to({molecule:e,name:"AbML preview"})+'"><p>'+n.map(i=>me(i.message)).join(" \xB7 ")+"</p>"}catch(e){J("#msg").textContent=e.message}}function Ld(){let e=[...It].filter(([n,t])=>n!==G.id&&t.kind===ln&&G.inputs.some(i=>!je[i]?.text&&t.raw[i]?.text));qn("Reuse matching domains","<p>Copy only empty fields with identical domain labels and input alphabet. Verify that specificity labels match your intended clones.</p>"+(e.map(([n,t])=>se("copy-"+n,n+" \xB7 "+me(io(n).name)+" \xB7 "+G.inputs.filter(i=>!je[i]?.text&&t.raw[i]?.text).join(", "),"outline full")).join("")||"<p>No compatible draft with matching inputs.</p>"))}function Dd(){qn("Paste "+ln+" FASTA",'<p>Use one record per input. Headers must start with a matching domain ID. This replaces matching fields only.</p><textarea id="records" maxlength="15000" placeholder="'+me(G.inputs.map(e=>">"+e+`
+\u2026`).join(`
+`))+'"></textarea>'+se("apply","Apply sequences","primary")+'<div id="msg"></div>')}function wd(){try{let e={},n=J("#records").value.trim();if(!n.startsWith(">"))throw Error("Start with a FASTA header.");for(let t of n.slice(1).split(/\n>/)){let[i,...r]=t.split(/\r?\n/),o=i.trim().split(/\s/)[0],s=r.join("").trim();if(!G.inputs.includes(o)||e[o]||!s||s.length>2400)throw Error("Check header, duplicates or length for "+o);e[o]={kind:ln,text:s}}Object.assign(je,e),dn.close(),Vn()}catch(e){J("#msg").textContent=e.message}}function Md(){qn("Using Aureka Scene","<h3>1 \xB7 Choose a format or filter by function</h3><p>Filters combine. Choose a matching architecture to load its paired domains. Each format keeps a separate draft while this page stays open. Use Project to save before reloading.</p><h3>2 \xB7 Pick framework options</h3><p>Choose effector reduction or a half-life strategy when available. Both Fc copies receive the selected EU substitutions. These are intended functions. Separate-chain designs use a model leader and glycine/serine linkers of the indicated lengths. \u03BA uses IGKC and \u03BB uses IGLC2. The \u03BA/\u03BB entry cassette uses IGLC1 for \u03BB.</p><h3>3 \xB7 Enter mature variable domains</h3><p>Use protein or coding DNA. The protein encoder uses a deterministic codon heuristic. It is not host optimized. Length, stop and Type IIS checks cannot identify a domain or prove pairing. A shared VL must already be compatible with both heavy chains.</p><h3>4 \xB7 Check inventory, then export</h3><p>Match exact IDs to local stock. The review ZIP contains annotated GenBank cassettes, protein FASTA, DNA donors, a placement table, and sequence-linked design JSON. The variable-only shortcut appears after confirming all fixed parts. Nothing is sent to a vendor.</p><p>Separate chain designs assume a compatible destination. Short linkers may join multiple variable domains in one donor. GGA windows are screened for identity, reverse complements and palindromes within each reaction. Ligation performance remains unmeasured.</p>"+se("about","Sources & limits","link"))}function Rd(){qn("Sources & limits",'<p>Aureka Scene integrates the Aureka format atlas with the MIT-licensed parser, drawing engine and references from <a href="https://github.com/william-swl/MultiAb-toolkit" target="_blank" rel="noopener noreferrer">Weiliang Song\u2019s MultiAb Toolkit</a> at 98ab4cf.</p><p><a href="https://doi.org/10.1080/19420862.2026.2613548" target="_blank" rel="noopener noreferrer">Brinkmann &amp; Kontermann \xB7 multispecific immunoglobulins</a> \xB7 <a href="https://www.neb.com/en-gb/products/r0739-bsmbi-v2" target="_blank" rel="noopener noreferrer">BsmBI-v2</a></p><p>Base diagrams describe topology. They do not certify matching DNA or antibody function. Sequence numbering services, binding predictions, host optimization, patent clearance and vendor submission are outside this tool.</p>'+(Pn?"<p>Local build \xB7 v1.5 priorities and corrected v2 entry cassettes. Tiers are provisional review notes only. Some architectures share identical DNA. Unresolved engineering is blocked.</p>":"")+se("help","Guide","link"))}var Td={home:()=>{dn.close(),J("#scene").scrollTop=0,window.scrollTo(0,0)},atlas:()=>qn("Format atlas \xB7 "+pn.length,'<div class="gallery">'+pn.map(e=>'<button class="card" data-format="'+e.id+'"><img alt="" src="'+Ws.get(e.id)+'">'+me(e.name)+"<small>"+e.id+" \xB7 "+e.val+" "+Ft(e)+"</small></button>").join("")+"</div>"),bank:zs,review:Ad,help:Md,about:Rd,close:()=>dn.close(),reset:Ys,project:Ed,reuse:Ld,paste:Dd,apply:wd,parse:xd,abml:vd,clear:()=>{je={},Vn()},resetstock:()=>{gn=[],Wi(),zs()},inputs:()=>{dn.close(),J("#inputSection").scrollIntoView(),J("[data-seq]").focus()},save:()=>ut(G.id+".scene.json",JSON.stringify({version:1,id:G.id,raw:je,opt:fe,kind:ln,stock:gn},null,2)),base:()=>ut(G.id+".abml",G.abml),svg:()=>ut(G.id+".svg",ei(G),"image/svg+xml"),json:()=>ut(G.id+".design.json",JSON.stringify(eo(G,fe,X),null,2)),zip:()=>ut(G.id+"-review.zip",Bs(G,fe,X),"application/zip"),order:()=>ut(G.id+"-variable.fasta",X.orders.map(e=>Gt(e.id+" "+e.label,e.dna)).join("")),fixed:()=>ut(G.id+"-fixed.fasta",X.fixed.map(e=>Gt(e.id+" "+e.label,e.dna)).join(""))};document.addEventListener("click",e=>{let n=e.target.closest("button");if(!n)return;let{format:t,method:i,action:r,option:o,value:s}=n.dataset;if(t){Hd(t),innerWidth<921&&J("#scene").scrollIntoView();return}if(i){ai=i==="function",oo(),mt();return}if(o){if(o==="kind"){if(s===ln||Object.values(je).some(a=>a.text.trim())&&!confirm("Switch input alphabet and clear the current sequence fields?"))return;ln=s,je={}}else fe[o]=s,o==="route"&&(fe.light="kappa");Vn();return}if(["plus","minus","fit"].includes(r)){si=r==="fit"?100:Math.max(50,Math.min(180,si+(r==="plus"?10:-10))),J("#art").style.transform="scale("+si/100+")",J(".percent").textContent=si+"%";return}if(r?.startsWith("copy-")){let a=It.get(r.slice(5));for(let d of G.inputs)!je[d]?.text&&a.raw[d]?.text&&(je[d]={...a.raw[d]});dn.close(),Vn();return}Td[r]?.()});document.addEventListener("input",e=>{let n=e.target;n.id==="search"&&mt(),n.dataset.seq&&(je[n.dataset.seq]={kind:ln,text:n.value},Wi())});document.addEventListener("change",async e=>{let n=e.target,{key:t,stock:i}=n.dataset;if((n.id==="family"||n.id==="priority")&&mt(),t?.startsWith("filter:")){let r=t.slice(7);n.checked?Zn.add(r):Zn.delete(r),mt()}else(t==="life"||t==="silence")&&(fe[t]=t==="life"?n.checked?"LS":"":n.checked,Vn());if(i&&(gn=n.checked?[...new Set([...gn,i])]:gn.filter(r=>r!==i),Wi(),J("#stockCount").textContent="Inventory across designs \xB7 "+gn.length,J("#stockIds").textContent=gn.join(`
+`)),n.id==="file"&&n.files.length)try{if(n.files[0].size>1e6)throw Error("File too large.");Sd(JSON.parse(await n.files[0].text()))}catch(r){J("#msg").textContent=r.message}});oo();mt();so();Vn();})();
+</script>
+<!-- MIT License
+
+Copyright (c) 2026 MultiAb Toolkit contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. --></body></html>

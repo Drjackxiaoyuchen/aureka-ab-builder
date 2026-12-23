@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aureka Scene · Antibody designer</title><style>/*STYLE*/</style></head>
+<body>
+<header><div class="brand"><svg width="35" height="34" viewBox="0 0 40 38" fill="none"><path d="M4 32 18 5Q20 1 22 5L36 32M10 21h13" stroke="#fc6b8c" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="32" r="3.6" fill="#2169ce"/></svg>Aureka <span>Scene</span></div>
+<nav><button data-action="home" class="on">Designer</button><button data-action="atlas">Format atlas</button><button data-action="bank">Block bank</button></nav>
+<div class="spacer"></div><button class="bare" data-action="help" id="help">Guide</button><button data-action="project" class="outline">Project</button><button data-action="review" class="primary" id="topReview">Review &amp; export ↗</button></header>
+<main><aside class="left">
+<div class="filters"><div class="row"><h2>Choose a design</h2><span id="count"></span></div>
+<div class="seg" id="method"><button data-method="format" class="on">By format</button><button data-method="function">By function</button></div>
+<div id="criteria"></div>
+<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" placeholder="Search formats or IDs" aria-label="Search formats"></label>
+<div id="families"></div></div><div id="formats"></div>
+</aside>
+<section class="center" id="scene"></section>
+<aside class="right" id="settings"></aside>
+</main>
+<footer><div class="row"><span class="dot"></span><span id="privacy"></span></div><span>Research design · No wet-lab validation</span><button class="bare" data-action="about">MultiAb × Aureka &nbsp; / &nbsp; v1.0</button></footer>
+<dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script type="application/json" id="bank">null</script><script>/*APP*/</script>
+<!-- NOTICES --></body></html>

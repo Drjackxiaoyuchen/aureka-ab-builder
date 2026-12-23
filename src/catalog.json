@@ -1,0 +1,261 @@
+[
+  {
+    "id": "E01",
+    "name": "IgG-hetFc cLC",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.ab(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.ab(13:8)-CL(14:9){1}"
+  },
+  {
+    "id": "E02",
+    "name": "IgG-Fc* cLC",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3(5:12)|VL.ab(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3*(12:5)[MOD:PI,NOTE:H435R Y436F]|VL.ab(13:8)-CL(14:9){1}"
+  },
+  {
+    "id": "E03",
+    "name": "DuoBody (cFAE)",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3*(5:12)[NOTE:F405L]|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3*(12:5)[NOTE:K409R]|VL.b(13:8)-CL(14:9){1}"
+  },
+  {
+    "id": "E04",
+    "name": "IgG-hetFc CH1/CL CrossMab",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CL(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-CH1(14:9){1}"
+  },
+  {
+    "id": "E05",
+    "name": "IgG-hetFc VH/VL CrossMab",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VL.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VH.b(13:8)-CL(14:9){1}"
+  },
+  {
+    "id": "E06",
+    "name": "IgG-hetFc CH1/CL CrossMab + charge pairs",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1*+(2:7){1}[MOD:PI]-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL*_(7:2){1}[MOD:PI]|VH.b(8:13)-CL(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-CH1(14:9){1}"
+  },
+  {
+    "id": "E07",
+    "name": "IgG-hetFc VH/VL CrossMab + charge pairs",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1*+(2:7){1}[MOD:PI]-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL*_(7:2){1}[MOD:PI]|VL.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VH.b(13:8)-CL(14:9){1}"
+  },
+  {
+    "id": "E08",
+    "name": "DuetMab (engineered disulfide)",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CH1*(9:14){1}[MOD:DISULFIDE]-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-CL*(14:9){1}[MOD:DISULFIDE]"
+  },
+  {
+    "id": "E09",
+    "name": "IgG-hetFc charge-pair Fab",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1*+(2:7){1}-H(3:10){2}-CH2(4:11)-CH3*+(5:12)|VL.a(6:1)-CL*_(7:2){1}|VH.b(8:13)-CH1*_(9:14){1}-H(10:3){2}-CH2(11:4)-CH3*_(12:5)|VL.b(13:8)-CL*+(14:9){1}"
+  },
+  {
+    "id": "E10",
+    "name": "IgG-hetFc Cα/Cβ Fab (WuxiBody)",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-X(9:14){1}[NOTE:TCR beta]-H(10:3){2}-CH2(11:4)-CH3@(12:5)|VL.b(13:8)-X(14:9){1}[NOTE:TCR alpha]"
+  },
+  {
+    "id": "E11",
+    "name": "scFab-/scFab-hetFc (ZweiMab)",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VL.a(1:4)-CL(2:5){1}-L(3)[LENGTH:38]-VH.a(4:1)-CH1(5:2){1}-H(6:14){2}-CH2(7:15)-CH3>(8:16)|VL.b(9:12)-CL(10:13){1}-L(11)[LENGTH:38]-VH.b(12:9)-CH1(13:10){1}-H(14:6){2}-CH2(15:7)-CH3@(16:8)"
+  },
+  {
+    "id": "E12",
+    "name": "κ/λ-body (common heavy chain)",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3(5:12)|VL.a(6:1)-CL(7:2){1}[NOTE:kappa]|VH.a(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3(12:5)|VL.b(13:8)-CL(14:9){1}[NOTE:lambda]"
+  },
+  {
+    "id": "E13",
+    "name": "rat/mouse quadroma (Triomab)",
+    "family": "IgG and IgG-like",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3(5:12)[CLASS:IgG2a]|VL.a(6:1)-CL(7:2){1}|VH.b(8:13)-CH1(9:14){1}-H(10:3){2}-CH2(11:4)-CH3(12:5)[CLASS:IgG2b]|VL.b(13:8)-CL(14:9){1}"
+  },
+  {
+    "id": "E14",
+    "name": "IgG-scFv2 (HC)",
+    "family": "Extended IgG",
+    "val": "2+2",
+    "abml": "VH.a(1:10)-CH1(2:11){1}-H(3:14){2}-CH2(4:15)-CH3(5:16)-L(6)[LENGTH:20]-VH.b(7:9)-L(8)[LENGTH:15]-VL.b(9:7)|VL.a(10:1)-CL(11:2){1}|VH.a(12:21)-CH1(13:22){1}-H(14:3){2}-CH2(15:4)-CH3(16:5)-L(17)[LENGTH:20]-VH.b(18:20)-L(19)[LENGTH:15]-VL.b(20:18)|VL.a(21:12)-CL(22:13){1}"
+  },
+  {
+    "id": "E15",
+    "name": "IgG-scFv2 (LC)",
+    "family": "Extended IgG",
+    "val": "2+2",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:15){2}-CH2(4:16)-CH3(5:17)|VL.a(6:1)-CL(7:2){1}-L(8)[LENGTH:20]-VH.b(9:11)-L(10)[LENGTH:15]-VL.b(11:9)|VH.a(12:18)-CH1(13:19){1}-H(15:3){2}-CH2(16:4)-CH3(17:5)|VL.a(18:12)-CL(19:13){1}-L(20)[LENGTH:20]-VH.b(21:23)-L(22)[LENGTH:15]-VL.b(23:21)"
+  },
+  {
+    "id": "E16",
+    "name": "IgG-sdAb2 (HC)",
+    "family": "Extended IgG",
+    "val": "2+2",
+    "abml": "VH.a(1:8)-CH1(2:9){1}-H(3:12){2}-CH2(4:13)-CH3(5:14)-L(6)[LENGTH:20]-VHH.b(7)|VL.a(8:1)-CL(9:2){1}|VH.a(10:17)-CH1(11:18){1}-H(12:3){2}-CH2(13:4)-CH3(14:5)-L(15)[LENGTH:20]-VHH.b(16)|VL.a(17:10)-CL(18:11){1}"
+  },
+  {
+    "id": "E17",
+    "name": "Fab2-IgG cLC",
+    "family": "Extended IgG",
+    "val": "2+2",
+    "abml": "VH.a(1:9)-CH1(2:10){1}-L(3)[LENGTH:15]-VH.b(4:11)-CH1(5:12){1}-H(6:18){2}-CH2(7:19)-CH3(8:20)|VL.ab(9:1)-CL(10:2){1}|VL.ab(11:4)-CL(12:5){1}|VH.a(13:21)-CH1(14:22){1}-L(15)[LENGTH:15]-VH.b(16:23)-CH1(17:24){1}-H(18:6){2}-CH2(19:7)-CH3(20:8)|VL.ab(21:13)-CL(22:14){1}|VL.ab(23:16)-CL(24:17){1}"
+  },
+  {
+    "id": "E18",
+    "name": "Fab-IgG-hetFc 2 + 1 (Fab-CrossMab)",
+    "family": "Extended IgG",
+    "val": "2+1",
+    "abml": "VH.a(1:16)-CH1*+(2:17){1}[MOD:PI]-L(3)[LENGTH:10]-VL.b(4:9)-CH1(5:10){1}-H(6:13){2}-CH2*(7:14)[MOD:NOADCCCDC,NOTE:P329G LALA]-CH3>(8:15)|VH.b(9:4)-CL(10:5){1}|VH.a(11:18)-CH1*+(12:19){1}[MOD:PI]-H(13:6){2}-CH2*(14:7)[MOD:NOADCCCDC,NOTE:P329G LALA]-CH3@(15:8)|VL.a(16:1)-CL*_(17:2){1}[MOD:PI]|VL.a(18:11)-CL*_(19:12){1}[MOD:PI]"
+  },
+  {
+    "id": "E19",
+    "name": "DVD-Ig",
+    "family": "Extended IgG",
+    "val": "2+2",
+    "abml": "VH.b(1:8)-L(2)[LENGTH:6]-VH.a(3:10)-CH1(4:11){1}-H(5:16){2}-CH2(6:17)-CH3(7:18)|VL.b(8:1)-L(9)[LENGTH:6]-VL.a(10:3)-CL(11:4){1}|VH.b(12:19)-L(13)[LENGTH:6]-VH.a(14:21)-CH1(15:22){1}-H(16:5){2}-CH2(17:6)-CH3(18:7)|VL.b(19:12)-L(20)[LENGTH:6]-VL.a(21:14)-CL(22:15){1}"
+  },
+  {
+    "id": "E20",
+    "name": "Fab-/scFv-hetFc",
+    "family": "Fc fusion proteins",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:12){2}-CH2(4:13)-CH3>(5:14)|VL.a(6:1)-CL(7:2){1}|VL.b(8:10)-L(9)[LENGTH:16]-VH.b(10:8)-L(11)[LENGTH:7]-H(12:3){2}-CH2(13:4)-CH3@(14:5)"
+  },
+  {
+    "id": "E21",
+    "name": "Fab-/sdAb-hetFc",
+    "family": "Fc fusion proteins",
+    "val": "1+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:10){2}-CH2(4:11)-CH3>(5:12)|VL.a(6:1)-CL(7:2){1}|VHH.b(8)-L(9)[LENGTH:5]-H(10:3){2}-CH2(11:4)-CH3@(12:5)"
+  },
+  {
+    "id": "E22",
+    "name": "scFv2-scFc",
+    "family": "Fc fusion proteins",
+    "val": "1+1",
+    "abml": "VH.a(1:3)-L(2)[LENGTH:15]-VL.a(3:1)-L(4)[LENGTH:5]-VH.b(5:7)-L(6)[LENGTH:15]-VL.b(7:5)-H(8:12){2}-CH2(9:13)-CH3(10:14)-L(11)[LENGTH:20]-H(12:8){2}-CH2(13:9)-CH3(14:10)"
+  },
+  {
+    "id": "E23",
+    "name": "DART-hetFc",
+    "family": "Fc fusion proteins",
+    "val": "1+1",
+    "abml": "VH.a(1:9)-L(2)[LENGTH:5]-VL.b(3:7)-H(4:10){2}-CH2(5:11)-CH3>(6:12)|VH.b(7:3)-L(8)[LENGTH:5]-VL.a(9:1)-H(10:4){2}-CH2(11:5)-CH3@(12:6)"
+  },
+  {
+    "id": "E24",
+    "name": "Fab-/sdAb2-hetFc",
+    "family": "Fc fusion proteins",
+    "val": "2+1",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H(3:11){2}-CH2(4:12)-CH3>(5:13)|VL.a(6:1)-CL(7:2){1}|VHH.b(8)-L(9)[LENGTH:10]-VHH.b(10)-H(11:3){2}-CH2(12:4)-CH3@(13:5)"
+  },
+  {
+    "id": "E25",
+    "name": "Fab-/Fab-scFv-hetFc",
+    "family": "Fc fusion proteins",
+    "val": "2+1",
+    "abml": "VH.a(1:10)-CH1(2:11){1}-L(3)[LENGTH:10]-VH.b(4:6)-L(5)[LENGTH:15]-VL.b(6:4)-H(7:14){2}-CH2(8:15)-CH3>(9:16)|VL.a(10:1)-CL(11:2){1}|VH.a(12:17)-CH1(13:18){1}-H(14:7){2}-CH2(15:8)-CH3@(16:9)|VL.a(17:12)-CL(18:13){1}"
+  },
+  {
+    "id": "E26",
+    "name": "Tandem scFv (scFv2 / BiTE)",
+    "family": "Fc-less",
+    "val": "1+1",
+    "abml": "VH.a(1:3)-L(2)[LENGTH:15]-VL.a(3:1)-L(4)[LENGTH:5]-VH.b(5:7)-L(6)[LENGTH:15]-VL.b(7:5)"
+  },
+  {
+    "id": "E27",
+    "name": "Trivalent sdAb (sdAb3)",
+    "family": "Fc-less",
+    "val": "1+1+1",
+    "abml": "VHH.a(1)-L(2)[LENGTH:15]-VHH.b(3)-L(4)[LENGTH:15]-VHH.c(5)"
+  },
+  {
+    "id": "E28",
+    "name": "DART (Fc-less)",
+    "family": "Fc-less",
+    "val": "1+1",
+    "abml": "VH.a(1:7)-L(2)[LENGTH:5]-VL.b(3:5)-H*(4:8){1}[MOD:DISULFIDE]|VH.b(5:3)-L(6)[LENGTH:5]-VL.a(7:1)-H*(8:4){1}[MOD:DISULFIDE]"
+  },
+  {
+    "id": "E29",
+    "name": "TandAb",
+    "family": "Fc-less",
+    "val": "2+2",
+    "abml": "VH.a(1:14)-L(2)[LENGTH:5]-VL.b(3:12)-L(4)[LENGTH:5]-VH.b(5:10)-L(6)[LENGTH:5]-VL.a(7:8)|VH.a(8:7)-L(9)[LENGTH:5]-VL.b(10:5)-L(11)[LENGTH:5]-VH.b(12:3)-L(13)[LENGTH:5]-VL.a(14:1)"
+  },
+  {
+    "id": "E30",
+    "name": "sdAb2-scFv (TriTAC)",
+    "family": "Fc-less",
+    "val": "1+1+1",
+    "abml": "VHH.a(1)-L(2)[LENGTH:10]-VHH.b(3)-L(4)[LENGTH:10]-VH.c(5:7)-L(6)[LENGTH:15]-VL.c(7:5)"
+  },
+  {
+    "id": "M01",
+    "name": "IgG1",
+    "family": "Core formats",
+    "val": "2",
+    "abml": "VH.a(1:6)-CH1(2:7)-H(3:7,10){1,2}[LENGTH:16]-CH2(4)-CH3(5:12)|VL.a(6:1)-CL(7:2,3){0,1}|VH.a(8:13)-CH1(9:14)-H(10:14,3){1,2}[LENGTH:16]-CH2(11)-CH3(12:5)|VL.a(13:8)-CL(14:9,10){0,1}"
+  },
+  {
+    "id": "M02",
+    "name": "IgG4 · S228P",
+    "family": "Core formats",
+    "val": "2",
+    "abml": "VH.a(1:6)-CH1(2:7){1}-H*(3:10){2}[LENGTH:13][MOD:STABILIZATION,NOTE:S228P]-CH2(4)-CH3(5:12)|VL.a(6:1)-CL(7:2){1}|VH.a(8:13)-CH1(9:14){1}-H*(10:3){2}[LENGTH:13][MOD:STABILIZATION,NOTE:S228P]-CH2(11)-CH3(12:5)|VL.a(13:8)-CL(14:9){1}"
+  },
+  {
+    "id": "M03",
+    "name": "Fab",
+    "family": "Core formats",
+    "val": "1",
+    "abml": "VH.a(1:4)-CH1(2:5)-H(3:5){1}[LENGTH:5]|VL.a(4:1)-CL(5:2,3){0,1}"
+  },
+  {
+    "id": "M04",
+    "name": "VHH-Fc",
+    "family": "Core formats",
+    "val": "2",
+    "abml": "VHH.a(1)-H*(2:6){2}[LENGTH:16][MOD:OTHER,NOTE:C220S]-CH2(3)-CH3(4:8)|VHH.a(5)-H*(6:2){2}[LENGTH:16][MOD:OTHER,NOTE:C220S]-CH2(7)-CH3(8:4)"
+  },
+  {
+    "id": "M05",
+    "name": "scFv",
+    "family": "Core formats",
+    "val": "1",
+    "abml": "VH.a(1:3)-L(2)[LENGTH:15]-VL.a(3:1)"
+  },
+  {
+    "id": "M06",
+    "name": "scFv · VL first",
+    "family": "Core formats",
+    "val": "1",
+    "abml": "VL.a(1:3)-L(2)[LENGTH:20]-VH.a(3:1)"
+  },
+  {
+    "id": "M07",
+    "name": "Tandem VHH",
+    "family": "Core formats",
+    "val": "1+1",
+    "abml": "VHH.a(1)-L(2)[LENGTH:15]-VHH.b(3)"
+  }
+]
