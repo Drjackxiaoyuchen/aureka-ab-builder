@@ -308,7 +308,7 @@ export function panelFiles(panel) {
     ),
     'review.txt':
       [
-        'Aureka Scene · ' +
+        'Aureka Ab Builder · ' +
           (panel.route === 'compact' ? 'Compact' : 'Domain') +
           ' stock design · ' +
           blocks.length +
@@ -320,7 +320,7 @@ export function panelFiles(panel) {
         'For E16, E21 and E24 include VHH. Merged slots and junction sequence context can change the insert list. Read chains.tsv.',
         'Pryor et al., PLOS ONE 2020, S2 BsmBI-v2 counts https://doi.org/10.1371/journal.pone.0238592.s002 (CC BY 4.0).',
         'Pair fraction = both matched orientations divided by all counts in those two rows restricted to the reaction ends and reverse complements. Chain score = product of pair fractions. The same matrix informed compact window selection. Not independent validation or a yield prediction.',
-        'Review design and synthesis constraints before ordering. https://github.com/Drjackxiaoyuchen/aureka-scene/tree/main/stock',
+        'Review design and synthesis constraints before ordering. https://github.com/Drjackxiaoyuchen/aureka-ab-builder/tree/main/stock',
       ].join('\n') + '\n',
   }
 }

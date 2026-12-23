@@ -78,7 +78,7 @@ export function gb(name, dna, features) {
         })
         .toUpperCase()
         .replaceAll(' ', '-'),
-    'DEFINITION  Aureka Scene computational review cassette, no backbone.',
+    'DEFINITION  Aureka Ab Builder computational review cassette, no backbone.',
     'ACCESSION   ' + name,
     'VERSION     ' + name,
     'KEYWORDS    .',
@@ -108,6 +108,7 @@ export const fasta = (name, s) =>
   '>' + name + '\n' + s.match(/.{1,70}/g).join('\n') + '\n'
 export function design(f, opt, p) {
   return {
+    // Preserve the machine-readable schema ID for existing readers.
     schema: 'aureka-scene/1',
     format: f.id,
     name: f.name,
@@ -217,7 +218,7 @@ export function pack(f, opt, p, aureka = false) {
   save(
     'review.txt',
     [
-      'Aureka Scene | ' + f.id + ' ' + f.name,
+      'Aureka Ab Builder | ' + f.id + ' ' + f.name,
       'Computational design only. No backbone, promoter or physical stock is supplied.',
       'Base AbML and sketch show topology. See design.json for options and domain-to-sequence mapping.',
       'Inspect sequence identity, context, linker choice, synthesis constraints and ligation fidelity before use.',

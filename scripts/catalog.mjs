@@ -15,12 +15,13 @@ for (const [route, options, key] of profiles) {
   for (const [file, s] of Object.entries(m.panelFiles(p)))
     writeFileSync(base + file, s)
   console.log(key, p.blocks.length, p.chains.length)
-  if (options) continue
   const lines = [
     '# ' + (route === 'compact' ? 'Compact' : 'Domain') + ' donor sequences',
     'The ' +
       p.blocks.length +
-      ' physical donors below cover 16 modeled formats at baseline. Two additional positions for E06 remain unassigned.',
+      ' physical donors below cover 16 modeled formats ' +
+      (options ? 'across supported options' : 'at baseline') +
+      '. Two additional positions for E06 remain unassigned.',
     '[Stock planning](../README.md) · [DNA FASTA](donors.fasta) · [AA FASTA](payload.faa) · [Full table](fixed.tsv) · [Assembly order](chains.tsv) · [Junction evidence](junctions.tsv) · [Full segment translations](segments.tsv)',
     'Both windows are written on the sense strand. The two percentages are the lowest modeled left and right junction fractions among uses of this donor. A displayed 100% indicates no observed mismatches for that set in the reference matrix. The last column is the lowest modeled chain product, not experimental yield.',
     [

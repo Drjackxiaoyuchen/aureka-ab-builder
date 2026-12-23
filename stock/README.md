@@ -1,6 +1,10 @@
 # Tier 1 and Tier 2 stock plan
 
-**Plan for 22 positions.** The compact baseline has [20 sequence-defined donors](compact/README.md) and two empty positions for E06. These are design requirements, not a count of stock on hand. The plan covers one κ-based reference configuration for each of 16 formats, using IgG1 where applicable. The destination backbone is separate. The counts do not establish a global minimum.
+**[Open the interactive stock map](https://drjackxiaoyuchen.github.io/aureka-ab-builder/stock-map.html)** · [34 block records](compact-options/README.md) · [All format and setting combinations](compact-options/chains.tsv)
+
+Across supported Fc settings, 20 baseline blocks and 14 additional blocks cover 16 formats. Tier 1 and Tier 2 each use 24, including 14 shared blocks. E22 alone accounts for C18 and X10–X14. The other 15 modeled formats use 28 in total. Keep two E06 positions separate and unassigned.
+
+**Baseline only** The compact baseline has [20 sequence-defined donors](compact/README.md) and two empty positions for E06. These are design requirements, not a count of stock on hand. The plan covers one κ-based reference configuration for each of 16 formats, using IgG1 where applicable. The destination backbone is separate. The counts do not establish a global minimum.
 
 [Inspect every donor](compact/README.md) · [Full sequences and windows](compact/fixed.tsv) · [DNA FASTA](compact/donors.fasta) · [AA FASTA](compact/payload.faa) · [Assembled segment AA](compact/segments.tsv) · [Format map](compact/formats.tsv) · [Order per chain](compact/chains.tsv) · [Junction counts](compact/junctions.tsv)
 

@@ -1,3 +1,4 @@
+import { mountMap } from './map.js'
 import { stockPanel, panelFiles } from './stock.js'
 import { supported, tierOf } from './compact.js'
 import { percent } from './fidelity.js'
@@ -638,6 +639,7 @@ function showCatalog() {
       ' shared · ' +
       blocks.reduce((s, b) => s + b.dna.length, 0).toLocaleString('en-US') +
       ' bp total</p></div>' +
+      btn('mapView', 'Compact stock map', 'outline') +
       btn('stockZip', 'Download catalog ZIP ↓', 'blue') +
       '</div>' +
       '<div class="catalog-controls"><select aria-label="Stock plan" id="stockProfile">' +
@@ -783,7 +785,10 @@ function stockRows() {
           : stockFilter === 'Unconfirmed'
             ? !stock.includes(b.id)
             : b.tiers.includes(stockFilter))) &&
-      [b.code, b.id, ...b.labels, ...b.formats, b.left, b.right]
+      (panel.blocks.some((x) => x.code === q)
+        ? [b.code]
+        : [b.code, b.id, ...b.labels, ...b.formats, b.left, b.right]
+      )
         .join(' ')
         .toUpperCase()
         .includes(q),
@@ -1083,22 +1088,56 @@ function apply() {
 }
 function guide() {
   show(
-    'Using Aureka Scene',
-    '<h3>1 · Choose a format or filter by function</h3><p>Filters combine. Choose a matching architecture to load its paired domains. Each format keeps a separate draft while this page stays open. Use Project to save before reloading.</p><h3>2 · Pick framework options</h3><p>Choose effector reduction or a half-life strategy when available. Both Fc copies receive the selected EU substitutions. These are intended functions. Compact uses the Tier 1 + 2 stock plan with κ. Domain uses the original split and supports other light-chain choices. Check Stock catalog for the complete inventory. Separate-chain designs use a model leader and glycine/serine linkers of the indicated lengths. κ uses IGKC and λ uses IGLC2. The κ/λ entry cassette uses IGLC1 for λ.</p><h3>3 · Enter mature variable domains</h3><p>Use protein or coding DNA. The protein encoder uses a deterministic codon heuristic. It is not host optimized. Length, stop and Type IIS checks cannot identify a domain or prove pairing. A shared VL must already be compatible with both heavy chains.</p><h3>4 · Check inventory, then export</h3><p>Match exact IDs to local stock. The review ZIP contains annotated GenBank cassettes, protein FASTA, DNA donors, a placement table, and sequence-linked design JSON. The variable-only shortcut appears after confirming all fixed parts. Nothing is sent to a vendor.</p><p>Separate chain designs assume a compatible destination. Short linkers may join multiple variable domains in one donor. GGA windows are screened for identity, reverse complements and palindromes within each reaction. Ligation performance remains unmeasured.</p>' +
+    'Using Aureka Ab Builder',
+    '<h3>1 · Choose a format or filter by function</h3><p>Filters combine. Choose a matching architecture to load its paired domains. Each format keeps a separate draft while this page stays open. Use Project to save before reloading.</p><h3>2 · Pick framework options</h3><p>Choose effector reduction or a half-life strategy when available. Both Fc copies receive the selected EU substitutions. These are intended functions. Compact uses the Tier 1 + 2 stock plan with κ. Domain uses the original split and supports other light-chain choices. Explore Stock map for the compact donor list and chain diagrams. Stock catalog includes all splits. Separate-chain designs use a model leader and glycine/serine linkers of the indicated lengths. κ uses IGKC and λ uses IGLC2. The κ/λ entry cassette uses IGLC1 for λ.</p><h3>3 · Enter mature variable domains</h3><p>Use protein or coding DNA. The protein encoder uses a deterministic codon heuristic. It is not host optimized. Length, stop and Type IIS checks cannot identify a domain or prove pairing. A shared VL must already be compatible with both heavy chains.</p><h3>4 · Check inventory, then export</h3><p>Match exact IDs to local stock. The review ZIP contains annotated GenBank cassettes, protein FASTA, DNA donors, a placement table, and sequence-linked design JSON. The variable-only shortcut appears after confirming all fixed parts. Nothing is sent to a vendor.</p><p>Separate chain designs assume a compatible destination. Short linkers may join multiple variable domains in one donor. GGA windows are screened for identity, reverse complements and palindromes within each reaction. Ligation performance remains unmeasured.</p>' +
       btn('about', 'Sources & limits', 'link'),
   )
 }
 function about() {
   show(
     'Sources & limits',
-    '<p>Aureka Scene integrates the Aureka format atlas with the MIT-licensed parser, drawing engine and references from <a href="https://github.com/william-swl/MultiAb-toolkit" target="_blank" rel="noopener noreferrer">Weiliang Song’s MultiAb Toolkit</a> at 98ab4cf.</p><p><a href="https://doi.org/10.1080/19420862.2026.2613548" target="_blank" rel="noopener noreferrer">Brinkmann &amp; Kontermann · multispecific immunoglobulins</a> · <a href="https://www.neb.com/en-gb/products/r0739-bsmbi-v2" target="_blank" rel="noopener noreferrer">BsmBI-v2</a></p><p>Base diagrams describe topology. They do not certify matching DNA or antibody function. Sequence numbering services, binding predictions, host optimization, patent clearance and vendor submission are outside this tool.</p>' +
+    '<p>Aureka Ab Builder integrates the Aureka format atlas with the MIT-licensed parser, drawing engine and references from <a href="https://github.com/william-swl/MultiAb-toolkit" target="_blank" rel="noopener noreferrer">Weiliang Song’s MultiAb Toolkit</a> at 98ab4cf.</p><p><a href="https://doi.org/10.1080/19420862.2026.2613548" target="_blank" rel="noopener noreferrer">Brinkmann &amp; Kontermann · multispecific immunoglobulins</a> · <a href="https://www.neb.com/en-gb/products/r0739-bsmbi-v2" target="_blank" rel="noopener noreferrer">BsmBI-v2</a></p><p>Base diagrams describe topology. They do not certify matching DNA or antibody function. Sequence numbering services, binding predictions, host optimization, patent clearance and vendor submission are outside this tool.</p>' +
       (bank
         ? '<p>Local build · v1.5 priorities and corrected v2 entry cassettes. Tiers are provisional review notes only. Some architectures share identical DNA. Unresolved engineering is blocked.</p>'
         : '') +
       btn('help', 'Guide', 'link'),
   )
 }
+let map
+function mapView(open) {
+  modal.close()
+  const target = $('#stockMap')
+  target.hidden = !open
+  document.title =
+    'Aureka Ab Builder · ' + (open ? 'Stock map' : 'Antibody designer')
+  document.body.classList.toggle('mapping', open)
+  $('nav [data-action="home"]').classList.toggle('on', !open)
+  $('nav [data-action="mapView"]').classList.toggle('on', open)
+  if (open) {
+    if (!map)
+      map = mountMap(target, panelFor('compactPlus'), {
+        esc,
+        save,
+        thumb: (id) => thumbs.get(id),
+        getStock: () => stock,
+        inspect(code) {
+          profile = 'compactPlus'
+          stockQuery = code
+          stockFilter = 'All'
+          showCatalog()
+          const item = $('.stockCard')
+          if (item) {
+            item.open = true
+            item.scrollIntoView({ block: 'start' })
+          }
+        },
+      })
+    map()
+  }
+  window.scrollTo(0, 0)
+}
 const actions = {
+  mapView: () => mapView(true),
   palette: () => {
     aureka = !aureka
     document.body.classList.toggle('aureka', aureka)
@@ -1108,7 +1147,7 @@ const actions = {
     update()
   },
   home: () => {
-    modal.close()
+    mapView(false)
     $('#scene').scrollTop = 0
     window.scrollTo(0, 0)
   },
@@ -1178,7 +1217,7 @@ const actions = {
   },
   save: () =>
     save(
-      f.id + '.scene.json',
+      f.id + '.ab-builder.json',
       JSON.stringify({ version: 1, id: f.id, raw, opt, kind, stock }, null, 2),
     ),
   base: () => save(f.id + '.abml', f.abml),
@@ -1203,6 +1242,7 @@ document.addEventListener('click', (e) => {
   if (!button) return
   const { format, method, action, option, value } = button.dataset
   if (format) {
+    if (document.body.classList.contains('mapping')) mapView(false)
     switchTo(format)
     if (innerWidth < 921) $('#scene').scrollIntoView()
     return
@@ -1315,3 +1355,12 @@ criteria()
 list()
 scene()
 settings()
+
+modal.addEventListener('close', () => {
+  if (!$('#stockMap').hidden) map()
+})
+if (
+  document.body.hasAttribute('data-start-map') ||
+  location.hash === '#stock-map'
+)
+  mapView(true)

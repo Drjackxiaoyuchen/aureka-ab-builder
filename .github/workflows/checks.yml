@@ -15,4 +15,4 @@ jobs:
       - run: npm test
       - run: npm run catalog
       - run: npm run build
-      - run: git diff --exit-code -- index.html stock
+      - run: git diff --exit-code -- index.html stock-map.html stock

@@ -1,10 +1,16 @@
-# Aureka Scene
+# Aureka Ab Builder
 
 A browser-based antibody designer for comparing multispecific formats, choosing linked framework changes and planning reusable Golden Gate DNA blocks.
 
-**[Open the designer](https://drjackxiaoyuchen.github.io/aureka-scene/)** · [Download the standalone HTML](https://github.com/Drjackxiaoyuchen/aureka-scene/releases/latest/download/Aureka-Scene.html)
+**[Open the designer](https://drjackxiaoyuchen.github.io/aureka-ab-builder/)** · [Download the standalone HTML](https://github.com/Drjackxiaoyuchen/aureka-ab-builder/releases/latest/download/Aureka-Ab-Builder.html)
 
 The application runs entirely in the browser. The public build includes structural templates, reference sequences and the assembly engine. It ships without any laboratory inventory, private cassettes or user sequences.
+
+## [Interactive stock map](https://drjackxiaoyuchen.github.io/aureka-ab-builder/stock-map.html)
+
+Explore the [34 compact blocks](stock/compact-options/README.md) across all supported Fc settings. Use **Coverage** to see which blocks are shared. Select formats and settings to count each fixed donor once. Pick a row of an Fc table to redraw its chains. Select a fixed code to review the donor sequence and check inventory. Save stock confirmations with **Project**. The map filters are temporary.
+
+[Printable map](https://github.com/Drjackxiaoyuchen/aureka-ab-builder/releases/latest/download/Aureka-Ab-Builder-Stock-Map.pdf) · [Offline map](https://github.com/Drjackxiaoyuchen/aureka-ab-builder/releases/latest/download/Aureka-Ab-Builder-Stock-Map.html) · [34-block catalog ZIP](https://github.com/Drjackxiaoyuchen/aureka-ab-builder/releases/latest/download/Aureka-Ab-Builder-Stock-34.zip)
 
 ## Fixed DNA stock
 
@@ -64,7 +70,7 @@ node test/run.mjs /path/to/atlas.zip
 node build.mjs /path/to/atlas.zip
 ```
 
-The local `scene.private.html` embeds the entire supplied package. Never distribute it as the public build. The standard `index.html` is always built without the package.
+The local `builder.private.html` embeds the entire supplied package. Never distribute it as the public build. The standard `index.html` is always built without the package.
 
 ## Sources and credits
 

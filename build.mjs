@@ -9,7 +9,10 @@ const code = buildSync({
   target: 'es2022',
 }).outputFiles[0].text
 const page = read('src/page.html')
-  .replace('/*STYLE*/', () => read('src/style.css'))
+  .replace(
+    '/*STYLE*/',
+    () => read('src/style.css') + '\n' + read('src/map.css'),
+  )
   .replace('/*APP*/', () => code.replaceAll('</script', '<\\/script'))
   .replace('NOTICES', () =>
     ['vendor/MultiAb-LICENSE', 'node_modules/fflate/LICENSE']
@@ -17,13 +20,17 @@ const page = read('src/page.html')
       .join('\n\n'),
   )
 fs.writeFileSync('index.html', page)
+fs.writeFileSync(
+  'stock-map.html',
+  page.replace('<body>', '<body data-start-map>'),
+)
 if (process.argv[2]) {
   const payload = {
     zip: fs.readFileSync(process.argv[2]).toString('base64'),
     tiers: process.argv[3] ? JSON.parse(read(process.argv[3])) : {},
   }
   fs.writeFileSync(
-    'scene.private.html',
+    'builder.private.html',
     page.replace(
       'id="bank">null',
       () => 'id="bank">' + JSON.stringify(payload).replaceAll('<', '\\u003c'),

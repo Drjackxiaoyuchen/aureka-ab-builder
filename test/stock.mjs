@@ -112,3 +112,25 @@ for (const f of m.library.filter((x) => m.supported(x.id))) {
 }
 assert.equal(chains, 235)
 console.log({ compactConfigurations: n, chains, stockChecks: 'passed' })
+
+const { summarizeMap } = await import('../src/map.js')
+const ids = bank.formats.map((f) => f.id)
+const settings = new Set(bank.chains.map((r) => r.series))
+for (const [subset, options, expected] of [
+  [ids, settings, 34],
+  [ids, ['kappa'], 20],
+  [ids.filter((id) => id !== 'E22'), settings, 28],
+  [['E06'], settings, 0],
+  [['E02', 'E26'], ['kappa / LS'], 0],
+  [m.priority.T1, settings, 24],
+  [m.priority.T2, settings, 24],
+  [ids, [], 0],
+]) {
+  const { items, rows } = summarizeMap(bank, new Set(subset), new Set(options))
+  assert.equal(items.length, expected)
+  assert.deepEqual(
+    new Set(items.map((b) => b.id)),
+    new Set(rows.flatMap((r) => r.order.map((d) => d.id).filter(Boolean))),
+  )
+  for (const b of items) assert.equal(b.code, bank.ids[b.id])
+}
