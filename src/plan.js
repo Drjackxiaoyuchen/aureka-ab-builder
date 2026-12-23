@@ -138,6 +138,7 @@ export function pack(f, opt, p) {
   save('design.json', JSON.stringify(design(f, opt, p), null, 2))
   save('base-topology.abml', f.abml)
   save('base-topology.svg', diagram(f))
+  save('multiab.svg', diagram(f, false, 'MultiAb'))
   save(
     'variable-donors.fasta',
     p.orders.map((d) => fasta(d.id + ' ' + d.label, d.dna)).join(''),

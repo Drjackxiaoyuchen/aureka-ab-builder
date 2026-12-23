@@ -1,3 +1,4 @@
+import abdraw from '../vendor/abdraw/engine.cjs'
 import catalog from './catalog.json'
 import {
   parseAbml,
@@ -77,7 +78,30 @@ export const library = catalog.map((f) => {
     vhh: inputs.some((x) => x.startsWith('VHH')),
   }
 })
-export function diagram(f, sketch = false) {
+export function diagram(f, sketch = false, renderer = 'AbDraw') {
+  if (renderer === 'AbDraw' && f.abml) {
+    const result = abdraw.renderOne(
+      f.abml,
+      abdraw.defaultOptions({
+        labels: !sketch,
+        linkLabel: !sketch,
+        scale: 2.6,
+        figTitle: f.name,
+        tint: 'type',
+        pal: abdraw.PALETTES.aureka,
+      }),
+    )
+    assert(
+      !result.parsed.errors.length && !result.svg.includes('NaN'),
+      'AbDraw failed for ' + f.name,
+    )
+    // Leave room for the knob and hole at the inner edge of CH3.
+    return result.svg.replace(/<text [^>]*>CH3<\/text>/g, (label) =>
+      label.includes('x="0"')
+        ? label
+        : label.replace('font-size="9"', 'font-size="7.1"'),
+    )
+  }
   return renderAbmlSvg(f.molecule, {
     sketch,
     transparent: true,

@@ -73,8 +73,10 @@ const select = (id, choices) =>
   '">' +
   choices.map((x) => '<option>' + esc(x) + '</option>').join('') +
   '</select>'
+let renderer = 'AbDraw'
 const url = (f, mini = false) =>
-  'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(diagram(f, mini))
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(diagram(f, mini, renderer))
 const thumbs = new Map(library.map((f) => [f.id, url(f, true)]))
 const lookup = (id) => library.find((x) => x.id === id)
 let f = library[0],
@@ -218,6 +220,10 @@ function scene() {
     f.inputs.length +
     '</b> variable inputs</span></div></div>' +
     '<div class="panel"><div class="canvas"><div class="tools">' +
+    '<div class="viewSwitch">' +
+    btn('draw', 'AbDraw', renderer === 'AbDraw' ? 'selected' : '') +
+    btn('multi', 'MultiAb', renderer === 'MultiAb' ? 'selected' : '') +
+    '</div>' +
     btn('abml', 'AbML', 'tool') +
     btn('svg', 'SVG ↓', 'tool') +
     '</div><img id="art" alt="' +
@@ -229,17 +235,28 @@ function scene() {
     btn('fit', '100%', 'tool percent') +
     btn('plus', '+', 'tool') +
     '</div></div>' +
-    '<div class="legend"><span><i></i>Specificity A</span>' +
-    (f.val.includes('+') ? '<span><i class="b"></i>Specificity B</span>' : '') +
-    '' +
-    (f.common
-      ? '<span><i class="e"></i>Shared VL</span>'
-      : f.val === '1+1+1'
-        ? '<span><i class="e"></i>Specificity C</span>'
-        : '') +
-    '<span><i class="c"></i>Constant</span>' +
-    (f.fc ? '<span><i class="d"></i>Hinge</span>' : '') +
-    '</div></div>' +
+    (renderer === 'AbDraw'
+      ? '<div class="legend origin"><span><i></i>A · heavy / light</span>' +
+        (f.val.includes('+')
+          ? '<span><i class="b"></i>B · heavy / light</span>'
+          : '') +
+        (f.val === '1+1+1'
+          ? '<span><i class="third"></i>C · heavy / light</span>'
+          : '') +
+        (f.common ? '<span>VL.ab · shared</span>' : '') +
+        '</div></div>'
+      : '<div class="legend"><span><i></i>Specificity A</span>' +
+        (f.val.includes('+')
+          ? '<span><i class="b"></i>Specificity B</span>'
+          : '') +
+        (f.common
+          ? '<span><i class="e"></i>Shared VL</span>'
+          : f.val === '1+1+1'
+            ? '<span><i class="e"></i>Specificity C</span>'
+            : '') +
+        '<span><i class="c"></i>Constant</span>' +
+        (f.fc ? '<span><i class="d"></i>Hinge</span>' : '') +
+        '</div></div>') +
     '<div class="panel map"><div class="row"><h2>Chain architecture</h2>' +
     tag(f.pair) +
     '</div>' +
@@ -781,14 +798,29 @@ function guide() {
 function about() {
   show(
     'Sources & limits',
-    '<p>Aureka Scene integrates the Aureka format atlas with the MIT-licensed parser, drawing engine and references from <a href="https://github.com/william-swl/MultiAb-toolkit" target="_blank" rel="noopener noreferrer">Weiliang Song’s MultiAb Toolkit</a> at 98ab4cf.</p><p><a href="https://doi.org/10.1080/19420862.2026.2613548" target="_blank" rel="noopener noreferrer">Brinkmann &amp; Kontermann · multispecific immunoglobulins</a> · <a href="https://www.neb.com/en-gb/products/r0739-bsmbi-v2" target="_blank" rel="noopener noreferrer">BsmBI-v2</a></p><p>Base diagrams describe topology. They do not certify matching DNA or antibody function. Sequence numbering services, binding predictions, host optimization, patent clearance and vendor submission are outside this tool.</p>' +
+    '<p>Aureka Scene uses the <a href="https://github.com/Drjackxiaoyuchen/aureka-abdraw" target="_blank" rel="noopener noreferrer">Aureka AbDraw</a> 1.3.0 renderer. Blue and cyan denote heavy and light domains of A, red and gold those of B, and greys those of C. Colors travel with crossed domains. VL.ab uses the A light color.</p><p>Aureka Scene integrates the Aureka format atlas with the MIT-licensed parser, drawing engine and references from <a href="https://github.com/william-swl/MultiAb-toolkit" target="_blank" rel="noopener noreferrer">Weiliang Song’s MultiAb Toolkit</a> at 98ab4cf.</p><p><a href="https://doi.org/10.1080/19420862.2026.2613548" target="_blank" rel="noopener noreferrer">Brinkmann &amp; Kontermann · multispecific immunoglobulins</a> · <a href="https://www.neb.com/en-gb/products/r0739-bsmbi-v2" target="_blank" rel="noopener noreferrer">BsmBI-v2</a></p><p>Base diagrams describe topology. They do not certify matching DNA or antibody function. Sequence numbering services, binding predictions, host optimization, patent clearance and vendor submission are outside this tool.</p>' +
       (bank
         ? '<p>Local build · v1.5 priorities and corrected v2 entry cassettes. Tiers are provisional review notes only. Some architectures share identical DNA. Unresolved engineering is blocked.</p>'
         : '') +
       btn('help', 'Guide', 'link'),
   )
 }
+function switchRenderer(name) {
+  renderer = name
+  scene()
+  update()
+}
 const actions = {
+  draw: () => switchRenderer('AbDraw'),
+  multi: () => switchRenderer('MultiAb'),
+  theme: () => {
+    document.documentElement.classList.toggle('dark')
+    $('#theme').textContent = document.documentElement.classList.contains(
+      'dark',
+    )
+      ? 'Light'
+      : 'Dark'
+  },
   home: () => {
     modal.close()
     $('#scene').scrollTop = 0
@@ -850,7 +882,12 @@ const actions = {
       JSON.stringify({ version: 1, id: f.id, raw, opt, kind, stock }, null, 2),
     ),
   base: () => save(f.id + '.abml', f.abml),
-  svg: () => save(f.id + '.svg', diagram(f), 'image/svg+xml'),
+  svg: () =>
+    save(
+      f.id + '-' + renderer + '.svg',
+      diagram(f, false, renderer),
+      'image/svg+xml',
+    ),
   json: () =>
     save(f.id + '.design.json', JSON.stringify(design(f, opt, p), null, 2)),
   zip: () => save(f.id + '-review.zip', pack(f, opt, p), 'application/zip'),

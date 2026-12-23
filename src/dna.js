@@ -27,7 +27,10 @@ export const rc = (s) =>
     .reverse()
     .join('')
 export const sites = (s) =>
-  s.match(/CGTCTC|GAGACG|GGTCTC|GAGACC|GAAGAC|GTCTTC/g) || []
+  Array.from(
+    s.matchAll(/(?=(CGTCTC|GAGACG|GGTCTC|GAGACC|GAAGAC|GTCTTC))/g),
+    (m) => m[1],
+  )
 export const translate = (s) => {
   assert(
     s.length % 3 === 0 && /^[AGCT]+$/.test(s),
